@@ -1,0 +1,94 @@
+{
+  "diagnostic_only": "NOT FOR PRINTING. Counts of 2D extrusion segments, not printer instructions; no fit or safety approval.",
+  "engine": "@mosaicslicer/curaengine 0.0.3 / Cura_SteamEngine 5.11.0-alpha.0 (WASM)",
+  "definitions": "UltiMaker Cura 5.11.0; reset_flow_duration default set to its literal value 2",
+  "settings": {
+    "machine_width": 220,
+    "machine_depth": 220,
+    "machine_height": 220,
+    "machine_center_is_zero": false,
+    "machine_extruder_count": 1,
+    "machine_start_gcode": "",
+    "machine_end_gcode": "",
+    "layer_height": 0.2,
+    "layer_height_0": 0.2,
+    "machine_nozzle_size": 0.4,
+    "material_diameter": 1.75,
+    "line_width": 0.4,
+    "wall_line_width": 0.4,
+    "wall_line_width_0": 0.4,
+    "wall_line_width_x": 0.4,
+    "wall_line_count": 2,
+    "top_layers": 4,
+    "bottom_layers": 4,
+    "infill_sparse_density": 20,
+    "infill_line_distance": 4,
+    "support_enable": true,
+    "support_type": "everywhere",
+    "support_angle": 50,
+    "support_structure": "normal",
+    "support_z_seam_min_distance": 0,
+    "support_infill_sparse_thickness": 0.2,
+    "support_z_distance": 0.2,
+    "support_top_distance": 0.2,
+    "support_bottom_distance": 0.2,
+    "adhesion_type": "none",
+    "speed_print": 50
+  },
+  "mesh_notes": {
+    "body": "body and four face inlays fused into one monochrome diagnostic mesh",
+    "lid": "outside-face down, pads up",
+    "fork": "shaft down, tapered shoulder, open fork upwards",
+    "handle": "outside-face down"
+  },
+  "cases": {
+    "body": {
+      "source_mesh_sha256": "5199cf8cce8c4665c6887b1d02dae40dce270fbacc5f1b7b13de84b54e9fce1b",
+      "layer_count": 71,
+      "segment_counts": {
+        "WALL-INNER": 25599,
+        "WALL-OUTER": 24911,
+        "SKIN": 8330,
+        "FILL": 3746
+      },
+      "support_layers": [],
+      "warnings": []
+    },
+    "lid": {
+      "source_mesh_sha256": "1da7853dfffb14d0baeaf1600f5d2874ca1fa695f52398b52cd15a295ec676a4",
+      "layer_count": 16,
+      "segment_counts": {
+        "WALL-INNER": 3083,
+        "WALL-OUTER": 3084,
+        "SKIN": 4606
+      },
+      "support_layers": [],
+      "warnings": []
+    },
+    "fork": {
+      "source_mesh_sha256": "d66dbb384e27446e6856af446fe1e36903de4c00179c2bdbd711e21a9331605e",
+      "layer_count": 37,
+      "segment_counts": {
+        "WALL-INNER": 188,
+        "WALL-OUTER": 438,
+        "SKIN": 38
+      },
+      "support_layers": [],
+      "warnings": []
+    },
+    "handle": {
+      "source_mesh_sha256": "7792b930eda5b0cd5193dd9de5ad8779c8c35ce63489f6d04d0e4ead57ff3259",
+      "layer_count": 7,
+      "segment_counts": {
+        "WALL-INNER": 196,
+        "WALL-OUTER": 278,
+        "SKIN": 221
+      },
+      "support_layers": [],
+      "warnings": []
+    }
+  },
+  "assembly_script_sha256": "b23f67de876087c2ddd4c01b336ec0599dfad2b95ae387bc94b796588a66c200",
+  "layout_script_sha256": "898a781c50b85ea6aa8e8e85003e9fae7ec13029a5a529da065fdb88d45c3983",
+  "repeatability_note": "On a repeat slice of the identical mesh and settings, layer counts, support absence and warnings matched; body FILL segments differed (3746 versus 3740). Segment counts are one run, not a reproducibility guarantee."
+}
