@@ -1,0 +1,92 @@
+{
+  "diagnostic_only": "NOT FOR PRINTING. Counts of 2D extrusion segments, not printer instructions; no fit or safety approval.",
+  "engine": "@mosaicslicer/curaengine 0.0.3 / Cura_SteamEngine 5.11.0-alpha.0 (WASM)",
+  "definitions": "UltiMaker Cura 5.11.0; reset_flow_duration default set to its literal value 2",
+  "settings": {
+    "machine_width": 220,
+    "machine_depth": 220,
+    "machine_height": 220,
+    "machine_center_is_zero": false,
+    "machine_extruder_count": 1,
+    "machine_start_gcode": "",
+    "machine_end_gcode": "",
+    "layer_height": 0.2,
+    "layer_height_0": 0.2,
+    "machine_nozzle_size": 0.4,
+    "material_diameter": 1.75,
+    "line_width": 0.4,
+    "wall_line_width": 0.4,
+    "wall_line_width_0": 0.4,
+    "wall_line_width_x": 0.4,
+    "wall_line_count": 2,
+    "top_layers": 4,
+    "bottom_layers": 4,
+    "infill_sparse_density": 20,
+    "infill_line_distance": 4,
+    "support_enable": true,
+    "support_type": "everywhere",
+    "support_angle": 50,
+    "support_structure": "normal",
+    "support_z_seam_min_distance": 0,
+    "support_infill_sparse_thickness": 0.2,
+    "support_z_distance": 0.2,
+    "support_top_distance": 0.2,
+    "support_bottom_distance": 0.2,
+    "adhesion_type": "none",
+    "speed_print": 50
+  },
+  "mesh_notes": {
+    "body": "body and four face inlays fused into one monochrome diagnostic mesh",
+    "lid": "outside-face down, pads up",
+    "fork": "shaft down, tapered shoulder, open fork upwards",
+    "handle": "outside-face down"
+  },
+  "cases": {
+    "body": {
+      "source_mesh_sha256": "e732403a6a42d2f0548c82c7c62b45bd15d4712133d15ffd5aaa24996fe1ddb7",
+      "layer_count": 71,
+      "segment_counts": {
+        "WALL-INNER": 29981,
+        "WALL-OUTER": 28796,
+        "SKIN": 10277,
+        "FILL": 4334
+      },
+      "support_layers": [],
+      "warnings": []
+    },
+    "lid": {
+      "source_mesh_sha256": "4274de0f389c51d27d2fbbc6b32ba44ceff6ef4cf3317708638739172503ce55",
+      "layer_count": 16,
+      "segment_counts": {
+        "WALL-INNER": 3673,
+        "WALL-OUTER": 3526,
+        "SKIN": 5741
+      },
+      "support_layers": [],
+      "warnings": []
+    },
+    "fork": {
+      "source_mesh_sha256": "1504a081a5b86cb4c7156dbdf964efdc08bc4f2dc214a4383fa9760eb0660b06",
+      "layer_count": 37,
+      "segment_counts": {
+        "WALL-INNER": 276,
+        "WALL-OUTER": 468,
+        "SKIN": 36,
+        "FILL": 18
+      },
+      "support_layers": [],
+      "warnings": []
+    },
+    "handle": {
+      "source_mesh_sha256": "d87c0f8f40503cd5a5fb737d44928390ef5e4fdff0ddd96b3758ebe6bd5e54e7",
+      "layer_count": 5,
+      "segment_counts": {
+        "WALL-INNER": 106,
+        "WALL-OUTER": 138,
+        "SKIN": 37
+      },
+      "support_layers": [],
+      "warnings": []
+    }
+  }
+}
