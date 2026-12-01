@@ -462,7 +462,14 @@ class ThreadedCloverPrototypeTests(unittest.TestCase):
             probe = report["probes"][name]
             self.assertEqual(probe["canonical_geometry_sha256_0_0001mm"], canonical_stl_sha(data), name)
             self.assertEqual(len(probe["source_mesh_sha256"]), 64)
-            self.assertEqual(probe["warnings"], [])
+            # Cura WASM can write diagnostic issues on stdout, not just stderr.
+            # The body logs a mesh warning and fine-support screws log an error
+            # even though both produced aggregate estimates; do not hide either.
+            expected_issues = {
+                "body_04": ["[warning] Mesh has overlapping faces!"],
+                "two_screws_02_support": ["[error] transition on segment lies outside of segment!"],
+            }
+            self.assertEqual(probe["warnings"], expected_issues.get(name, []))
             self.assertGreater(probe["print_time_from_engine_log_seconds"], 0)
             self.assertAlmostEqual(probe["material_estimate_mm3"], probe["xy_extrusion_estimate_mm3"], delta=0.1)
         for name in ("body_04", "lid_04", "slider_04"):

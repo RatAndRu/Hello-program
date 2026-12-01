@@ -43,7 +43,9 @@
         "adhesion_type": "none",
         "speed_print": 50
       },
-      "warnings": [],
+      "warnings": [
+        "[warning] Mesh has overlapping faces!"
+      ],
       "layer_count": 67,
       "segment_counts": {
         "WALL-INNER": 22267,
@@ -314,7 +316,9 @@
         "cool_min_speed": 5,
         "cool_lift_head": true
       },
-      "warnings": [],
+      "warnings": [
+        "[error] transition on segment lies outside of segment!"
+      ],
       "layer_count": 74,
       "segment_counts": {
         "SKIRT": 320,

@@ -1,0 +1,54 @@
+Diagnostic input SHA-256: 71f7746054ff90b6254ea5c02d351b2961bcd9829e6f1d4b972bf73c2a525d33; profile: standard
+
+Cura_SteamEngine version 5.11.0-alpha.0
+
+Copyright (C) 2024 Ultimaker
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU Affero General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU Affero General Public License for more details.
+
+You should have received a copy of the GNU Affero General Public License
+along with this program.  If not, see <http://www.gnu.org/licenses/>.
+[2026-12-01 00:31:58.960] [info] Emscripten communication initialized
+[2026-12-01 00:31:58.962] [info] From this point on, force the parser to read values of non-leaf settings, instead of skipping over them as is proper.
+[2026-12-01 00:31:59.008] [info] loading '/probe.stl' took 0.010 seconds
+[2026-12-01 00:31:59.008] [info] Loaded from disk in 0.046022213s
+
+
+[2026-12-01 00:31:59.063] [info] Progress: start accomplished in 0.016s
+[2026-12-01 00:31:59.065] [info] Starting slice...
+[2026-12-01 00:31:59.066] [info] Slicing model...
+[2026-12-01 00:31:59.070] [info] Slice of mesh took 0.005 seconds
+[2026-12-01 00:31:59.092] [info] Make polygons took 0.021 seconds
+[2026-12-01 00:31:59.092] [info] Progress: slice accomplished in 0.029s
+[2026-12-01 00:31:59.092] [info] Starting layerparts...
+[2026-12-01 00:31:59.103] [info] Progress: layerparts accomplished in 0.011s
+[2026-12-01 00:31:59.103] [info] Starting inset+skin...
+[2026-12-01 00:31:59.666] [info] Progress: inset+skin accomplished in 0.563s
+[2026-12-01 00:31:59.666] [info] Starting support...
+[2026-12-01 00:31:59.955] [info] Progress: support accomplished in 0.289s
+[2026-12-01 00:31:59.955] [info] Starting export...
+[2026-12-01 00:32:00.196] [info] ┌ Layer export [0] accomplished in 0.215s
+[2026-12-01 00:32:00.196] [info] ├── Init:   0.030s
+[2026-12-01 00:32:00.197] [info] └── Mesh 0: 0.184s
+[2026-12-01 00:32:00.364] [info] ┌ Layer export [1] accomplished in 0.167s
+[2026-12-01 00:32:00.364] [info] ├── Init:   0.011s
+[2026-12-01 00:32:00.364] [info] └── Mesh 0: 0.156s
+[2026-12-01 00:32:00.744] [info] Skipped time reporting for layers [2...5]
+[2026-12-01 00:32:00.744] [info] ┌ Layer export [5] accomplished in 0.123s
+[2026-12-01 00:32:00.744] [info] └── Mesh 0: 0.122s
+[2026-12-01 00:32:00.860] [info] Progress: export accomplished in 0.905s
+[2026-12-01 00:32:00.860] [info] Total time elapsed 1.813s
+
+[2026-12-01 00:32:00.868] [info] Print time (s): 786
+[2026-12-01 00:32:00.868] [info] Print time (hr|min|s): 0h 13m 6s
+[2026-12-01 00:32:00.868] [info] Filament (mm^3): 1805
+[2026-12-01 00:32:00.868] [info] Extruder 0 used 1805.7639429006176 [mm] of filament
+Saved diagnostic: /tmp/clover45-v2/lid.json; layers=7; support segments=0

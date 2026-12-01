@@ -21,22 +21,25 @@ if (!enginePath || !definitionsDir || !inputPath || !outputPath || !['standard',
 if (!outputPath.endsWith('.json')) throw new Error('Output must be diagnostic JSON, never G-code');
 globalThis.window = globalThis;
 let engineInfo = null, sliceInfo = null, logPrintTimeSeconds = null;
+const warnings = [];
 function recordEngineLog(line) {
   const match = line.match(/Print time \(s\):\s*([\d.]+)/);
   if (match) logPrintTimeSeconds = Number(match[1]);
+  // Cura's WASM build can emit warnings/errors on stdout as well as stderr.
+  // Store the stable severity + text, not a nondeterministic log timestamp.
+  const issue = line.match(/\[(warning|error)\]\s*(.*)/i);
+  if (issue) warnings.push(`[${issue[1].toLowerCase()}] ${issue[2].trim()}`);
 }
 globalThis.clover_progress = () => {};
 globalThis.clover_engine = (info) => { engineInfo = info; };
 globalThis.clover_slice = (info) => { sliceInfo = info; };
 globalThis.clover_header = () => {};
-const warnings = [];
 const {default: createEngine} = await import(pathToFileURL(path.resolve(enginePath)).href);
 const engine = await createEngine({
   noInitialRun: true,
   print: (line) => { recordEngineLog(line); if (!line.includes('All settings:')) console.log(line); },
   printErr: (line) => {
     recordEngineLog(line);
-    if (line.includes('[warning]') || line.includes('[error]')) warnings.push(line);
     if (!line.includes('All settings:')) console.error(line);
   },
 });
@@ -56,6 +59,12 @@ function patchResetDefault(value) {
 patchResetDefault(printer);
 if (patched !== 1) throw new Error('Expected one definition patch');
 const mesh = fs.readFileSync(inputPath);
+const meshSha256 = crypto.createHash('sha256').update(mesh).digest('hex');
+// Print input provenance before invoking WASM, so even an aborted run can be
+// tied to the exact STL and profile using its raw log. Never leave a stale
+// success JSON behind if this invocation fails.
+console.log(`Diagnostic input SHA-256: ${meshSha256}; profile: ${profile}`);
+fs.rmSync(outputPath, {force: true});
 engine.FS.writeFile('/fdmprinter.def.json', JSON.stringify(printer));
 engine.FS.writeFile('/fdmextruder.def.json', extruder);
 engine.FS.writeFile('/probe.stl', mesh);
@@ -92,7 +101,14 @@ const args = [
 for (const [key, value] of Object.entries(settings)) args.push('-s', `${key}=${value}`);
 args.push('-e0', '-j', '/fdmextruder.def.json', '-s', 'material_diameter=1.75',
           '-l', '/probe.stl', '-o', '/probe.gcode');
-engine.callMain(args);
+try {
+  engine.callMain(args);
+} catch (error) {
+  // Preserve the actual engine messages and nonzero status without Node
+  // dumping a multi-megabyte minified WASM loader line into the raw log.
+  console.error(`${error?.name ?? 'Error'}: ${error?.message ?? String(error)}`);
+  process.exit(1);
+}
 if (engineInfo?.version !== '5.11.0-alpha.0' || !sliceInfo) throw new Error('Incomplete engine result');
 const text = engine.FS.readFile('/probe.gcode', {encoding: 'utf8'});
 if (!text.includes(';LAYER:0') || !text.includes('M82') || text.includes('\nM83')) throw new Error('Unsupported output');
@@ -120,7 +136,7 @@ for (const line of text.split('\n')) {
 if (!layerCount || !counts['WALL-OUTER']) throw new Error('No model extrusion paths');
 const output = {
   diagnostic_only: 'Generic virtual slice, NOT FOR PRINTING OR USE. G-code discarded.',
-  source_mesh_sha256: crypto.createHash('sha256').update(mesh).digest('hex'),
+  source_mesh_sha256: meshSha256,
   engine: '@mosaicslicer/curaengine 0.0.3 / Cura_SteamEngine 5.11.0-alpha.0 (WASM)',
   definitions: 'UltiMaker Cura 5.11.0; reset_flow_duration default patched to literal value 2',
   profile, settings, warnings, layer_count: layerCount, segment_counts: counts,
