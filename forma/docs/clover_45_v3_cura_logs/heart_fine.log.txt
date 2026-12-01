@@ -1,0 +1,37 @@
+Diagnostic input SHA-256: 8022065cde1da97425f93ae88819b76f649833333ef3c3ad67364718840c2b1e; profile: fine
+
+Cura_SteamEngine version 5.11.0-alpha.0
+
+Copyright (C) 2024 Ultimaker
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU Affero General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU Affero General Public License for more details.
+
+You should have received a copy of the GNU Affero General Public License
+along with this program.  If not, see <http://www.gnu.org/licenses/>.
+[2026-12-01 12:21:46.528] [info] Emscripten communication initialized
+[2026-12-01 12:21:46.546] [info] From this point on, force the parser to read values of non-leaf settings, instead of skipping over them as is proper.
+[2026-12-01 12:21:46.645] [info] loading '/probe.stl' took 0.016 seconds
+[2026-12-01 12:21:46.646] [info] Loaded from disk in 0.100205564s
+
+
+[2026-12-01 12:21:46.779] [info] Progress: start accomplished in 0.085s
+[2026-12-01 12:21:46.787] [info] Starting slice...
+[2026-12-01 12:21:46.787] [info] Slicing model...
+[2026-12-01 12:21:46.793] [info] Slice of mesh took 0.005 seconds
+[2026-12-01 12:21:46.857] [info] Make polygons took 0.064 seconds
+[2026-12-01 12:21:46.857] [info] Progress: slice accomplished in 0.079s
+[2026-12-01 12:21:46.858] [info] Starting layerparts...
+[2026-12-01 12:21:46.895] [info] Progress: layerparts accomplished in 0.037s
+[2026-12-01 12:21:46.895] [info] Starting inset+skin...
+[2026-12-01 12:21:48.443] [info] Progress: inset+skin accomplished in 1.549s
+[2026-12-01 12:21:48.444] [info] Starting support...
+Aborted(Assertion failed: Exception thrown, but exception catching is not enabled. Compile with -sNO_DISABLE_EXCEPTION_CATCHING or -sEXCEPTION_CATCHING_ALLOWED=[..] to catch.)
+RuntimeError: Aborted(Assertion failed: Exception thrown, but exception catching is not enabled. Compile with -sNO_DISABLE_EXCEPTION_CATCHING or -sEXCEPTION_CATCHING_ALLOWED=[..] to catch.)

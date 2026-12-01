@@ -1,0 +1,75 @@
+Diagnostic input SHA-256: e31804162969450145883dce201a041926705675ef712473cd5b532927032071; profile: standard
+
+Cura_SteamEngine version 5.11.0-alpha.0
+
+Copyright (C) 2024 Ultimaker
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU Affero General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU Affero General Public License for more details.
+
+You should have received a copy of the GNU Affero General Public License
+along with this program.  If not, see <http://www.gnu.org/licenses/>.
+[2026-12-01 12:21:41.112] [info] Emscripten communication initialized
+[2026-12-01 12:21:41.126] [info] From this point on, force the parser to read values of non-leaf settings, instead of skipping over them as is proper.
+[2026-12-01 12:21:41.206] [info] loading '/probe.stl' took 0.026 seconds
+[2026-12-01 12:21:41.207] [info] Loaded from disk in 0.081044965s
+
+
+[2026-12-01 12:21:41.393] [info] Progress: start accomplished in 0.142s
+[2026-12-01 12:21:41.397] [info] Starting slice...
+[2026-12-01 12:21:41.397] [info] Slicing model...
+[2026-12-01 12:21:41.418] [info] Slice of mesh took 0.021 seconds
+[2026-12-01 12:21:41.458] [info] Make polygons took 0.041 seconds
+[2026-12-01 12:21:41.459] [info] Progress: slice accomplished in 0.066s
+[2026-12-01 12:21:41.459] [info] Starting layerparts...
+[2026-12-01 12:21:41.511] [info] Progress: layerparts accomplished in 0.052s
+[2026-12-01 12:21:41.511] [info] Starting inset+skin...
+[2026-12-01 12:21:44.290] [info] Progress: inset+skin accomplished in 2.779s
+[2026-12-01 12:21:44.290] [info] Starting support...
+[2026-12-01 12:21:46.314] [warning] Failing to discretize parabola! Must add an apex or one of the endpoints.
+[2026-12-01 12:21:46.745] [info] Progress: support accomplished in 2.455s
+[2026-12-01 12:21:46.745] [info] Starting export...
+[2026-12-01 12:21:47.013] [info] ┌ Layer export [0] accomplished in 0.245s
+[2026-12-01 12:21:47.013] [info] ├── Init:       0.028s
+[2026-12-01 12:21:47.013] [info] ├── Skirt/brim: 0.012s
+[2026-12-01 12:21:47.013] [info] ├── Supports:   0.083s
+[2026-12-01 12:21:47.013] [info] └── Mesh 0:     0.122s
+[2026-12-01 12:21:47.170] [info] ┌ Layer export [1] accomplished in 0.156s
+[2026-12-01 12:21:47.170] [info] ├── Supports: 0.019s
+[2026-12-01 12:21:47.170] [info] └── Mesh 0:   0.136s
+[2026-12-01 12:21:47.318] [info] ┌ Layer export [2] accomplished in 0.148s
+[2026-12-01 12:21:47.318] [info] ├── Supports: 0.018s
+[2026-12-01 12:21:47.318] [info] └── Mesh 0:   0.129s
+[2026-12-01 12:21:47.547] [info] ┌ Layer export [3] accomplished in 0.229s
+[2026-12-01 12:21:47.547] [info] └── Mesh 0: 0.227s
+[2026-12-01 12:21:47.759] [info] ┌ Layer export [4] accomplished in 0.211s
+[2026-12-01 12:21:47.759] [info] ├── Supports: 0.039s
+[2026-12-01 12:21:47.759] [info] └── Mesh 0:   0.172s
+[2026-12-01 12:21:48.091] [info] ┌ Layer export [5] accomplished in 0.298s
+[2026-12-01 12:21:48.091] [info] └── Mesh 0: 0.295s
+[2026-12-01 12:21:48.365] [info] ┌ Layer export [6] accomplished in 0.209s
+[2026-12-01 12:21:48.365] [info] ├── Init:   0.029s
+[2026-12-01 12:21:48.365] [info] └── Mesh 0: 0.176s
+[2026-12-01 12:21:48.566] [info] ┌ Layer export [7] accomplished in 0.186s
+[2026-12-01 12:21:48.567] [info] └── Mesh 0: 0.184s
+[2026-12-01 12:21:48.712] [info] ┌ Layer export [8] accomplished in 0.128s
+[2026-12-01 12:21:48.712] [info] └── Mesh 0: 0.118s
+[2026-12-01 12:21:49.920] [info] Skipped time reporting for layers [9...33]
+[2026-12-01 12:21:49.920] [info] ┌ Layer export [33] accomplished in 0.100s
+[2026-12-01 12:21:49.920] [info] ├── Supports: 0.021s
+[2026-12-01 12:21:49.920] [info] └── Mesh 0:   0.079s
+[2026-12-01 12:21:50.110] [info] Progress: export accomplished in 3.365s
+[2026-12-01 12:21:50.110] [info] Total time elapsed 8.860s
+
+[2026-12-01 12:21:50.111] [info] Print time (s): 835
+[2026-12-01 12:21:50.111] [info] Print time (hr|min|s): 0h 13m 55s
+[2026-12-01 12:21:50.111] [info] Filament (mm^3): 1778
+[2026-12-01 12:21:50.112] [info] Extruder 0 used 1778.9875473059722 [mm] of filament
+Saved diagnostic: /tmp/clover-v3-cura/slices/button_body_04.json; layers=37; support segments=3096

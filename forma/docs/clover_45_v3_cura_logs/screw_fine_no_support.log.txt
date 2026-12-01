@@ -1,0 +1,45 @@
+Diagnostic input SHA-256: 77726cdfe6c292f88c3161a38c0102e5d42aae3f3506224891f633d72c7403fd; profile: fine_no_support
+
+Cura_SteamEngine version 5.11.0-alpha.0
+
+Copyright (C) 2024 Ultimaker
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU Affero General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU Affero General Public License for more details.
+
+You should have received a copy of the GNU Affero General Public License
+along with this program.  If not, see <http://www.gnu.org/licenses/>.
+[2026-12-01 12:24:37.404] [info] Emscripten communication initialized
+[2026-12-01 12:24:37.406] [info] From this point on, force the parser to read values of non-leaf settings, instead of skipping over them as is proper.
+[2026-12-01 12:24:37.471] [info] loading '/probe.stl' took 0.024 seconds
+[2026-12-01 12:24:37.472] [info] Loaded from disk in 0.066256344s
+
+
+[2026-12-01 12:24:37.519] [info] Progress: start accomplished in 0.027s
+[2026-12-01 12:24:37.519] [info] Starting slice...
+[2026-12-01 12:24:37.519] [info] Slicing model...
+[2026-12-01 12:24:37.536] [info] Slice of mesh took 0.016 seconds
+[2026-12-01 12:24:37.567] [info] Make polygons took 0.032 seconds
+[2026-12-01 12:24:37.568] [info] Progress: slice accomplished in 0.049s
+[2026-12-01 12:24:37.568] [info] Starting layerparts...
+[2026-12-01 12:24:37.594] [info] Progress: layerparts accomplished in 0.026s
+[2026-12-01 12:24:37.594] [info] Starting inset+skin...
+[2026-12-01 12:24:38.024] [info] Progress: inset+skin accomplished in 0.429s
+[2026-12-01 12:24:38.024] [info] Starting support...
+[2026-12-01 12:24:38.041] [info] Progress: support accomplished in 0.017s
+[2026-12-01 12:24:38.041] [info] Starting export...
+[2026-12-01 12:24:38.585] [info] Progress: export accomplished in 0.545s
+[2026-12-01 12:24:38.585] [info] Total time elapsed 1.093s
+
+[2026-12-01 12:24:38.586] [info] Print time (s): 655
+[2026-12-01 12:24:38.587] [info] Print time (hr|min|s): 0h 10m 55s
+[2026-12-01 12:24:38.587] [info] Filament (mm^3): 37
+[2026-12-01 12:24:38.587] [info] Extruder 0 used 37.69652946760863 [mm] of filament
+Saved diagnostic: /tmp/clover-v3-cura/slices/screw_fine_no_support.json; layers=74; support segments=0
