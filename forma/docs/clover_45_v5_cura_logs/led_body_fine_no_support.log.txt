@@ -1,0 +1,47 @@
+Diagnostic input SHA-256: a42e33e130826dd2a9f734641668b75ff7a695e5188d52e28d3113b8d2fb4941; profile: fine_no_support
+
+Cura_SteamEngine version 5.11.0-alpha.0
+
+Copyright (C) 2024 Ultimaker
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU Affero General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU Affero General Public License for more details.
+
+You should have received a copy of the GNU Affero General Public License
+along with this program.  If not, see <http://www.gnu.org/licenses/>.
+[2026-12-01 15:52:14.199] [info] Emscripten communication initialized
+[2026-12-01 15:52:14.201] [info] From this point on, force the parser to read values of non-leaf settings, instead of skipping over them as is proper.
+[2026-12-01 15:52:14.246] [info] loading '/probe.stl' took 0.010 seconds
+[2026-12-01 15:52:14.247] [info] Loaded from disk in 0.046186038s
+
+
+[2026-12-01 15:52:14.300] [info] Progress: start accomplished in 0.034s
+[2026-12-01 15:52:14.303] [info] Starting slice...
+[2026-12-01 15:52:14.304] [info] Slicing model...
+[2026-12-01 15:52:14.310] [info] Slice of mesh took 0.006 seconds
+[2026-12-01 15:52:14.352] [info] Make polygons took 0.042 seconds
+[2026-12-01 15:52:14.353] [info] Progress: slice accomplished in 0.052s
+[2026-12-01 15:52:14.353] [info] Starting layerparts...
+[2026-12-01 15:52:14.371] [info] Progress: layerparts accomplished in 0.018s
+[2026-12-01 15:52:14.371] [info] Starting inset+skin...
+[2026-12-01 15:52:15.367] [info] Progress: inset+skin accomplished in 0.997s
+[2026-12-01 15:52:15.367] [info] Starting support...
+[2026-12-01 15:52:15.389] [info] Progress: support accomplished in 0.022s
+[2026-12-01 15:52:15.389] [info] Starting export...
+[2026-12-01 15:52:15.974] [error] transition on segment lies outside of segment!
+[2026-12-01 15:52:16.385] [info] Skipped 83 duplicate messages..
+[2026-12-01 15:52:16.385] [info] Progress: export accomplished in 0.996s
+[2026-12-01 15:52:16.386] [info] Total time elapsed 2.119s
+
+[2026-12-01 15:52:16.387] [info] Print time (s): 1331
+[2026-12-01 15:52:16.387] [info] Print time (hr|min|s): 0h 22m 11s
+[2026-12-01 15:52:16.387] [info] Filament (mm^3): 348
+[2026-12-01 15:52:16.387] [info] Extruder 0 used 348.0351326706375 [mm] of filament
+Saved diagnostic: /tmp/clover-v5-final/slices/led_body_fine_no_support.json; layers=103; support segments=0

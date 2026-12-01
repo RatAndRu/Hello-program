@@ -1,0 +1,36 @@
+Diagnostic input SHA-256: a42e33e130826dd2a9f734641668b75ff7a695e5188d52e28d3113b8d2fb4941; profile: fine
+
+Cura_SteamEngine version 5.11.0-alpha.0
+
+Copyright (C) 2024 Ultimaker
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU Affero General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU Affero General Public License for more details.
+
+You should have received a copy of the GNU Affero General Public License
+along with this program.  If not, see <http://www.gnu.org/licenses/>.
+[2026-12-01 15:52:16.618] [info] Emscripten communication initialized
+[2026-12-01 15:52:16.620] [info] From this point on, force the parser to read values of non-leaf settings, instead of skipping over them as is proper.
+[2026-12-01 15:52:16.653] [info] loading '/probe.stl' took 0.007 seconds
+[2026-12-01 15:52:16.654] [info] Loaded from disk in 0.033921934s
+
+
+[2026-12-01 15:52:16.688] [info] Progress: start accomplished in 0.018s
+[2026-12-01 15:52:16.691] [info] Starting slice...
+[2026-12-01 15:52:16.691] [info] Slicing model...
+[2026-12-01 15:52:16.699] [info] Slice of mesh took 0.007 seconds
+[2026-12-01 15:52:16.745] [info] Make polygons took 0.047 seconds
+[2026-12-01 15:52:16.746] [info] Progress: slice accomplished in 0.058s
+[2026-12-01 15:52:16.746] [info] Starting layerparts...
+[2026-12-01 15:52:16.764] [info] Progress: layerparts accomplished in 0.018s
+[2026-12-01 15:52:16.764] [info] Starting inset+skin...
+[2026-12-01 15:52:17.697] [info] Progress: inset+skin accomplished in 0.933s
+[2026-12-01 15:52:17.697] [info] Starting support...
+RuntimeError: memory access out of bounds

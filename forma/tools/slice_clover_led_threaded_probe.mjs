@@ -5,9 +5,12 @@
  * "standard": 0.4 mm nozzle, 0.2 mm layers, no adhesion, support enabled.
  * "fine": 0.2 mm nozzle, 0.08 mm layers, brim, slow printing, support on.
  * "fine_no_support": same but support off, for comparison only. The fine
- * profiles are for two experimental screws, not tested printer profiles.
+ * profiles are diagnostics, not tested printer profiles.
  * The engine's in-memory G-code is discarded; only aggregate statistics and
- * a hash of the diagnostic STL are written to JSON.
+ * a hash of the diagnostic STL are written to JSON. Optional CLOVER_ROIS is
+ * a JSON array of {name, bounds:[xmin,ymin,xmax,ymax], layers:[first,last]}.
+ * It counts model/support segments intersecting selected machine-XY windows,
+ * not actual deposited widths, connectivity, part quality or printability.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -114,6 +117,31 @@ const text = engine.FS.readFile('/probe.gcode', {encoding: 'utf8'});
 if (!text.includes(';LAYER:0') || !text.includes('M82') || text.includes('\nM83')) throw new Error('Unsupported output');
 let layer = null, type = '', x = 0, y = 0, e = 0, layerCount = 0, xyExtrusion = 0;
 const counts = {}, supports = new Set();
+const regions = process.env.CLOVER_ROIS ? JSON.parse(process.env.CLOVER_ROIS) : null;
+if (regions !== null && (!Array.isArray(regions) || regions.some((r) =>
+  !r || typeof r.name !== 'string' || !r.name || !Array.isArray(r.bounds) || r.bounds.length !== 4 ||
+  !r.bounds.every(Number.isFinite) || r.bounds[0] >= r.bounds[2] || r.bounds[1] >= r.bounds[3] ||
+  !Array.isArray(r.layers) || r.layers.length !== 2 || !r.layers.every(Number.isInteger) ||
+  r.layers[0] < 0 || r.layers[0] > r.layers[1]) ||
+  new Set(regions.map((r) => r.name)).size !== regions.length)) {
+  throw new Error('Invalid CLOVER_ROIS; expected distinct named XY bounds and inclusive layer ranges');
+}
+if (regions) console.log(`Diagnostic windows (machine XY): ${JSON.stringify(regions)}`);
+const regionCounts = regions?.map((r) => ({...r, model_segments_by_layer: {}, support_segments_by_layer: {}}));
+// Segment/rectangle clipping; a mere intersection is counted, including a
+// short endpoint touch. It does not assert the whole beam was laid down.
+function intersectsBox(x0, y0, x1, y1, bounds) {
+  const [xmin, ymin, xmax, ymax] = bounds;
+  const dx = x1 - x0, dy = y1 - y0;
+  let lo = 0, hi = 1;
+  for (const [p, q] of [[-dx, x0-xmin], [dx, xmax-x0], [-dy, y0-ymin], [dy, ymax-y0]]) {
+    if (p === 0) { if (q < 0) return false; continue; }
+    const t = q / p;
+    if (p < 0) lo = Math.max(lo, t); else hi = Math.min(hi, t);
+    if (lo > hi) return false;
+  }
+  return true;
+}
 const number = /([XYZE])(-?(?:\d+(?:\.\d*)?|\.\d+))/g;
 for (const line of text.split('\n')) {
   if (line.startsWith(';LAYER_COUNT:')) layerCount = Number(line.slice(13));
@@ -128,7 +156,16 @@ for (const line of text.split('\n')) {
     if (layer !== null && ne > e + 1e-6 && Math.hypot(nx-x, ny-y) > 1e-8) {
       counts[type] = (counts[type] ?? 0) + 1;
       xyExtrusion += ne - e;
-      if (type === 'SUPPORT' || type.startsWith('SUPPORT-')) supports.add(layer);
+      const isSupport = type === 'SUPPORT' || type.startsWith('SUPPORT-');
+      if (isSupport) supports.add(layer);
+      if (regionCounts && type !== 'SKIRT') {
+        for (const region of regionCounts) {
+          if (layer < region.layers[0] || layer > region.layers[1] ||
+              !intersectsBox(x, y, nx, ny, region.bounds)) continue;
+          const selected = isSupport ? region.support_segments_by_layer : region.model_segments_by_layer;
+          selected[layer] = (selected[layer] ?? 0) + 1;
+        }
+      }
     }
     x = nx; y = ny; e = ne;
   }
@@ -147,5 +184,9 @@ const output = {
   material_estimate_mm3: sliceInfo.material_estimates['0'],
   xy_extrusion_estimate_mm3: xyExtrusion * Math.PI * (settings.material_diameter / 2) ** 2,
 };
+if (regionCounts) {
+  output.region_diagnostic = 'Segment intersection with selected machine-XY windows only; not deposited-width or connectivity analysis.';
+  output.regions = regionCounts;
+}
 fs.writeFileSync(outputPath, JSON.stringify(output, null, 2) + '\n');
 console.log(`Saved diagnostic: ${outputPath}; layers=${layerCount}; support segments=${counts.SUPPORT ?? 0}`);
