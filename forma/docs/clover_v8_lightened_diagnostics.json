@@ -1,0 +1,1010 @@
+{
+  "diagnostic_only": "Cura WASM virtual probe, not printer G-code, a physical print, structural analysis or proof of safety. Estimates include generic supports; paths in windows do not prove connectivity.",
+  "source_v7_slotted_sha256": "930f9231b6b8f237701bc12e44810f9e1ae299c9076e75545408c4eaf2274f2d",
+  "engine": "@mosaicslicer/curaengine 0.0.3 / Cura_SteamEngine 5.11.0-alpha.0 (WASM)",
+  "definitions": "UltiMaker Cura 5.11.0; reset_flow_duration default patched to literal value 2",
+  "profile": "standard",
+  "settings": {
+    "machine_width": 220,
+    "machine_depth": 220,
+    "machine_height": 220,
+    "machine_center_is_zero": false,
+    "machine_extruder_count": 1,
+    "machine_start_gcode": "",
+    "machine_end_gcode": "",
+    "material_diameter": 1.75,
+    "wall_line_count": 2,
+    "top_layers": 4,
+    "bottom_layers": 4,
+    "infill_sparse_density": 20,
+    "infill_line_distance": 4,
+    "support_enable": true,
+    "support_type": "everywhere",
+    "support_angle": 50,
+    "support_structure": "normal",
+    "support_z_seam_min_distance": 0,
+    "support_z_distance": 0.2,
+    "support_top_distance": 0.2,
+    "support_bottom_distance": 0.2,
+    "machine_nozzle_size": 0.4,
+    "layer_height": 0.2,
+    "layer_height_0": 0.2,
+    "line_width": 0.4,
+    "wall_line_width": 0.4,
+    "wall_line_width_0": 0.4,
+    "wall_line_width_x": 0.4,
+    "support_infill_sparse_thickness": 0.2,
+    "adhesion_type": "none",
+    "speed_print": 50
+  },
+  "limitations": [
+    "The body V8 did not save slicer-estimated material or time under this generic profile.",
+    "V7 and V8 body probes use identical body orientation; the V7 solid and slotted plates produce the same body and slider STL hashes.",
+    "Region segment counts only show intersections with windows, not continuous deposited material.",
+    "Spring V7 control STL has the identical SHA-256 to the V7 slotted test spring.",
+    "Cura reports a parabola discretization warning on the body and some coupons; inspect own layers.",
+    "The mock switch lever motion and LED brightness are prescribed by the scene; collision-free poses do not prove real switch actuation or an electrical circuit."
+  ],
+  "probes": {
+    "v7_body": {
+      "source_mesh_sha256": "5f6cc06a60181f27c5d50c503ea67c5d086cbd6b4812bf276080bfc1423edd83",
+      "layer_count": 85,
+      "material_estimate_mm3": 8944.17412552112,
+      "print_time_from_engine_log_seconds": 4097,
+      "segment_counts": {
+        "SKIRT": 1076,
+        "SUPPORT": 7763,
+        "WALL-INNER": 36875,
+        "WALL-OUTER": 41012,
+        "SKIN": 14714,
+        "FILL": 4031
+      },
+      "warnings": [
+        "[warning] Failing to discretize parabola! Must add an apex or one of the endpoints."
+      ],
+      "support_layers_count": 40,
+      "regions": [
+        {
+          "name": "left_a",
+          "bounds": [
+            124.5,
+            134.15,
+            125.1,
+            135.55
+          ],
+          "layers": [
+            50,
+            74
+          ],
+          "model_segments_by_layer": {
+            "50": 8,
+            "51": 8,
+            "52": 8,
+            "53": 10,
+            "54": 7,
+            "55": 4,
+            "56": 2,
+            "57": 2,
+            "58": 2,
+            "59": 2,
+            "60": 2,
+            "61": 2,
+            "62": 2,
+            "63": 2,
+            "64": 2,
+            "65": 2,
+            "66": 2,
+            "67": 2,
+            "68": 2,
+            "69": 2,
+            "70": 2,
+            "71": 1,
+            "72": 2,
+            "73": 2,
+            "74": 2
+          },
+          "support_segments_by_layer": {}
+        },
+        {
+          "name": "right_a",
+          "bounds": [
+            148.9,
+            134.15,
+            149.5,
+            135.55
+          ],
+          "layers": [
+            50,
+            74
+          ],
+          "model_segments_by_layer": {
+            "50": 10,
+            "51": 8,
+            "52": 8,
+            "53": 10,
+            "54": 7,
+            "55": 4,
+            "56": 2,
+            "57": 2,
+            "58": 2,
+            "59": 2,
+            "60": 2,
+            "61": 2,
+            "62": 2,
+            "63": 2,
+            "64": 2,
+            "65": 2,
+            "66": 2,
+            "67": 2,
+            "68": 2,
+            "69": 2,
+            "70": 2,
+            "71": 1,
+            "72": 2,
+            "73": 2,
+            "74": 2
+          },
+          "support_segments_by_layer": {}
+        },
+        {
+          "name": "left_b",
+          "bounds": [
+            124.5,
+            131.2,
+            125.1,
+            132.6
+          ],
+          "layers": [
+            50,
+            74
+          ],
+          "model_segments_by_layer": {
+            "50": 8,
+            "51": 8,
+            "52": 8,
+            "53": 10,
+            "54": 7,
+            "55": 4,
+            "56": 2,
+            "57": 2,
+            "58": 2,
+            "59": 2,
+            "60": 2,
+            "61": 2,
+            "62": 2,
+            "63": 2,
+            "64": 2,
+            "65": 2,
+            "66": 2,
+            "67": 2,
+            "68": 2,
+            "69": 2,
+            "70": 2,
+            "71": 1,
+            "72": 2,
+            "73": 2,
+            "74": 2
+          },
+          "support_segments_by_layer": {}
+        },
+        {
+          "name": "right_b",
+          "bounds": [
+            148.9,
+            131.2,
+            149.5,
+            132.6
+          ],
+          "layers": [
+            50,
+            74
+          ],
+          "model_segments_by_layer": {
+            "50": 10,
+            "51": 8,
+            "52": 8,
+            "53": 10,
+            "54": 7,
+            "55": 4,
+            "56": 2,
+            "57": 2,
+            "58": 2,
+            "59": 2,
+            "60": 2,
+            "61": 2,
+            "62": 2,
+            "63": 2,
+            "64": 2,
+            "65": 2,
+            "66": 2,
+            "67": 2,
+            "68": 2,
+            "69": 2,
+            "70": 2,
+            "71": 1,
+            "72": 2,
+            "73": 2,
+            "74": 2
+          },
+          "support_segments_by_layer": {}
+        },
+        {
+          "name": "left_tooth_a",
+          "bounds": [
+            125.15,
+            134.15,
+            125.75,
+            135.55
+          ],
+          "layers": [
+            73,
+            75
+          ],
+          "model_segments_by_layer": {
+            "73": 1,
+            "74": 1,
+            "75": 1
+          },
+          "support_segments_by_layer": {}
+        },
+        {
+          "name": "right_tooth_a",
+          "bounds": [
+            148.25,
+            134.15,
+            148.85,
+            135.55
+          ],
+          "layers": [
+            73,
+            75
+          ],
+          "model_segments_by_layer": {
+            "73": 1,
+            "74": 1,
+            "75": 1
+          },
+          "support_segments_by_layer": {}
+        },
+        {
+          "name": "left_tooth_b",
+          "bounds": [
+            125.15,
+            131.2,
+            125.75,
+            132.6
+          ],
+          "layers": [
+            73,
+            75
+          ],
+          "model_segments_by_layer": {
+            "73": 1,
+            "74": 1,
+            "75": 1
+          },
+          "support_segments_by_layer": {}
+        },
+        {
+          "name": "right_tooth_b",
+          "bounds": [
+            148.25,
+            131.2,
+            148.85,
+            132.6
+          ],
+          "layers": [
+            73,
+            75
+          ],
+          "model_segments_by_layer": {
+            "73": 1,
+            "74": 1,
+            "75": 1
+          },
+          "support_segments_by_layer": {}
+        }
+      ],
+      "oriented_facet_sha256": "f21915b92e7cc4516bc640b925bf2bc0cecd5bfd22254b97a87a0ccdb9d65516"
+    },
+    "v7_slider": {
+      "source_mesh_sha256": "8e83fd8e1068d33b9f7e56f92ddaf7520f0adcdd3ae935ff76224f1460b3cb90",
+      "layer_count": 40,
+      "material_estimate_mm3": 69.90121255356772,
+      "print_time_from_engine_log_seconds": 107,
+      "segment_counts": {
+        "WALL-INNER": 319,
+        "WALL-OUTER": 787,
+        "SKIN": 404
+      },
+      "warnings": [],
+      "support_layers_count": 0,
+      "oriented_facet_sha256": "0b9234ccaa2fc0f480bfe5ec26764028f33ec9755c1402bfda243459e12b2f59"
+    },
+    "v7_slotted_spring": {
+      "source_mesh_sha256": "73f7117737ea4615e7b9d192ec7871ab2f78e35a7d0e32f6040c0a9d14eeea6b",
+      "layer_count": 7,
+      "material_estimate_mm3": 24.98778379183782,
+      "print_time_from_engine_log_seconds": 34,
+      "segment_counts": {
+        "WALL-INNER": 98,
+        "WALL-OUTER": 98,
+        "SKIN": 30
+      },
+      "warnings": [],
+      "support_layers_count": 0,
+      "oriented_facet_sha256": "cebf758c8e4351ad510b376384aa598c28597ae7378bee840340ea7996839a90"
+    },
+    "v8_body": {
+      "source_mesh_sha256": "6520d62e14d298eca9664678952149ef194219b23c69b080de2765539c6d21db",
+      "layer_count": 85,
+      "material_estimate_mm3": 9133.305626478837,
+      "print_time_from_engine_log_seconds": 4204,
+      "segment_counts": {
+        "SKIRT": 1146,
+        "SUPPORT": 7907,
+        "WALL-INNER": 38486,
+        "WALL-OUTER": 42588,
+        "SKIN": 16481,
+        "FILL": 4186
+      },
+      "warnings": [
+        "[warning] Failing to discretize parabola! Must add an apex or one of the endpoints."
+      ],
+      "support_layers_count": 40,
+      "regions": [
+        {
+          "name": "left_a",
+          "bounds": [
+            124.5,
+            134.15,
+            125.1,
+            135.55
+          ],
+          "layers": [
+            50,
+            74
+          ],
+          "model_segments_by_layer": {
+            "50": 2,
+            "51": 1,
+            "52": 1,
+            "53": 2,
+            "54": 2,
+            "55": 2,
+            "56": 2,
+            "57": 2,
+            "58": 2,
+            "59": 2,
+            "60": 2,
+            "61": 2,
+            "62": 2,
+            "63": 2,
+            "64": 2,
+            "65": 2,
+            "66": 2,
+            "67": 2,
+            "68": 2,
+            "69": 2,
+            "70": 2,
+            "71": 1,
+            "72": 2,
+            "73": 2,
+            "74": 2
+          },
+          "support_segments_by_layer": {}
+        },
+        {
+          "name": "right_a",
+          "bounds": [
+            148.9,
+            134.15,
+            149.5,
+            135.55
+          ],
+          "layers": [
+            50,
+            74
+          ],
+          "model_segments_by_layer": {
+            "50": 2,
+            "51": 1,
+            "52": 1,
+            "53": 2,
+            "54": 2,
+            "55": 2,
+            "56": 2,
+            "57": 2,
+            "58": 2,
+            "59": 2,
+            "60": 2,
+            "61": 2,
+            "62": 2,
+            "63": 2,
+            "64": 2,
+            "65": 2,
+            "66": 2,
+            "67": 2,
+            "68": 2,
+            "69": 2,
+            "70": 2,
+            "71": 1,
+            "72": 2,
+            "73": 2,
+            "74": 2
+          },
+          "support_segments_by_layer": {}
+        },
+        {
+          "name": "left_b",
+          "bounds": [
+            124.5,
+            131.2,
+            125.1,
+            132.6
+          ],
+          "layers": [
+            50,
+            74
+          ],
+          "model_segments_by_layer": {
+            "50": 2,
+            "51": 1,
+            "52": 1,
+            "53": 2,
+            "54": 2,
+            "55": 2,
+            "56": 2,
+            "57": 2,
+            "58": 2,
+            "59": 2,
+            "60": 2,
+            "61": 2,
+            "62": 2,
+            "63": 2,
+            "64": 2,
+            "65": 2,
+            "66": 2,
+            "67": 2,
+            "68": 2,
+            "69": 2,
+            "70": 2,
+            "71": 1,
+            "72": 2,
+            "73": 2,
+            "74": 2
+          },
+          "support_segments_by_layer": {}
+        },
+        {
+          "name": "right_b",
+          "bounds": [
+            148.9,
+            131.2,
+            149.5,
+            132.6
+          ],
+          "layers": [
+            50,
+            74
+          ],
+          "model_segments_by_layer": {
+            "50": 2,
+            "51": 1,
+            "52": 1,
+            "53": 2,
+            "54": 2,
+            "55": 2,
+            "56": 2,
+            "57": 2,
+            "58": 2,
+            "59": 2,
+            "60": 2,
+            "61": 2,
+            "62": 2,
+            "63": 2,
+            "64": 2,
+            "65": 2,
+            "66": 2,
+            "67": 2,
+            "68": 2,
+            "69": 2,
+            "70": 2,
+            "71": 1,
+            "72": 2,
+            "73": 2,
+            "74": 2
+          },
+          "support_segments_by_layer": {}
+        },
+        {
+          "name": "left_tooth_a",
+          "bounds": [
+            125.15,
+            134.15,
+            125.75,
+            135.55
+          ],
+          "layers": [
+            73,
+            75
+          ],
+          "model_segments_by_layer": {
+            "73": 1,
+            "74": 1,
+            "75": 1
+          },
+          "support_segments_by_layer": {}
+        },
+        {
+          "name": "right_tooth_a",
+          "bounds": [
+            148.25,
+            134.15,
+            148.85,
+            135.55
+          ],
+          "layers": [
+            73,
+            75
+          ],
+          "model_segments_by_layer": {
+            "73": 1,
+            "74": 1,
+            "75": 1
+          },
+          "support_segments_by_layer": {}
+        },
+        {
+          "name": "left_tooth_b",
+          "bounds": [
+            125.15,
+            131.2,
+            125.75,
+            132.6
+          ],
+          "layers": [
+            73,
+            75
+          ],
+          "model_segments_by_layer": {
+            "73": 1,
+            "74": 1,
+            "75": 1
+          },
+          "support_segments_by_layer": {}
+        },
+        {
+          "name": "right_tooth_b",
+          "bounds": [
+            148.25,
+            131.2,
+            148.85,
+            132.6
+          ],
+          "layers": [
+            73,
+            75
+          ],
+          "model_segments_by_layer": {
+            "73": 1,
+            "74": 1,
+            "75": 1
+          },
+          "support_segments_by_layer": {}
+        }
+      ],
+      "oriented_facet_sha256": "fe7129946c9e0404c8c2ba5221367cd792887db0f6aaeaba0d0c038fb9ba8067"
+    },
+    "v8_four_clip_coupon_body": {
+      "source_mesh_sha256": "9d5d9ad9f491949fff2febefe3ace7f9441c366e5130436fbb9c4e01909d55e6",
+      "layer_count": 85,
+      "material_estimate_mm3": 2805.180825086756,
+      "print_time_from_engine_log_seconds": 1725,
+      "segment_counts": {
+        "SKIRT": 472,
+        "SUPPORT": 5183,
+        "WALL-INNER": 6565,
+        "WALL-OUTER": 8625,
+        "SKIN": 4010,
+        "FILL": 1040
+      },
+      "warnings": [
+        "[warning] Failing to discretize parabola! Must add an apex or one of the endpoints."
+      ],
+      "support_layers_count": 40,
+      "regions": [
+        {
+          "name": "left_a",
+          "bounds": [
+            119.5,
+            121.15,
+            120.1,
+            122.55
+          ],
+          "layers": [
+            50,
+            74
+          ],
+          "model_segments_by_layer": {
+            "50": 2,
+            "51": 1,
+            "52": 1,
+            "53": 2,
+            "54": 2,
+            "55": 2,
+            "56": 2,
+            "57": 2,
+            "58": 2,
+            "59": 2,
+            "60": 2,
+            "61": 2,
+            "62": 2,
+            "63": 2,
+            "64": 2,
+            "65": 2,
+            "66": 2,
+            "67": 2,
+            "68": 2,
+            "69": 2,
+            "70": 2,
+            "71": 1,
+            "72": 2,
+            "73": 2,
+            "74": 2
+          },
+          "support_segments_by_layer": {}
+        },
+        {
+          "name": "right_a",
+          "bounds": [
+            143.9,
+            121.15,
+            144.5,
+            122.55
+          ],
+          "layers": [
+            50,
+            74
+          ],
+          "model_segments_by_layer": {
+            "50": 2,
+            "51": 1,
+            "52": 1,
+            "53": 2,
+            "54": 2,
+            "55": 2,
+            "56": 2,
+            "57": 2,
+            "58": 2,
+            "59": 2,
+            "60": 2,
+            "61": 2,
+            "62": 2,
+            "63": 2,
+            "64": 2,
+            "65": 2,
+            "66": 2,
+            "67": 2,
+            "68": 2,
+            "69": 2,
+            "70": 2,
+            "71": 1,
+            "72": 2,
+            "73": 2,
+            "74": 2
+          },
+          "support_segments_by_layer": {}
+        },
+        {
+          "name": "left_b",
+          "bounds": [
+            119.5,
+            118.2,
+            120.1,
+            119.6
+          ],
+          "layers": [
+            50,
+            74
+          ],
+          "model_segments_by_layer": {
+            "50": 2,
+            "51": 1,
+            "52": 1,
+            "53": 2,
+            "54": 2,
+            "55": 2,
+            "56": 2,
+            "57": 2,
+            "58": 2,
+            "59": 2,
+            "60": 2,
+            "61": 2,
+            "62": 2,
+            "63": 2,
+            "64": 2,
+            "65": 2,
+            "66": 2,
+            "67": 2,
+            "68": 2,
+            "69": 2,
+            "70": 2,
+            "71": 1,
+            "72": 2,
+            "73": 2,
+            "74": 2
+          },
+          "support_segments_by_layer": {}
+        },
+        {
+          "name": "right_b",
+          "bounds": [
+            143.9,
+            118.2,
+            144.5,
+            119.6
+          ],
+          "layers": [
+            50,
+            74
+          ],
+          "model_segments_by_layer": {
+            "50": 2,
+            "51": 1,
+            "52": 1,
+            "53": 2,
+            "54": 2,
+            "55": 2,
+            "56": 2,
+            "57": 2,
+            "58": 2,
+            "59": 2,
+            "60": 2,
+            "61": 2,
+            "62": 2,
+            "63": 2,
+            "64": 2,
+            "65": 2,
+            "66": 2,
+            "67": 2,
+            "68": 2,
+            "69": 2,
+            "70": 2,
+            "71": 1,
+            "72": 2,
+            "73": 2,
+            "74": 2
+          },
+          "support_segments_by_layer": {}
+        },
+        {
+          "name": "left_tooth_a",
+          "bounds": [
+            120.15,
+            121.15,
+            120.75,
+            122.55
+          ],
+          "layers": [
+            73,
+            75
+          ],
+          "model_segments_by_layer": {
+            "73": 1,
+            "74": 1,
+            "75": 1
+          },
+          "support_segments_by_layer": {}
+        },
+        {
+          "name": "right_tooth_a",
+          "bounds": [
+            143.25,
+            121.15,
+            143.85,
+            122.55
+          ],
+          "layers": [
+            73,
+            75
+          ],
+          "model_segments_by_layer": {
+            "73": 1,
+            "74": 1,
+            "75": 1
+          },
+          "support_segments_by_layer": {}
+        },
+        {
+          "name": "left_tooth_b",
+          "bounds": [
+            120.15,
+            118.2,
+            120.75,
+            119.6
+          ],
+          "layers": [
+            73,
+            75
+          ],
+          "model_segments_by_layer": {
+            "73": 1,
+            "74": 1,
+            "75": 1
+          },
+          "support_segments_by_layer": {}
+        },
+        {
+          "name": "right_tooth_b",
+          "bounds": [
+            143.25,
+            118.2,
+            143.85,
+            119.6
+          ],
+          "layers": [
+            73,
+            75
+          ],
+          "model_segments_by_layer": {
+            "73": 1,
+            "74": 1,
+            "75": 1
+          },
+          "support_segments_by_layer": {}
+        }
+      ],
+      "oriented_facet_sha256": "c6b77ec6d05e678e9b158ff194f44013f7f7ad93fea4d34a04325ba2e6b0dc56"
+    },
+    "v8_slider": {
+      "source_mesh_sha256": "bce4c9969789aa5b8919d0f8b2afd19eb626a9d3547121d5f51316a2b548f260",
+      "layer_count": 40,
+      "material_estimate_mm3": 58.99769343518284,
+      "print_time_from_engine_log_seconds": 105,
+      "segment_counts": {
+        "WALL-INNER": 172,
+        "WALL-OUTER": 799,
+        "SKIN": 217
+      },
+      "warnings": [],
+      "support_layers_count": 0,
+      "oriented_facet_sha256": "e1feb4aa33e6880e1cf723468487fab83fc368929734ed7bc96ec8f3ff845f98"
+    },
+    "v8_slotted_spring": {
+      "source_mesh_sha256": "e5cec8a551285f29bdbd5f2eb56f288ccaeb75bb5f12857047760a1857557340",
+      "layer_count": 7,
+      "material_estimate_mm3": 20.560466098625035,
+      "print_time_from_engine_log_seconds": 30,
+      "segment_counts": {
+        "WALL-INNER": 86,
+        "WALL-OUTER": 110
+      },
+      "warnings": [],
+      "support_layers_count": 0,
+      "regions": [
+        {
+          "name": "rail_1",
+          "bounds": [
+            150,
+            138.95,
+            155,
+            139.65
+          ],
+          "layers": [
+            0,
+            3
+          ],
+          "model_segments_by_layer": {
+            "0": 2,
+            "1": 2,
+            "2": 2,
+            "3": 2
+          },
+          "support_segments_by_layer": {}
+        },
+        {
+          "name": "rail_2",
+          "bounds": [
+            150,
+            140.35,
+            155,
+            141.05
+          ],
+          "layers": [
+            0,
+            3
+          ],
+          "model_segments_by_layer": {
+            "0": 2,
+            "1": 2,
+            "2": 2,
+            "3": 2
+          },
+          "support_segments_by_layer": {}
+        },
+        {
+          "name": "slot",
+          "bounds": [
+            150,
+            139.75,
+            155,
+            140.25
+          ],
+          "layers": [
+            0,
+            3
+          ],
+          "model_segments_by_layer": {},
+          "support_segments_by_layer": {}
+        }
+      ],
+      "oriented_facet_sha256": "c407d0113fcda6d1767a586523ff9c9c4cec466f47b022e1885fa5ff6ef5c79a"
+    },
+    "v7_control_in_v8_coupon": {
+      "source_mesh_sha256": "73f7117737ea4615e7b9d192ec7871ab2f78e35a7d0e32f6040c0a9d14eeea6b",
+      "layer_count": 7,
+      "material_estimate_mm3": 24.98778379183782,
+      "print_time_from_engine_log_seconds": 34,
+      "segment_counts": {
+        "WALL-INNER": 98,
+        "WALL-OUTER": 98,
+        "SKIN": 30
+      },
+      "warnings": [],
+      "support_layers_count": 0,
+      "oriented_facet_sha256": "cebf758c8e4351ad510b376384aa598c28597ae7378bee840340ea7996839a90"
+    },
+    "v8_led_coupon_body": {
+      "source_mesh_sha256": "a721ddcff3210dbd9ed33d53758215ba3d4111813d7eb35b44e392fed2588664",
+      "layer_count": 41,
+      "material_estimate_mm3": 598.6849500590561,
+      "print_time_from_engine_log_seconds": 376,
+      "segment_counts": {
+        "SKIRT": 28,
+        "WALL-INNER": 1861,
+        "WALL-OUTER": 2369,
+        "SKIN": 1788,
+        "SUPPORT": 120,
+        "FILL": 133
+      },
+      "warnings": [],
+      "support_layers_count": 4,
+      "oriented_facet_sha256": "c7e60a6cbc15dd58513ffd64228997eed2ba8bf7f3c181cf16d5c64eebed8bef"
+    },
+    "v8_heart": {
+      "source_mesh_sha256": "1a8cde00828cad18a34c4cee90df247efe37b79e79913dc570836441e82c491d",
+      "layer_count": 35,
+      "material_estimate_mm3": 187.91380943410724,
+      "print_time_from_engine_log_seconds": 165,
+      "segment_counts": {
+        "WALL-INNER": 459,
+        "WALL-OUTER": 921,
+        "SKIN": 593
+      },
+      "warnings": [],
+      "support_layers_count": 0,
+      "oriented_facet_sha256": "3de8e6ff4fa04c2dd02146e3c6ab4d8279886afc6a8d10db93d28b5c4e25a13c"
+    },
+    "v8_button_coupon_body": {
+      "source_mesh_sha256": "bec976f1858b3c6ade1cbfa52496d91b0413a22adf9cc4f0143826a9c51b3aae",
+      "layer_count": 37,
+      "material_estimate_mm3": 1606.5352400052611,
+      "print_time_from_engine_log_seconds": 805,
+      "segment_counts": {
+        "SKIRT": 363,
+        "SUPPORT": 2949,
+        "WALL-INNER": 3792,
+        "WALL-OUTER": 3785,
+        "SKIN": 2993,
+        "FILL": 486
+      },
+      "warnings": [
+        "[warning] Failing to discretize parabola! Must add an apex or one of the endpoints."
+      ],
+      "support_layers_count": 34,
+      "oriented_facet_sha256": "6eefdee9741c5ce769f56c46e52b2b779d8790657fcfa2fa8255f614c564aae8"
+    }
+  },
+  "mesh_hashes_note": "source_mesh_sha256 is the exact sliced binary STL; oriented_facet_sha256 hashes little-endian float32 vertex coordinates after normalizing signed zero, cyclically rotating each face to its lexicographically least vertex, and sorting faces. It is independent of STL face order but preserves winding. Normals are derived and excluded. Implementation and regression checks: forma/tests/test_clover_led_v8_lightened.py."
+}
