@@ -1,0 +1,1170 @@
+{
+  "diagnostic_only": "Generic Cura WASM virtual slices; no G-code retained. Not a physical print, printer profile, force/fatigue test, wiring plan or proof of safety.",
+  "notes": "ROI counts are segment intersections, not deposited width or connectivity. Winding-preserving float32 triangle hashes ignore facet order; raw STL hashes bind the exact inputs sliced here and can vary with ordering. Estimates include generic supports.",
+  "source_v9_sha256": "162beb03ecc0c294b887c6faba352563b6bd10b483c99a6964c1f55a8579ea9f",
+  "assembly_sha256": "f4e7b251a82219d2ffef15a0e0b9c27d4502b40765e6a066d16e1b39b7e23458",
+  "plates_sha256": {
+    "clover_45_V10_REPAIRED_SEPARATE_PARTS.3mf": "6f59a04629550b53c2c6ea648de4b4ee5b2e731a2d6d6cde5859180d4df622bf",
+    "clover_45_V10_REPAIRED_BUTTON_SPRING_COMPARE.3mf": "2509c2da9f36ab28885e0e8c5ab6eeb0c2db0263f81fdd4e98ec8f1c7881093f",
+    "clover_45_V10_REPAIRED_SLIDER_TEST.3mf": "7df610ba1b78e18c7ed2dda150512d3c101ad0750ab799a6cd4ff17eea8eff7a",
+    "clover_45_V10_REPAIRED_LED_TEST.3mf": "4d9d2e58717347b6ad089e4f54c8533acde5262334230c91b55394f04ac0f22d",
+    "clover_45_V10_REPAIRED_FOUR_CLIP_TEST.3mf": "31672e6b4f21cf2a9a707c160c98f6c2c26d8ea87d70d8100cca91cb7e2d068a",
+    "clover_45_V10_REPAIRED_THREE_THREAD_TESTS.3mf": "8a2ebef1b8d630dd2b32dbe9d638672576fb5d19c7f4ea4035331d9c33b94c94"
+  },
+  "probes": {
+    "body": {
+      "diagnostic_only": "Generic virtual slice, NOT FOR PRINTING OR USE. G-code discarded.",
+      "source_mesh_sha256": "4d2d18339c3359a08c1b6dd5f966e86c7e0b997be459177233ae2252a9538b03",
+      "warnings": [],
+      "layer_count": 85,
+      "segment_counts": {
+        "SKIRT": 1104,
+        "SUPPORT": 8715,
+        "WALL-INNER": 39088,
+        "WALL-OUTER": 43835,
+        "SKIN": 16801,
+        "FILL": 4134
+      },
+      "support_layers": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33
+      ],
+      "print_time_from_engine_log_seconds": 4294,
+      "time_estimates_seconds": {
+        "infill": 278.0223551943432,
+        "skin": 995.3433996049282,
+        "support": 177.5013224080515,
+        "inner_wall": 515.880822856839,
+        "move_combing": 664.986013149222,
+        "move_retraction": 519.478322176164,
+        "outer_wall": 1121.8419120486706,
+        "prime_tower": 0,
+        "skirt_brim": 21.23003079545603,
+        "support_infill": 0,
+        "support_interface": 0
+      },
+      "material_estimate_mm3": 9237.108948209127,
+      "xy_extrusion_estimate_mm3": 9237.108952617657,
+      "region_diagnostic": "Segment intersection with selected machine-XY windows only; not deposited-width or connectivity analysis.",
+      "regions": [
+        {
+          "name": "left_a",
+          "bounds": [
+            124.5,
+            134.15,
+            125.1,
+            135.55
+          ],
+          "layers": [
+            50,
+            74
+          ],
+          "model_segments_by_layer": {
+            "50": 1,
+            "51": 2,
+            "52": 2,
+            "53": 2,
+            "54": 2,
+            "55": 2,
+            "56": 2,
+            "57": 2,
+            "58": 2,
+            "59": 2,
+            "60": 2,
+            "61": 2,
+            "62": 2,
+            "63": 2,
+            "64": 2,
+            "65": 2,
+            "66": 2,
+            "67": 2,
+            "68": 2,
+            "69": 2,
+            "70": 2,
+            "71": 1,
+            "72": 2,
+            "73": 2,
+            "74": 2
+          },
+          "support_segments_by_layer": {}
+        },
+        {
+          "name": "right_a",
+          "bounds": [
+            148.9,
+            134.15,
+            149.5,
+            135.55
+          ],
+          "layers": [
+            50,
+            74
+          ],
+          "model_segments_by_layer": {
+            "50": 1,
+            "51": 2,
+            "52": 2,
+            "53": 2,
+            "54": 2,
+            "55": 2,
+            "56": 2,
+            "57": 2,
+            "58": 2,
+            "59": 2,
+            "60": 2,
+            "61": 2,
+            "62": 2,
+            "63": 2,
+            "64": 2,
+            "65": 2,
+            "66": 2,
+            "67": 2,
+            "68": 2,
+            "69": 2,
+            "70": 2,
+            "71": 1,
+            "72": 2,
+            "73": 2,
+            "74": 2
+          },
+          "support_segments_by_layer": {}
+        },
+        {
+          "name": "left_b",
+          "bounds": [
+            124.5,
+            131.2,
+            125.1,
+            132.6
+          ],
+          "layers": [
+            50,
+            74
+          ],
+          "model_segments_by_layer": {
+            "50": 1,
+            "51": 2,
+            "52": 2,
+            "53": 2,
+            "54": 2,
+            "55": 2,
+            "56": 2,
+            "57": 2,
+            "58": 2,
+            "59": 2,
+            "60": 2,
+            "61": 2,
+            "62": 2,
+            "63": 2,
+            "64": 2,
+            "65": 2,
+            "66": 2,
+            "67": 2,
+            "68": 2,
+            "69": 2,
+            "70": 2,
+            "71": 1,
+            "72": 2,
+            "73": 2,
+            "74": 2
+          },
+          "support_segments_by_layer": {}
+        },
+        {
+          "name": "right_b",
+          "bounds": [
+            148.9,
+            131.2,
+            149.5,
+            132.6
+          ],
+          "layers": [
+            50,
+            74
+          ],
+          "model_segments_by_layer": {
+            "50": 1,
+            "51": 2,
+            "52": 2,
+            "53": 2,
+            "54": 2,
+            "55": 2,
+            "56": 2,
+            "57": 2,
+            "58": 2,
+            "59": 2,
+            "60": 2,
+            "61": 2,
+            "62": 2,
+            "63": 2,
+            "64": 2,
+            "65": 2,
+            "66": 2,
+            "67": 2,
+            "68": 2,
+            "69": 2,
+            "70": 2,
+            "71": 1,
+            "72": 2,
+            "73": 2,
+            "74": 2
+          },
+          "support_segments_by_layer": {}
+        },
+        {
+          "name": "left_tooth_a",
+          "bounds": [
+            125.15,
+            134.15,
+            125.75,
+            135.55
+          ],
+          "layers": [
+            73,
+            75
+          ],
+          "model_segments_by_layer": {
+            "73": 1,
+            "74": 1,
+            "75": 1
+          },
+          "support_segments_by_layer": {}
+        },
+        {
+          "name": "right_tooth_a",
+          "bounds": [
+            148.25,
+            134.15,
+            148.85,
+            135.55
+          ],
+          "layers": [
+            73,
+            75
+          ],
+          "model_segments_by_layer": {
+            "73": 1,
+            "74": 1,
+            "75": 1
+          },
+          "support_segments_by_layer": {}
+        },
+        {
+          "name": "left_tooth_b",
+          "bounds": [
+            125.15,
+            131.2,
+            125.75,
+            132.6
+          ],
+          "layers": [
+            73,
+            75
+          ],
+          "model_segments_by_layer": {
+            "73": 1,
+            "74": 1,
+            "75": 1
+          },
+          "support_segments_by_layer": {}
+        },
+        {
+          "name": "right_tooth_b",
+          "bounds": [
+            148.25,
+            131.2,
+            148.85,
+            132.6
+          ],
+          "layers": [
+            73,
+            75
+          ],
+          "model_segments_by_layer": {
+            "73": 1,
+            "74": 1,
+            "75": 1
+          },
+          "support_segments_by_layer": {}
+        }
+      ],
+      "oriented_facet_sha256": "92eeefc18ddb50c0c60667470d56c1e46dbeb03b4ef9062300be3409b6f0e5e3",
+      "source_scene": "clover_keychain_led_v10_repaired_print_plate.forma",
+      "source_object": "на_столе_корпус"
+    },
+    "button_body": {
+      "diagnostic_only": "Generic virtual slice, NOT FOR PRINTING OR USE. G-code discarded.",
+      "source_mesh_sha256": "f16ffa65b737f173d3654c1b00c4a0236fb2d668cd385c2bfe252bd3d2bc15fb",
+      "warnings": [],
+      "layer_count": 37,
+      "segment_counts": {
+        "SKIRT": 363,
+        "SUPPORT": 3336,
+        "WALL-INNER": 3933,
+        "WALL-OUTER": 4109,
+        "SKIN": 3024,
+        "FILL": 488
+      },
+      "support_layers": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33
+      ],
+      "print_time_from_engine_log_seconds": 839,
+      "time_estimates_seconds": {
+        "infill": 21.61623026220554,
+        "skin": 218.38383512249447,
+        "support": 61.495566830371594,
+        "inner_wall": 82.39441773960142,
+        "move_combing": 101.22510643459141,
+        "move_retraction": 174.36678177206568,
+        "outer_wall": 172.57103273904548,
+        "prime_tower": 0,
+        "skirt_brim": 7.288308170013391,
+        "support_infill": 0,
+        "support_interface": 0
+      },
+      "material_estimate_mm3": 1623.6455238940903,
+      "xy_extrusion_estimate_mm3": 1623.645530154345,
+      "oriented_facet_sha256": "13474cb5ba9abfe8e40947b04cb218b5f1f9db8f69868b729afcb9f33b575206",
+      "source_scene": "clover_keychain_led_v10_repaired_button_test.forma",
+      "source_object": "на_столе_фрагмент"
+    },
+    "heart": {
+      "diagnostic_only": "Generic virtual slice, NOT FOR PRINTING OR USE. G-code discarded.",
+      "source_mesh_sha256": "9220039a5415c51b7150a4567a85fe0da52724ac2b1e3f04da811516ba493b5d",
+      "warnings": [],
+      "layer_count": 35,
+      "segment_counts": {
+        "WALL-INNER": 465,
+        "WALL-OUTER": 824,
+        "SKIN": 600
+      },
+      "support_layers": [],
+      "print_time_from_engine_log_seconds": 160,
+      "time_estimates_seconds": {
+        "infill": 0,
+        "skin": 51.299118325265184,
+        "support": 0,
+        "inner_wall": 6.615190545874496,
+        "move_combing": 8.056253294198138,
+        "move_retraction": 68.14146265496483,
+        "outer_wall": 26.553295172769083,
+        "prime_tower": 0,
+        "skirt_brim": 0,
+        "support_infill": 0,
+        "support_interface": 0
+      },
+      "material_estimate_mm3": 187.01869069948634,
+      "xy_extrusion_estimate_mm3": 187.01869945417815,
+      "oriented_facet_sha256": "2daa5a5e3d357f9603cc27e78e0bf0f4e61caeadf112e88c7fe724388efee923",
+      "source_scene": "clover_keychain_led_v10_repaired_print_plate.forma",
+      "source_object": "на_столе_сердце_верх"
+    },
+    "spring_v8": {
+      "diagnostic_only": "Generic virtual slice, NOT FOR PRINTING OR USE. G-code discarded.",
+      "source_mesh_sha256": "e5cec8a551285f29bdbd5f2eb56f288ccaeb75bb5f12857047760a1857557340",
+      "warnings": [],
+      "layer_count": 7,
+      "segment_counts": {
+        "WALL-INNER": 86,
+        "WALL-OUTER": 110
+      },
+      "support_layers": [],
+      "print_time_from_engine_log_seconds": 30,
+      "time_estimates_seconds": {
+        "infill": 0,
+        "skin": 0,
+        "support": 0,
+        "inner_wall": 3.1565064251807664,
+        "move_combing": 0.9161663167297859,
+        "move_retraction": 10.946351185329195,
+        "outer_wall": 15.618981241163485,
+        "prime_tower": 0,
+        "skirt_brim": 0,
+        "support_infill": 0,
+        "support_interface": 0
+      },
+      "material_estimate_mm3": 20.560466098625035,
+      "xy_extrusion_estimate_mm3": 20.56046973505302,
+      "region_diagnostic": "Segment intersection with selected machine-XY windows only; not deposited-width or connectivity analysis.",
+      "regions": [
+        {
+          "name": "rail_1",
+          "bounds": [
+            150,
+            138.95,
+            155,
+            139.65
+          ],
+          "layers": [
+            0,
+            3
+          ],
+          "model_segments_by_layer": {
+            "0": 2,
+            "1": 2,
+            "2": 2,
+            "3": 2
+          },
+          "support_segments_by_layer": {}
+        },
+        {
+          "name": "rail_2",
+          "bounds": [
+            150,
+            140.35,
+            155,
+            141.05
+          ],
+          "layers": [
+            0,
+            3
+          ],
+          "model_segments_by_layer": {
+            "0": 2,
+            "1": 2,
+            "2": 2,
+            "3": 2
+          },
+          "support_segments_by_layer": {}
+        },
+        {
+          "name": "slot",
+          "bounds": [
+            150,
+            139.75,
+            155,
+            140.25
+          ],
+          "layers": [
+            0,
+            3
+          ],
+          "model_segments_by_layer": {},
+          "support_segments_by_layer": {}
+        }
+      ],
+      "oriented_facet_sha256": "c407d0113fcda6d1767a586523ff9c9c4cec466f47b022e1885fa5ff6ef5c79a",
+      "source_scene": "clover_keychain_led_v10_repaired_button_test.forma",
+      "source_object": "на_столе_пружина"
+    },
+    "spring_v7_control": {
+      "diagnostic_only": "Generic virtual slice, NOT FOR PRINTING OR USE. G-code discarded.",
+      "source_mesh_sha256": "73f7117737ea4615e7b9d192ec7871ab2f78e35a7d0e32f6040c0a9d14eeea6b",
+      "warnings": [],
+      "layer_count": 7,
+      "segment_counts": {
+        "WALL-INNER": 98,
+        "WALL-OUTER": 98,
+        "SKIN": 30
+      },
+      "support_layers": [],
+      "print_time_from_engine_log_seconds": 34,
+      "time_estimates_seconds": {
+        "infill": 0,
+        "skin": 0.6466088711810372,
+        "support": 0,
+        "inner_wall": 3.9884457317055517,
+        "move_combing": 1.007863758126703,
+        "move_retraction": 12.49040559832277,
+        "outer_wall": 16.809633753383416,
+        "prime_tower": 0,
+        "skirt_brim": 0,
+        "support_infill": 0,
+        "support_interface": 0
+      },
+      "material_estimate_mm3": 24.98778379183782,
+      "xy_extrusion_estimate_mm3": 24.98777587183541,
+      "oriented_facet_sha256": "cebf758c8e4351ad510b376384aa598c28597ae7378bee840340ea7996839a90",
+      "source_scene": "clover_keychain_led_v10_repaired_button_test.forma",
+      "source_object": "на_столе_пружина_контроль"
+    },
+    "slider": {
+      "diagnostic_only": "Generic virtual slice, NOT FOR PRINTING OR USE. G-code discarded.",
+      "source_mesh_sha256": "7b9dcb19c4de70f69007575651395b86a67e44969b3af9fd45e6c553613cba8e",
+      "warnings": [],
+      "layer_count": 40,
+      "segment_counts": {
+        "WALL-INNER": 172,
+        "WALL-OUTER": 813,
+        "SKIN": 217
+      },
+      "support_layers": [],
+      "print_time_from_engine_log_seconds": 105,
+      "time_estimates_seconds": {
+        "infill": 0,
+        "skin": 7.24386393946724,
+        "support": 0,
+        "inner_wall": 4.015043473237773,
+        "move_combing": 3.8863204082623226,
+        "move_retraction": 57.99085830601729,
+        "outer_wall": 31.890717750900862,
+        "prime_tower": 0,
+        "skirt_brim": 0,
+        "support_infill": 0,
+        "support_interface": 0
+      },
+      "material_estimate_mm3": 58.81872507947398,
+      "xy_extrusion_estimate_mm3": 58.818714875508675,
+      "oriented_facet_sha256": "acf72af7cb441ae5a8b2279e0d4b4a307cc89c8f8606b4735e3764567e407349",
+      "source_scene": "clover_keychain_led_v10_repaired_print_plate.forma",
+      "source_object": "на_столе_ползунок"
+    },
+    "led_body": {
+      "diagnostic_only": "Generic virtual slice, NOT FOR PRINTING OR USE. G-code discarded.",
+      "source_mesh_sha256": "f5f928fa06cfa291e22e0aaf4ad826d5dca18a0c26cd442509fd66a027ce5683",
+      "warnings": [],
+      "layer_count": 41,
+      "segment_counts": {
+        "SKIRT": 36,
+        "WALL-INNER": 1865,
+        "WALL-OUTER": 2372,
+        "SKIN": 1780,
+        "SUPPORT": 140,
+        "FILL": 133
+      },
+      "support_layers": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "print_time_from_engine_log_seconds": 376,
+      "time_estimates_seconds": {
+        "infill": 6.3953581725930935,
+        "skin": 90.13139432250365,
+        "support": 1.5404825220370932,
+        "inner_wall": 49.17847544348828,
+        "move_combing": 38.65457481653395,
+        "move_retraction": 70.1640230912467,
+        "outer_wall": 119.42685530046708,
+        "prime_tower": 0,
+        "skirt_brim": 0.5532167788209587,
+        "support_infill": 0,
+        "support_interface": 0
+      },
+      "material_estimate_mm3": 598.7082673674978,
+      "xy_extrusion_estimate_mm3": 598.7082605760256,
+      "oriented_facet_sha256": "26ef5ca82964cc79dbef880d9ee003f6cd5cd16c9d65d64693c0b484e34022a4",
+      "source_scene": "clover_keychain_led_v10_repaired_led_test.forma",
+      "source_object": "на_столе_LED_фрагмент"
+    },
+    "holder_body": {
+      "diagnostic_only": "Generic virtual slice, NOT FOR PRINTING OR USE. G-code discarded.",
+      "source_mesh_sha256": "3e1b588533ad77aa790817e1d1796f90b9c33fb6da7e68af3aa296576665e508",
+      "warnings": [],
+      "layer_count": 85,
+      "segment_counts": {
+        "SKIRT": 374,
+        "SUPPORT": 4853,
+        "WALL-INNER": 6663,
+        "WALL-OUTER": 8883,
+        "SKIN": 4062,
+        "FILL": 1037
+      },
+      "support_layers": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34
+      ],
+      "print_time_from_engine_log_seconds": 1770,
+      "time_estimates_seconds": {
+        "infill": 70.01612984466507,
+        "skin": 312.19709863730014,
+        "support": 93.81772308515978,
+        "inner_wall": 149.04196019154986,
+        "move_combing": 128.75616860736315,
+        "move_retraction": 646.5241627083717,
+        "outer_wall": 359.3863987799725,
+        "prime_tower": 0,
+        "skirt_brim": 10.474712597423878,
+        "support_infill": 0,
+        "support_interface": 0
+      },
+      "material_estimate_mm3": 2806.2670441285345,
+      "xy_extrusion_estimate_mm3": 2806.2670422266883,
+      "region_diagnostic": "Segment intersection with selected machine-XY windows only; not deposited-width or connectivity analysis.",
+      "regions": [
+        {
+          "name": "left_a",
+          "bounds": [
+            119.5,
+            121.15,
+            120.1,
+            122.55
+          ],
+          "layers": [
+            50,
+            74
+          ],
+          "model_segments_by_layer": {
+            "50": 1,
+            "51": 2,
+            "52": 2,
+            "53": 2,
+            "54": 2,
+            "55": 2,
+            "56": 2,
+            "57": 2,
+            "58": 2,
+            "59": 2,
+            "60": 2,
+            "61": 2,
+            "62": 2,
+            "63": 2,
+            "64": 2,
+            "65": 2,
+            "66": 2,
+            "67": 2,
+            "68": 2,
+            "69": 2,
+            "70": 2,
+            "71": 1,
+            "72": 2,
+            "73": 2,
+            "74": 2
+          },
+          "support_segments_by_layer": {}
+        },
+        {
+          "name": "right_a",
+          "bounds": [
+            143.9,
+            121.15,
+            144.5,
+            122.55
+          ],
+          "layers": [
+            50,
+            74
+          ],
+          "model_segments_by_layer": {
+            "50": 1,
+            "51": 2,
+            "52": 2,
+            "53": 2,
+            "54": 2,
+            "55": 2,
+            "56": 2,
+            "57": 2,
+            "58": 2,
+            "59": 2,
+            "60": 2,
+            "61": 2,
+            "62": 2,
+            "63": 2,
+            "64": 2,
+            "65": 2,
+            "66": 2,
+            "67": 2,
+            "68": 2,
+            "69": 2,
+            "70": 2,
+            "71": 1,
+            "72": 2,
+            "73": 2,
+            "74": 2
+          },
+          "support_segments_by_layer": {}
+        },
+        {
+          "name": "left_b",
+          "bounds": [
+            119.5,
+            118.2,
+            120.1,
+            119.6
+          ],
+          "layers": [
+            50,
+            74
+          ],
+          "model_segments_by_layer": {
+            "50": 1,
+            "51": 2,
+            "52": 2,
+            "53": 2,
+            "54": 2,
+            "55": 2,
+            "56": 2,
+            "57": 2,
+            "58": 2,
+            "59": 2,
+            "60": 2,
+            "61": 2,
+            "62": 2,
+            "63": 2,
+            "64": 2,
+            "65": 2,
+            "66": 2,
+            "67": 2,
+            "68": 2,
+            "69": 2,
+            "70": 2,
+            "71": 1,
+            "72": 2,
+            "73": 2,
+            "74": 2
+          },
+          "support_segments_by_layer": {}
+        },
+        {
+          "name": "right_b",
+          "bounds": [
+            143.9,
+            118.2,
+            144.5,
+            119.6
+          ],
+          "layers": [
+            50,
+            74
+          ],
+          "model_segments_by_layer": {
+            "50": 1,
+            "51": 2,
+            "52": 2,
+            "53": 2,
+            "54": 2,
+            "55": 2,
+            "56": 2,
+            "57": 2,
+            "58": 2,
+            "59": 2,
+            "60": 2,
+            "61": 2,
+            "62": 2,
+            "63": 2,
+            "64": 2,
+            "65": 2,
+            "66": 2,
+            "67": 2,
+            "68": 2,
+            "69": 2,
+            "70": 2,
+            "71": 1,
+            "72": 2,
+            "73": 2,
+            "74": 2
+          },
+          "support_segments_by_layer": {}
+        },
+        {
+          "name": "left_tooth_a",
+          "bounds": [
+            120.15,
+            121.15,
+            120.75,
+            122.55
+          ],
+          "layers": [
+            73,
+            75
+          ],
+          "model_segments_by_layer": {
+            "73": 1,
+            "74": 1,
+            "75": 1
+          },
+          "support_segments_by_layer": {}
+        },
+        {
+          "name": "right_tooth_a",
+          "bounds": [
+            143.25,
+            121.15,
+            143.85,
+            122.55
+          ],
+          "layers": [
+            73,
+            75
+          ],
+          "model_segments_by_layer": {
+            "73": 1,
+            "74": 1,
+            "75": 1
+          },
+          "support_segments_by_layer": {}
+        },
+        {
+          "name": "left_tooth_b",
+          "bounds": [
+            120.15,
+            118.2,
+            120.75,
+            119.6
+          ],
+          "layers": [
+            73,
+            75
+          ],
+          "model_segments_by_layer": {
+            "73": 1,
+            "74": 1,
+            "75": 1
+          },
+          "support_segments_by_layer": {}
+        },
+        {
+          "name": "right_tooth_b",
+          "bounds": [
+            143.25,
+            118.2,
+            143.85,
+            119.6
+          ],
+          "layers": [
+            73,
+            75
+          ],
+          "model_segments_by_layer": {
+            "73": 1,
+            "74": 1,
+            "75": 1
+          },
+          "support_segments_by_layer": {}
+        }
+      ],
+      "oriented_facet_sha256": "f42499082ca5c10d3a046404918d47b13a43ad8ada54d9ce4363105e248ef03a",
+      "source_scene": "clover_keychain_led_v10_repaired_holder_test.forma",
+      "source_object": "на_столе_фрагмент_отсека"
+    },
+    "screw": {
+      "diagnostic_only": "Generic virtual slice, NOT FOR PRINTING OR USE. G-code discarded.",
+      "source_mesh_sha256": "d5ea38352ff88afb3e9fe41fc644a577176d6bedf0a30a6044084a49e56c5020",
+      "warnings": [],
+      "layer_count": 30,
+      "segment_counts": {
+        "WALL-INNER": 485,
+        "WALL-OUTER": 728,
+        "SKIN": 114,
+        "FILL": 38
+      },
+      "support_layers": [],
+      "print_time_from_engine_log_seconds": 64,
+      "time_estimates_seconds": {
+        "infill": 4.1012953571748705,
+        "skin": 3.1399406317866827,
+        "support": 0,
+        "inner_wall": 13.880983069431368,
+        "move_combing": 5.154385033333961,
+        "move_retraction": 12.460769668497226,
+        "outer_wall": 25.338236418069798,
+        "prime_tower": 0,
+        "skirt_brim": 0,
+        "support_infill": 0,
+        "support_interface": 0
+      },
+      "material_estimate_mm3": 38.627865994902265,
+      "xy_extrusion_estimate_mm3": 38.627864806249086,
+      "oriented_facet_sha256": "d8ad6228b36e47d91b92ef149a5a73af1285a30a883367bbb85c71b56cec31ca",
+      "source_scene": "clover_keychain_led_v10_repaired_thread_test.forma",
+      "source_object": "на_столе_винт_1"
+    },
+    "thread_block_1": {
+      "diagnostic_only": "Generic virtual slice, NOT FOR PRINTING OR USE. G-code discarded.",
+      "source_mesh_sha256": "ac67122321c21e3ed514a43a510c48aceac9ec272e285e42856a2e21effac2ba",
+      "warnings": [],
+      "layer_count": 32,
+      "segment_counts": {
+        "WALL-INNER": 1018,
+        "WALL-OUTER": 717,
+        "SKIN": 226,
+        "FILL": 89
+      },
+      "support_layers": [],
+      "print_time_from_engine_log_seconds": 180,
+      "time_estimates_seconds": {
+        "infill": 7.591933734657791,
+        "skin": 20.372789530092685,
+        "support": 0,
+        "inner_wall": 63.77870612795079,
+        "move_combing": 20.758423814853955,
+        "move_retraction": 4.676410529156769,
+        "outer_wall": 63.08238110091072,
+        "prime_tower": 0,
+        "skirt_brim": 0,
+        "support_infill": 0,
+        "support_interface": 0
+      },
+      "material_estimate_mm3": 214.60028311633164,
+      "xy_extrusion_estimate_mm3": 214.60028319481242,
+      "oriented_facet_sha256": "dd0180c2a6ca9272f6fda37d0567c2b6aa927d65a9d4e45bce4ea5292d4bcf3e",
+      "source_scene": "clover_keychain_led_v10_repaired_thread_test.forma",
+      "source_object": "на_столе_блок_1"
+    },
+    "thread_block_2": {
+      "diagnostic_only": "Generic virtual slice, NOT FOR PRINTING OR USE. G-code discarded.",
+      "source_mesh_sha256": "816fb40a06dfc896708bcfc4692355ba171f39a39fd8d0caaa393e6378157517",
+      "warnings": [],
+      "layer_count": 32,
+      "segment_counts": {
+        "WALL-INNER": 1146,
+        "WALL-OUTER": 732,
+        "SKIN": 206,
+        "FILL": 89
+      },
+      "support_layers": [],
+      "print_time_from_engine_log_seconds": 180,
+      "time_estimates_seconds": {
+        "infill": 7.265637260566138,
+        "skin": 19.957862915951505,
+        "support": 0,
+        "inner_wall": 65.24993802530668,
+        "move_combing": 19.90759956013559,
+        "move_retraction": 4.795117959732497,
+        "outer_wall": 63.812127524002456,
+        "prime_tower": 0,
+        "skirt_brim": 0,
+        "support_infill": 0,
+        "support_interface": 0
+      },
+      "material_estimate_mm3": 216.1394041051303,
+      "xy_extrusion_estimate_mm3": 216.13939901406516,
+      "oriented_facet_sha256": "b4e9e8b6189d7eae61f30d5b3761d7b737124f53e0288b3d6256c213e36656a1",
+      "source_scene": "clover_keychain_led_v10_repaired_thread_test.forma",
+      "source_object": "на_столе_блок_2"
+    },
+    "thread_block_3": {
+      "diagnostic_only": "Generic virtual slice, NOT FOR PRINTING OR USE. G-code discarded.",
+      "source_mesh_sha256": "198fcbaa7c947357c56998db296ab209ac3aef0d4a360588c8f76a18ac300598",
+      "warnings": [],
+      "layer_count": 32,
+      "segment_counts": {
+        "WALL-INNER": 1161,
+        "WALL-OUTER": 741,
+        "SKIN": 205,
+        "FILL": 88
+      },
+      "support_layers": [],
+      "print_time_from_engine_log_seconds": 179,
+      "time_estimates_seconds": {
+        "infill": 6.820770846813205,
+        "skin": 19.847736356591838,
+        "support": 0,
+        "inner_wall": 64.0272860833537,
+        "move_combing": 19.944103106063817,
+        "move_retraction": 4.918260982106122,
+        "outer_wall": 64.19871404274437,
+        "prime_tower": 0,
+        "skirt_brim": 0,
+        "support_infill": 0,
+        "support_interface": 0
+      },
+      "material_estimate_mm3": 215.40223615920402,
+      "xy_extrusion_estimate_mm3": 215.4022282248911,
+      "oriented_facet_sha256": "95a6524d660f91ccb7b6bd34dc9ef793982f583964f754d878dec5dcaf94e979",
+      "source_scene": "clover_keychain_led_v10_repaired_thread_test.forma",
+      "source_object": "на_столе_блок_3"
+    }
+  },
+  "engine": "@mosaicslicer/curaengine 0.0.3 / Cura_SteamEngine 5.11.0-alpha.0 (WASM)",
+  "definitions": "UltiMaker Cura 5.11.0; reset_flow_duration default patched to literal value 2",
+  "profile": "standard",
+  "settings": {
+    "machine_width": 220,
+    "machine_depth": 220,
+    "machine_height": 220,
+    "machine_center_is_zero": false,
+    "machine_extruder_count": 1,
+    "machine_start_gcode": "",
+    "machine_end_gcode": "",
+    "material_diameter": 1.75,
+    "wall_line_count": 2,
+    "top_layers": 4,
+    "bottom_layers": 4,
+    "infill_sparse_density": 20,
+    "infill_line_distance": 4,
+    "support_enable": true,
+    "support_type": "everywhere",
+    "support_angle": 50,
+    "support_structure": "normal",
+    "support_z_seam_min_distance": 0,
+    "support_z_distance": 0.2,
+    "support_top_distance": 0.2,
+    "support_bottom_distance": 0.2,
+    "machine_nozzle_size": 0.4,
+    "layer_height": 0.2,
+    "layer_height_0": 0.2,
+    "line_width": 0.4,
+    "wall_line_width": 0.4,
+    "wall_line_width_0": 0.4,
+    "wall_line_width_x": 0.4,
+    "support_infill_sparse_thickness": 0.2,
+    "adhesion_type": "none",
+    "speed_print": 50
+  },
+  "fine_screw": {
+    "diagnostic_only": "Generic virtual slice, NOT FOR PRINTING OR USE. G-code discarded.",
+    "source_mesh_sha256": "d5ea38352ff88afb3e9fe41fc644a577176d6bedf0a30a6044084a49e56c5020",
+    "engine": "@mosaicslicer/curaengine 0.0.3 / Cura_SteamEngine 5.11.0-alpha.0 (WASM)",
+    "definitions": "UltiMaker Cura 5.11.0; reset_flow_duration default patched to literal value 2",
+    "profile": "fine_no_support",
+    "settings": {
+      "machine_width": 220,
+      "machine_depth": 220,
+      "machine_height": 220,
+      "machine_center_is_zero": false,
+      "machine_extruder_count": 1,
+      "machine_start_gcode": "",
+      "machine_end_gcode": "",
+      "material_diameter": 1.75,
+      "wall_line_count": 2,
+      "top_layers": 4,
+      "bottom_layers": 4,
+      "infill_sparse_density": 20,
+      "infill_line_distance": 4,
+      "support_enable": false,
+      "support_type": "everywhere",
+      "support_angle": 50,
+      "support_structure": "normal",
+      "support_z_seam_min_distance": 0,
+      "support_z_distance": 0.2,
+      "support_top_distance": 0.2,
+      "support_bottom_distance": 0.2,
+      "machine_nozzle_size": 0.2,
+      "layer_height": 0.08,
+      "layer_height_0": 0.12,
+      "line_width": 0.2,
+      "wall_line_width": 0.2,
+      "wall_line_width_0": 0.2,
+      "wall_line_width_x": 0.2,
+      "support_infill_sparse_thickness": 0.08,
+      "adhesion_type": "brim",
+      "brim_width": 2,
+      "brim_line_count": 10,
+      "skirt_brim_line_width": 0.2,
+      "skirt_brim_minimal_length": 0,
+      "speed_print": 20,
+      "speed_wall_0": 15,
+      "speed_wall_x": 20,
+      "cool_min_layer_time": 8,
+      "cool_min_speed": 5,
+      "cool_lift_head": true
+    },
+    "warnings": [],
+    "layer_count": 74,
+    "segment_counts": {
+      "SKIRT": 360,
+      "WALL-INNER": 1681,
+      "WALL-OUTER": 1833,
+      "SKIN": 392,
+      "FILL": 127
+    },
+    "support_layers": [],
+    "print_time_from_engine_log_seconds": 656,
+    "time_estimates_seconds": {
+      "infill": 44.053177559086315,
+      "skin": 26.077672191125238,
+      "support": 0,
+      "inner_wall": 114.6901347625753,
+      "move_combing": 17.654549832115077,
+      "move_retraction": 45.30142481879264,
+      "outer_wall": 133.381099089567,
+      "prime_tower": 0,
+      "skirt_brim": 6.820245153187037,
+      "support_infill": 0,
+      "support_interface": 0
+    },
+    "material_estimate_mm3": 38.148864641118095,
+    "xy_extrusion_estimate_mm3": 38.148852920762245,
+    "oriented_facet_sha256": "d8ad6228b36e47d91b92ef149a5a73af1285a30a883367bbb85c71b56cec31ca"
+  }
+}
