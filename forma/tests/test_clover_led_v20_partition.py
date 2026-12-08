@@ -275,6 +275,57 @@ def test_v20_generation_leaves_v19_module_intact():
         V19_SIDE.read_text(encoding="utf-8").strip(), "V19 перестал воспроизводить свой файл"
 
 
+# ------------------------------------------------- раскладка печатных деталей ---
+
+CENTRAL_PARTS = {
+    "BODY_FACE_ON_BED", "LID", "HEART_TOP", "HEART_RIGHT", "HEART_BOTTOM",
+    "HEART_LEFT", "SLIDER", "SCREW_LEFT", "SCREW_RIGHT",
+    "SPRING_TOP_OUTER_HALF", "SPRING_TOP_INNER_HALF",
+    "SPRING_RIGHT_OUTER_HALF", "SPRING_RIGHT_INNER_HALF",
+    "SPRING_BOTTOM_OUTER_HALF", "SPRING_BOTTOM_INNER_HALF",
+    "SPRING_LEFT_OUTER_HALF", "SPRING_LEFT_INNER_HALF",
+}
+BED = (170.0, 120.0)
+
+
+def _read_3mf(path):
+    with zipfile.ZipFile(path) as zf:
+        model = ET.fromstring(zf.read("3D/3dmodel.model"))
+    core = "{http://schemas.microsoft.com/3dmanufacturing/core/2015/02}"
+    out = {}
+    for obj in model.find(f"{core}resources").findall(f"{core}object"):
+        verts = [[float(v) for v in vt.get("x").split() and
+                  (vt.get("x"), vt.get("y"), vt.get("z"))]
+                 for vt in obj.find(f"{core}mesh").find(f"{core}vertices")]
+        out[obj.get("name")] = np.array(verts, dtype=float)
+    assert len(model.find(f"{core}build")) == len(out), "build и resources расходятся"
+    return out
+
+
+@pytest.mark.parametrize("tag", ("center", "side"))
+def test_parts_3mf_has_seventeen_flat_parts_on_the_bed(tag):
+    """По одному 3MF на вариант: 17 деталей, все лежат на столе и в габарите стола."""
+    path = EXAMPLES / f"clover_keychain_led_v20_{tag}_parts.3mf"
+    assert path.is_file(), f"нет файла {path.name} — запустите export_clover_led_v20_parts.py"
+    parts = _read_3mf(path)
+    assert {n.split("_", 3)[3] for n in parts} == CENTRAL_PARTS, sorted(parts)
+    for name, pts in parts.items():
+        assert len(pts) > 24, f"{name}: пустая сетка"
+        assert pts[:, 2].min() > -1e-6, f"{name}: ниже стола на {-pts[:, 2].min():.3f} мм"
+        assert pts[:, 0].min() > -1e-6 and pts[:, 1].min() > -1e-6, f"{name}: за краем стола"
+        assert pts[:, 0].max() < BED[0] and pts[:, 1].max() < BED[1], f"{name}: не влезает на стол"
+        assert pts[:, 2].max() < 14.0, f"{name}: высота {pts[:, 2].max():.2f} мм над столом"
+
+
+@pytest.mark.parametrize("tag", ("center", "side"))
+def test_parts_plate_keeps_assembly_hidden(tag):
+    """В раскладке сборки скрыты: 3MF деталей не содержит макетов электроники."""
+    parts = _read_3mf(EXAMPLES / f"clover_keychain_led_v20_{tag}_parts.3mf")
+    banned = ("MOCK", "LED", "RESISTOR", "BATTERY", "HOLDER", "LEVER")
+    for name in parts:
+        up = name.upper()
+        assert not any(b in up for b in banned), f"{name}: в раскладке не то печатаемое"
+
 # ------------------------------------------------------------- щелчок ---
 
 @pytest.mark.parametrize("path", [CENTER, SIDE])
