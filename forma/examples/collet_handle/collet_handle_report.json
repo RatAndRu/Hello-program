@@ -11,21 +11,34 @@
     94.0
   ],
   "cap_bbox": [
-    -12.2,
-    -12.2,
+    -9.5,
+    -9.5,
     71.0,
-    12.2,
-    12.2,
+    9.5,
+    9.5,
     97.0
   ],
   "grip_central_section": [
-    18.074907302856445,
-    15.037493705749512
+    18.037449276412623,
+    15.018746575763775
   ],
-  "handle_volume_mm3": 13604.130337747734,
-  "cap_volume_mm3": 5643.540788378558,
-  "assembly_interference_mm3": 0.6622272488226059,
+  "grip_cavity_central_section": [
+    12.037449753194078,
+    9.018746575763775
+  ],
+  "rear_base": "closed, 3 mm; no through-hole",
+  "slots": "three 2 mm slots from guard top through threaded stem",
+  "handle_volume_mm3": 10814.438275218217,
+  "cap_volume_mm3": 2829.631039628808,
+  "cap_diameters": {
+    "smooth": 17.0,
+    "over_ribs": 19.0,
+    "nose": 8.0,
+    "nose_hole": 5.0
+  },
+  "cap_wall_note": "1.3 mm above thread grooves; 3.3 mm under ribs; 1.5 mm nose",
+  "assembly_interference_mm3": 0.66222724882261,
   "thread": "custom right hand, pitch 2 mm, 5 turns, radial gap 0.20 mm",
-  "cap_priority": "3 mm smooth wall and 5 mm under ribs; OD 20.4/24.4 mm",
+  "cap_priority": "external Ø17/Ø19 and Ø8 nose override earlier 3/5 mm wall request",
   "print": "two separate solids, upright on Z=0, PETG; no slicer profile"
 }

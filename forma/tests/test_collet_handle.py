@@ -35,6 +35,14 @@ class ColletHandleTest(unittest.TestCase):
             self.assertTrue(path.is_file())
             self.assertEqual(path.read_text(encoding="utf-8"), expected)
 
+    @staticmethod
+    def section_dims(manifold, z):
+        dims = []
+        for polygon in manifold.slice(z).to_polygons():
+            xs, ys = [p[0] for p in polygon], [p[1] for p in polygon]
+            dims.append((max(xs) - min(xs), max(ys) - min(ys)))
+        return sorted(dims, reverse=True)
+
     def test_body_and_guard_dimensions(self):
         body = self.assembly["ручка"].manifold
         box = body.bounding_box()
@@ -43,18 +51,38 @@ class ColletHandleTest(unittest.TestCase):
         self.assertAlmostEqual(box[3] - box[0], 22.0, delta=1e-6)
         self.assertEqual(body.status(), mf.Error.NoError)
         self.assertEqual(len(body.decompose()), 1)
-        vertices = body.to_mesh().vert_properties[:, :3]
-        grip = vertices[(vertices[:, 2] >= 23.9) & (vertices[:, 2] <= 32.1)]
-        self.assertAlmostEqual(2 * abs(grip[:, 0]).max(), 18.0, delta=0.1)
-        self.assertAlmostEqual(2 * abs(grip[:, 1]).max(), 15.0, delta=0.1)
+        outer = self.section_dims(body, 30.0)[0]
+        self.assertAlmostEqual(outer[0], 18.0, delta=0.1)
+        self.assertAlmostEqual(outer[1], 15.0, delta=0.1)
 
-    def test_cap_wall_priority_and_one_solid(self):
+    def test_closed_base_and_three_millimeter_hollow_grip(self):
+        body = self.assembly["ручка"].manifold
+        self.assertEqual(body.slice(1.0).num_contour(), 1)
+        self.assertEqual(body.slice(2.9).num_contour(), 1)
+        self.assertEqual(body.slice(3.1).num_contour(), 2)
+        outer, inner = self.section_dims(body, 30.0)
+        self.assertAlmostEqual(outer[0] - inner[0], 6.0, delta=0.1)
+        self.assertAlmostEqual(outer[1] - inner[1], 6.0, delta=0.1)
+        self.assertAlmostEqual(inner[0], 12.0, delta=0.1)
+        self.assertAlmostEqual(inner[1], 9.0, delta=0.1)
+
+    def test_slots_reach_guard_without_cutting_it(self):
+        body = self.assembly["ручка"].manifold
+        self.assertEqual(body.slice(70.0).num_contour(), 2)
+        self.assertEqual(body.slice(75.0).num_contour(), 3)
+        self.assertEqual(body.slice(85.0).num_contour(), 3)
+
+    def test_cap_external_dimensions_and_nose(self):
         cap = self.assembly["колпачок_сборка"].manifold
         box = cap.bounding_box()
         self.assertAlmostEqual(box[5] - box[2], 26.0, delta=1e-6)
-        self.assertAlmostEqual(box[3] - box[0], 24.4, delta=0.01)
+        self.assertAlmostEqual(box[3] - box[0], 19.0, delta=0.01)
         self.assertAlmostEqual(box[2], 71.0, delta=1e-6)
         self.assertEqual(len(cap.decompose()), 1)
+        outer, inner = self.section_dims(
+            self.plate["на_столе_колпачок"].manifold, 25.9)
+        self.assertAlmostEqual(outer[0], 8.0, delta=0.15)
+        self.assertAlmostEqual(inner[0], 5.0, delta=0.15)
 
     def test_print_plate_is_upright_and_separate(self):
         self.assertEqual(set(self.plate), {"на_столе_ручка", "на_столе_колпачок"})
