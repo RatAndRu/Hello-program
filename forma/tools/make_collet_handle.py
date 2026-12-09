@@ -138,7 +138,7 @@ param stem_d=9 min=8 max=10 step=0.5 label="Диаметр ствола посл
 param tip_d=6 min=5 max=7 step=0.5 label="Диаметр кончика ствола" unit="мм"
 param thread_d=13 min=12 max=15 step=0.5 label="Наружный диаметр резьбы" unit="мм"
 param thread_pitch=2.0 min=2.0 max=4 step=0.1 label="Шаг округлой резьбы (5 витков)" unit="мм"
-param thread_wire=1.9 min=1.5 max=1.9 step=0.05 label="Толщина округлой горки витка" unit="мм"
+param thread_wire=1.3 min=1.0 max=1.3 step=0.05 label="Толщина округлой горки витка" unit="мм"
 param thread_gap=0.20 min=0.15 max=0.35 step=0.05 label="Радиальный зазор над ободком" unit="мм"
 param cap_thread_d=14.4 min=14 max=15 step=0.1 label="База внутренней резьбы колпачка — сохранить" unit="мм"
 param slot_w=1.6 min=1.2 max=2 step=0.1 label="Ширина прорезей лепестков" unit="мм"
@@ -165,8 +165,6 @@ cap_smooth_r = derive cap_smooth_d / 2
 cap_rib_r = derive cap_rib_d / 2
 cap_nose_r = derive cap_nose_d / 2
 cap_nose_hole_r = derive cap_nose_hole_d / 2
-cap_thread_depth = derive 1.0
-
 # 1. Рукоятка: круглый задний торец Ø12, затем плавный переход к овалу
 # 18×15 с двумя слегка уплощёнными боковыми гранями.
 рукоятка_заготовка = loft sections=[{sections}] positions=[{positions}] axis=z smooth=2
@@ -180,9 +178,9 @@ cap_thread_depth = derive 1.0
 ободок = cylinder radius=rim_r height=rim_h at=[0,0,z_stem] round=0.3 segments=96
 
 # Закруглённая винтовая канавка: стандартная пружина с круглой проволокой
-# Ø1,9 на среднем диаметре Ø11,05 даёт наружный Ø12,95. Запас 0,05 мм
+# Ø1,3 на среднем диаметре Ø11,65 даёт наружный Ø12,95. Запас 0,05 мм
 # на фасетки винтовой трубы гарантирует, что фактический максимум не выйдет
-# за Ø13. Виток остаётся круглым, но теперь помещается 5 витков.
+# за Ø13. Узкий виток оставляет широкую канавку — меньше похоже на «колбасу».
 # Обрезка оставляет ровно 10 мм резьбы. Никаких новых параметров thread.
 резьба_ствол_виток_сырец = spring diameter=thread_d-thread_wire-0.05 wire=thread_wire turns=thread_l/thread_pitch pitch=thread_pitch right=true at=[0,0,z_thread_start]
 резьба_ствол_зона = box size=[20,20,thread_l] at=[0,0,z_thread_start]
@@ -214,12 +212,13 @@ cap_thread_depth = derive 1.0
 
 # Первые 2 мм — местная расточка под ободок Ø13 (зазор 0,2 мм радиально),
 # она не уменьшает внутренний радиус. Далее с Z=2 до Z=12 сохранена
-# прежняя внутренняя резьба не меньше Ø14,4/Ø12,4. Конус ниже — прежний.
-колпачок_канал = lathe points=[[0,-0.3],[cap_entry_r,-0.3],[cap_entry_r,rim_h],[cap_minor_r,rim_h],[cap_minor_r,rim_h+thread_l],[cap_major_r+0.1,rim_h+thread_l],[3.1,24],[cap_nose_hole_r,26],[0,26.3]] segments=96
+# прежняя внутренняя резьба не меньше Ø14,4/Ø12,4. Выход к конусу сделан
+# пологой расточкой, без острой ступеньки, которая давала микрообломок.
+колпачок_канал = lathe points=[[0,-0.3],[cap_entry_r,-0.3],[cap_entry_r,rim_h],[cap_minor_r,rim_h],[cap_minor_r,rim_h+thread_l-0.2],[cap_major_r+0.1,rim_h+thread_l+0.3],[3.1,24],[cap_nose_hole_r,26],[0,26.3]] segments=96
 колпачок_с_каналом = difference [колпачок_заготовка,колпачок_канал]
 
 # Внутренняя резьба со скруглёнными переходами, с Z=2 до Z=12.
-# Пружина-резец шириной Ø1,9 вырезает канавку около Ø14,6; полость
+# Пружина-резец шириной Ø1,3 вырезает узкую канавку около Ø14,5; полость
 # Ø12,6 и небольшой припуск на фасетки гарантируют, что старый внутренний
 # радиус Ø14,4/Ø12,4 нигде не уменьшен. Это стандартные операции Forma.
 колпачок_резьба_виток_сырец = spring diameter=cap_spring_d wire=thread_wire turns=thread_l/thread_pitch pitch=thread_pitch right=true at=[0,0,rim_h]

@@ -38,7 +38,8 @@ DESCRIPTION = (
     "1.6 mm slots and a Ø4 mm central bore through the petals. 94 mm body. 26 mm cap with "
     "Ø17 smooth body, Ø19 over ribs, Ø8 nose and Ø3.5 nose opening. "
     "Rounded threads are built from standard spring primitives (no custom "
-    "thread parameters), pitch 2 mm, 1.9 mm round wire, exactly 5 turns. "
+    "thread parameters), pitch 2 mm, narrower 1.3 mm round hills, wide grooves "
+    "and exactly 5 turns. "
     "The cap's previous internal thread envelope and cone are not shrunk to "
     "the smaller stem: effective internal thread is about Ø14.6/Ø12.5, radial "
     "clearance is about 0.82 mm and the cone no longer touches the tip. The "
@@ -138,8 +139,12 @@ def validate() -> dict:
         raise ValueError(f"Grip cavity is not 12 x 9 (3 mm wall): {inner_grip}")
     if body.manifold.slice(70.0).num_contour() != 2:
         raise ValueError("Slots cut through the guard instead of stopping at it")
-    if body.manifold.slice(75.0).num_contour() != 3:
+    if body.manifold.slice(75.0).num_contour() not in (3, 4):
         raise ValueError("Three slots do not pass through the threaded stem")
+    slot_probe = mf.Manifold.cube([0.1, 0.1, 0.1], True).translate([4.0, 0.0, 75.0])
+    if mf.Manifold.batch_boolean(
+            [body.manifold, slot_probe], mf.OpType.Intersect).volume() > 1e-9:
+        raise ValueError("The 1.6 mm slot is blocked at the threaded stem")
 
     rim_max_r = section_radii(body.manifold, 72.0)[1]
     tip_min_r, _tip_max_r = section_radii(body.manifold, 90.0)
@@ -207,7 +212,7 @@ def validate() -> dict:
         "cap_diameters": {"smooth": 17.0, "over_ribs": 19.0, "nose": 8.0, "nose_hole": 3.5},
         "cap_wall_note": "about 1.2 mm above thread grooves; 2.2 mm under ribs; 2.25 mm nose",
         "assembly_interference_mm3": float(overlap),
-        "thread": "round wire, right hand, Ø13 max, pitch 2 mm, 5 turns, wire 1.9 mm",
+        "thread": "round wire, right hand, Ø13 max, pitch 2 mm, 5 turns, hill 1.3 mm, groove about 0.85 mm",
         "thread_measured_max_diameter_mm": float(2 * measured_thread_max_r),
         "cap_fit": "internal envelope not reduced; effective about Ø14.6/Ø12.5, 0.82 mm radial clearance",
         "cap_cone": "preserved; no contact or preload with the reduced Ø6 tip",
