@@ -39,7 +39,8 @@ DESCRIPTION = (
     "Ø17 smooth body, Ø19 over ribs, Ø8 nose and Ø3.5 nose opening. "
     "Rounded threads are built from standard spring primitives (no custom "
     "thread parameters), pitch 2 mm, narrower 1.3 mm round hills, wide grooves "
-    "and exactly 5 turns. "
+    "and exactly 5 turns. The male thread has a 1 mm tapered runout into the "
+    "stem, so its last turn is not cut off as a thin flat disk. "
     "The cap's previous internal thread envelope is not shrunk to the smaller "
     "stem: effective internal thread is about Ø14.6/Ø12.5 and radial clearance "
     "is about 0.82 mm. The entry is relieved to clear the collar. The inner "
@@ -231,6 +232,7 @@ def validate() -> dict:
         "assembly_interference_mm3": float(overlap),
         "thread": "round wire, right hand, Ø13 max, pitch 2 mm, 5 turns, hill 1.3 mm, groove about 0.85 mm",
         "thread_measured_max_diameter_mm": float(2 * measured_thread_max_r),
+        "thread_top_runout": "1 mm tapered runout into the stem; no flat clipped end turn",
         "cap_fit": "internal thread not reduced; effective about Ø14.6/Ø12.5, 0.82 mm radial clearance",
         "cap_cone": "sharper than handle cone: R5.5 at thread exit to R2.5 at handle tip; handle tip R3.0",
         "cap_cone_tip_radius_mm": float(cap_tip_inner_r),

@@ -31,7 +31,7 @@
   "collar": "2 mm high x 2 mm radial, Ø13, directly on guard",
   "stem_and_tip": "stem Ø9, tip Ø6; central bore Ø4 through the petals",
   "slots": "three 1.6 mm slots from guard top through collar/thread/tip",
-  "handle_volume_mm3": 10262.960938673446,
+  "handle_volume_mm3": 10254.965616783404,
   "cap_volume_mm3": 3035.7936217301954,
   "cap_diameters": {
     "smooth": 17.0,
@@ -40,9 +40,10 @@
     "nose_hole": 3.5
   },
   "cap_wall_note": "about 1.2 mm above thread grooves; 2.2 mm under ribs; 2.25 mm nose",
-  "assembly_interference_mm3": 39.612315195547595,
+  "assembly_interference_mm3": 39.61231519959477,
   "thread": "round wire, right hand, Ø13 max, pitch 2 mm, 5 turns, hill 1.3 mm, groove about 0.85 mm",
   "thread_measured_max_diameter_mm": 12.948590203886559,
+  "thread_top_runout": "1 mm tapered runout into the stem; no flat clipped end turn",
   "cap_fit": "internal thread not reduced; effective about Ø14.6/Ø12.5, 0.82 mm radial clearance",
   "cap_cone": "sharper than handle cone: R5.5 at thread exit to R2.5 at handle tip; handle tip R3.0",
   "cap_cone_tip_radius_mm": 2.526774519406077,

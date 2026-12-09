@@ -170,6 +170,28 @@ class ColletHandleTest(unittest.TestCase):
         self.assertAlmostEqual(outer[0], 8.0, delta=0.15)
         self.assertAlmostEqual(inner[0], 3.5, delta=0.15)
 
+    def test_thread_end_runs_out_without_flat_clipped_turn(self):
+        mesh = self.body.to_mesh()
+        vertices = mesh.vert_properties[:, :3]
+        flat_end_area = 0.0
+        for triangle in mesh.tri_verts:
+            points = [vertices[i] for i in triangle]
+            if not all(abs(point[2] - 83.0) < 1e-6 for point in points):
+                continue
+            if max(math.hypot(point[0], point[1]) for point in points) <= 5.5001:
+                continue
+            a, b, c = points
+            ab = [b[i] - a[i] for i in range(3)]
+            ac = [c[i] - a[i] for i in range(3)]
+            cross = [
+                ab[1] * ac[2] - ab[2] * ac[1],
+                ab[2] * ac[0] - ab[0] * ac[2],
+                ab[0] * ac[1] - ab[1] * ac[0],
+            ]
+            flat_end_area += math.sqrt(sum(value * value for value in cross)) / 2.0
+        self.assertLess(flat_end_area, 1e-6)
+        self.assertEqual(self.body.slice(82.99).num_contour(), 3)
+
     def test_cap_internal_radius_is_not_reduced(self):
         self.assertEqual(self.cap.slice(78.0).num_contour(), 2)
         inner = self.radii(self.cap, 78.0)[0]
@@ -199,6 +221,8 @@ class ColletHandleTest(unittest.TestCase):
             self.assertIn("right=true", line)
         self.assertIn("param thread_pitch=2.0 ", text)
         self.assertIn("param thread_wire=1.3 ", text)
+        self.assertIn("param thread_runout=1.0 ", text)
+        self.assertIn("резьба_ствол_ограничитель = lathe", text)
         self.assertIn("turns=thread_l/thread_pitch", text)
         self.assertIn("резьба_ствол = intersect", text)
         self.assertIn("колпачок_резьба = difference", text)
