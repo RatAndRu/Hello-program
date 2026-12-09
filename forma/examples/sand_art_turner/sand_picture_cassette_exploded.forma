@@ -1,0 +1,671 @@
+# ДВУСТОРОННЯЯ ПЕСОЧНАЯ КАРТИНА · САКУРА / ОСЕНЬ
+# Локальные оси: X — ось переворота, Y — падение песка, Z — стопка слоёв.
+# В собранном виде модель поворачивается на +90° вокруг X и поднимается на
+# 100 мм: локальная вертикаль Y становится мировой Z.
+# Все детали — пластик; песок в сборке условен и в печатную раскладку не входит.
+# Это НЕ откалиброванный таймер, не G-code и не подтверждение герметичности.
+
+# Габариты задаются константами tools/make_sand_picture.py; щели ниже —
+# живые параметры Forma: меняйте их и перестраивайте модель перед экспортом.
+param partition_t=2 min=1.8 max=2.2 step=0.1 label="Толщина сменной перегородки" unit="мм"
+param slot_w=0.55 min=0.35 max=1.2 step=0.05 label="Ширина щели · вариант 5 мин" unit="мм"
+param slot_l=8 min=4 max=12 step=0.5 label="Длина одной щели · вариант 5 мин" unit="мм"
+param slot_w_1min=1 min=0.5 max=1.8 step=0.05 label="Ширина щели · вариант 1 мин" unit="мм"
+param slot_l_1min=8 min=4 max=12 step=0.5 label="Длина одной щели · вариант 1 мин" unit="мм"
+
+# --- yellow: closed cassette tray and glowing back ---
+yellow_back = cylinder radius=58 height=1.2 at=[0,0,0] segments=128
+yellow_rim = lathe points=[[53.5,1.2],[58,1.2],[58,9],[53.5,9]] segments=128
+yellow_glow = cylinder radius=53.45 height=0.6 at=[0,0,1.2] segments=128
+yellow_rail_1 = box size=[108,0.5,0.9] at=[0,1.65,1.8]
+yellow_rail_2 = box size=[108,0.5,0.9] at=[0,-1.65,1.8]
+yellow_tray_raw = union [yellow_back,yellow_rim,yellow_rail_1,yellow_rail_2]
+yellow_pilot_1 = cylinder radius=1.05 height=8.6 at=[56,0,0.8] segments=32
+yellow_pilot_2 = cylinder radius=1.05 height=8.6 at=[28,48.49742,0.8] segments=32
+yellow_pilot_3 = cylinder radius=1.05 height=8.6 at=[-28,48.49742,0.8] segments=32
+yellow_pilot_4 = cylinder radius=1.05 height=8.6 at=[-56,0,0.8] segments=32
+yellow_pilot_5 = cylinder radius=1.05 height=8.6 at=[-28,-48.49742,0.8] segments=32
+yellow_pilot_6 = cylinder radius=1.05 height=8.6 at=[28,-48.49742,0.8] segments=32
+yellow_tray = difference [yellow_tray_raw,yellow_pilot_1,yellow_pilot_2,yellow_pilot_3,yellow_pilot_4,yellow_pilot_5,yellow_pilot_6]
+yellow_window = cylinder radius=54.5 height=1.2 at=[0,0,13] segments=128
+yellow_ring = lathe points=[[53.5,14.2],[54.65,14.2],[54.65,12.8],[58.5,12.8],[58.5,16.2],[53.5,16.2]] segments=128
+yellow_ring_hole_1 = cylinder radius=1.4 height=4.2 at=[56,0,12.7] segments=32
+yellow_ring_hole_2 = cylinder radius=1.4 height=4.2 at=[28,48.49742,12.7] segments=32
+yellow_ring_hole_3 = cylinder radius=1.4 height=4.2 at=[-28,48.49742,12.7] segments=32
+yellow_ring_hole_4 = cylinder radius=1.4 height=4.2 at=[-56,0,12.7] segments=32
+yellow_ring_hole_5 = cylinder radius=1.4 height=4.2 at=[-28,-48.49742,12.7] segments=32
+yellow_ring_hole_6 = cylinder radius=1.4 height=4.2 at=[28,-48.49742,12.7] segments=32
+yellow_ring_final = difference [yellow_ring,yellow_ring_hole_1,yellow_ring_hole_2,yellow_ring_hole_3,yellow_ring_hole_4,yellow_ring_hole_5,yellow_ring_hole_6]
+yellow_relief_gasket = lathe points=[[53.45,9],[54.6,9],[54.6,9.2],[53.45,9.2]] segments=128
+yellow_window_gasket = lathe points=[[53.55,12.8],[54.45,12.8],[54.45,13],[53.55,13]] segments=128
+yellow_cover_screw_1_core = cylinder radius=0.85 height=12.4 at=[56,0,3.8] segments=48
+yellow_cover_screw_1_rib = spring diameter=1.8 wire=0.6 turns=15.5 pitch=0.8 at=[56,0,3.8]
+yellow_cover_screw_1_head = lathe points=[[0,16.2],[2.25,16.2],[2.25,17.4],[1.8,18.12],[0,18.12]] segments=64
+yellow_cover_screw_1_head_placed = translate [yellow_cover_screw_1_head] offset=[56,0,0]
+yellow_cover_screw_1 = union [yellow_cover_screw_1_core,yellow_cover_screw_1_rib,yellow_cover_screw_1_head_placed]
+yellow_cover_screw_2_core = cylinder radius=0.85 height=12.4 at=[28,48.49742,3.8] segments=48
+yellow_cover_screw_2_rib = spring diameter=1.8 wire=0.6 turns=15.5 pitch=0.8 at=[28,48.49742,3.8]
+yellow_cover_screw_2_head = lathe points=[[0,16.2],[2.25,16.2],[2.25,17.4],[1.8,18.12],[0,18.12]] segments=64
+yellow_cover_screw_2_head_placed = translate [yellow_cover_screw_2_head] offset=[28,48.49742,0]
+yellow_cover_screw_2 = union [yellow_cover_screw_2_core,yellow_cover_screw_2_rib,yellow_cover_screw_2_head_placed]
+yellow_cover_screw_3_core = cylinder radius=0.85 height=12.4 at=[-28,48.49742,3.8] segments=48
+yellow_cover_screw_3_rib = spring diameter=1.8 wire=0.6 turns=15.5 pitch=0.8 at=[-28,48.49742,3.8]
+yellow_cover_screw_3_head = lathe points=[[0,16.2],[2.25,16.2],[2.25,17.4],[1.8,18.12],[0,18.12]] segments=64
+yellow_cover_screw_3_head_placed = translate [yellow_cover_screw_3_head] offset=[-28,48.49742,0]
+yellow_cover_screw_3 = union [yellow_cover_screw_3_core,yellow_cover_screw_3_rib,yellow_cover_screw_3_head_placed]
+yellow_cover_screw_4_core = cylinder radius=0.85 height=12.4 at=[-56,0,3.8] segments=48
+yellow_cover_screw_4_rib = spring diameter=1.8 wire=0.6 turns=15.5 pitch=0.8 at=[-56,0,3.8]
+yellow_cover_screw_4_head = lathe points=[[0,16.2],[2.25,16.2],[2.25,17.4],[1.8,18.12],[0,18.12]] segments=64
+yellow_cover_screw_4_head_placed = translate [yellow_cover_screw_4_head] offset=[-56,0,0]
+yellow_cover_screw_4 = union [yellow_cover_screw_4_core,yellow_cover_screw_4_rib,yellow_cover_screw_4_head_placed]
+yellow_cover_screw_5_core = cylinder radius=0.85 height=12.4 at=[-28,-48.49742,3.8] segments=48
+yellow_cover_screw_5_rib = spring diameter=1.8 wire=0.6 turns=15.5 pitch=0.8 at=[-28,-48.49742,3.8]
+yellow_cover_screw_5_head = lathe points=[[0,16.2],[2.25,16.2],[2.25,17.4],[1.8,18.12],[0,18.12]] segments=64
+yellow_cover_screw_5_head_placed = translate [yellow_cover_screw_5_head] offset=[-28,-48.49742,0]
+yellow_cover_screw_5 = union [yellow_cover_screw_5_core,yellow_cover_screw_5_rib,yellow_cover_screw_5_head_placed]
+yellow_cover_screw_6_core = cylinder radius=0.85 height=12.4 at=[28,-48.49742,3.8] segments=48
+yellow_cover_screw_6_rib = spring diameter=1.8 wire=0.6 turns=15.5 pitch=0.8 at=[28,-48.49742,3.8]
+yellow_cover_screw_6_head = lathe points=[[0,16.2],[2.25,16.2],[2.25,17.4],[1.8,18.12],[0,18.12]] segments=64
+yellow_cover_screw_6_head_placed = translate [yellow_cover_screw_6_head] offset=[28,-48.49742,0]
+yellow_cover_screw_6 = union [yellow_cover_screw_6_core,yellow_cover_screw_6_rib,yellow_cover_screw_6_head_placed]
+# yellow_partition_5min: replaceable partition; one plate, five straight slots.
+yellow_partition_5min_clip = cylinder radius=52.75 height=7.4 at=[0,0,1.8] segments=128
+yellow_partition_5min_block = box size=[108,partition_t,7.4] at=[0,0,1.8]
+yellow_partition_5min_raw = intersect [yellow_partition_5min_clip,yellow_partition_5min_block]
+yellow_partition_5min_slot_1 = box size=[slot_l,6,slot_w] at=[-36,0,5.4]
+yellow_partition_5min_slot_2 = box size=[slot_l,6,slot_w] at=[-18,0,5.4]
+yellow_partition_5min_slot_3 = box size=[slot_l,6,slot_w] at=[0,0,5.4]
+yellow_partition_5min_slot_4 = box size=[slot_l,6,slot_w] at=[18,0,5.4]
+yellow_partition_5min_slot_5 = box size=[slot_l,6,slot_w] at=[36,0,5.4]
+yellow_partition_5min = difference [yellow_partition_5min_raw,yellow_partition_5min_slot_1,yellow_partition_5min_slot_2,yellow_partition_5min_slot_3,yellow_partition_5min_slot_4,yellow_partition_5min_slot_5]
+yellow_partition_5min_seal_ring = lathe points=[[52.75,1.8],[53.45,1.8],[53.45,9.2],[52.75,9.2]] segments=128
+yellow_partition_5min_seal_bottom_0 = box size=[105.5,1.4-partition_t/2,0.6] at=[0,-1*(partition_t/2+1.4)/2,1.8]
+yellow_partition_5min_seal_top_0 = box size=[105.5,1.4-partition_t/2,0.6] at=[0,-1*(partition_t/2+1.4)/2,8.6]
+yellow_partition_5min_seal_bottom_2 = box size=[105.5,1.4-partition_t/2,0.6] at=[0,1*(partition_t/2+1.4)/2,1.8]
+yellow_partition_5min_seal_top_2 = box size=[105.5,1.4-partition_t/2,0.6] at=[0,1*(partition_t/2+1.4)/2,8.6]
+yellow_partition_5min_seal_raw = union [yellow_partition_5min_seal_ring,yellow_partition_5min_seal_bottom_0,yellow_partition_5min_seal_top_0,yellow_partition_5min_seal_bottom_2,yellow_partition_5min_seal_top_2]
+yellow_partition_5min_seal = difference [yellow_partition_5min_seal_raw,yellow_rail_1,yellow_rail_2]
+# yellow_partition_1min: replaceable partition; one plate, five straight slots.
+yellow_partition_1min_clip = cylinder radius=52.75 height=7.4 at=[0,0,1.8] segments=128
+yellow_partition_1min_block = box size=[108,partition_t,7.4] at=[0,0,1.8]
+yellow_partition_1min_raw = intersect [yellow_partition_1min_clip,yellow_partition_1min_block]
+yellow_partition_1min_slot_1 = box size=[slot_l_1min,6,slot_w_1min] at=[-36,0,5.4]
+yellow_partition_1min_slot_2 = box size=[slot_l_1min,6,slot_w_1min] at=[-18,0,5.4]
+yellow_partition_1min_slot_3 = box size=[slot_l_1min,6,slot_w_1min] at=[0,0,5.4]
+yellow_partition_1min_slot_4 = box size=[slot_l_1min,6,slot_w_1min] at=[18,0,5.4]
+yellow_partition_1min_slot_5 = box size=[slot_l_1min,6,slot_w_1min] at=[36,0,5.4]
+yellow_partition_1min = difference [yellow_partition_1min_raw,yellow_partition_1min_slot_1,yellow_partition_1min_slot_2,yellow_partition_1min_slot_3,yellow_partition_1min_slot_4,yellow_partition_1min_slot_5]
+yellow_partition_1min_seal_ring = lathe points=[[52.75,1.8],[53.45,1.8],[53.45,9.2],[52.75,9.2]] segments=128
+yellow_partition_1min_seal_bottom_0 = box size=[105.5,1.4-partition_t/2,0.6] at=[0,-1*(partition_t/2+1.4)/2,1.8]
+yellow_partition_1min_seal_top_0 = box size=[105.5,1.4-partition_t/2,0.6] at=[0,-1*(partition_t/2+1.4)/2,8.6]
+yellow_partition_1min_seal_bottom_2 = box size=[105.5,1.4-partition_t/2,0.6] at=[0,1*(partition_t/2+1.4)/2,1.8]
+yellow_partition_1min_seal_top_2 = box size=[105.5,1.4-partition_t/2,0.6] at=[0,1*(partition_t/2+1.4)/2,8.6]
+yellow_partition_1min_seal_raw = union [yellow_partition_1min_seal_ring,yellow_partition_1min_seal_bottom_0,yellow_partition_1min_seal_top_0,yellow_partition_1min_seal_bottom_2,yellow_partition_1min_seal_top_2]
+yellow_partition_1min_seal = difference [yellow_partition_1min_seal_raw,yellow_rail_1,yellow_rail_2]
+# --- yellow: deep relief, sand openings and plastic foreground ---
+yellow_blank = cylinder radius=58 height=3.6 at=[0,0,9.2] segments=128
+yellow_crown_1 = cylinder radius=5.5 height=4.4 at=[-34,27,9] segments=48
+yellow_crown_2 = cylinder radius=6.5 height=4.4 at=[-27,32,9] segments=48
+yellow_crown_3 = cylinder radius=7 height=4.4 at=[-18,34,9] segments=48
+yellow_crown_4 = cylinder radius=6 height=4.4 at=[-9,31,9] segments=48
+yellow_crown_5 = cylinder radius=5 height=4.4 at=[-3,26,9] segments=48
+yellow_crown_6 = cylinder radius=6 height=4.4 at=[-23,25,9] segments=48
+yellow_crown_7 = cylinder radius=6 height=4.4 at=[-12,24,9] segments=48
+yellow_crown_top = union [yellow_crown_1,yellow_crown_2,yellow_crown_3,yellow_crown_4,yellow_crown_5,yellow_crown_6,yellow_crown_7]
+yellow_river_top = extrude profile=[[-46.30294,21.02061],[-33.88526,18.09788],[-20.52671,20.05493],[-5.30846,23.08462],[10.31899,23.08354],[24.58543,20.04422],[35.86534,18.09707],[46.18434,20.99077],[47.81566,15.00923],[36.13466,11.90293],[23.41457,13.95578],[9.68101,16.91646],[-4.69154,16.91538],[-19.47329,13.94507],[-34.11474,11.90212],[-47.69706,14.97939]] height=4.4
+yellow_river_top = translate [yellow_river_top] offset=[0,0,9]
+yellow_kimono_top = extrude profile=[[31.4,11.5],[31.3538,12.63558],[31.216,13.75173],[30.98895,14.82935],[30.67654,15.85],[30.28411,16.79622],[29.81838,17.65183],[29.28731,18.40217],[28.7,19.03442],[28.06649,19.53775],[27.39762,19.90355],[26.70484,20.12557],[26,20.2],[25.29516,20.12557],[24.60238,19.90355],[23.93351,19.53775],[23.3,19.03442],[22.71269,18.40217],[22.18162,17.65183],[21.71589,16.79622],[21.32346,15.85],[21.01105,14.82935],[20.784,13.75173],[20.6462,12.63558],[20.6,11.5],[20.6462,10.36442],[20.784,9.24827],[21.01105,8.17065],[21.32346,7.15],[21.71589,6.20378],[22.18162,5.34817],[22.71269,4.59783],[23.3,3.96558],[23.93351,3.46225],[24.60238,3.09645],[25.29516,2.87443],[26,2.8],[26.70484,2.87443],[27.39762,3.09645],[28.06649,3.46225],[28.7,3.96558],[29.28731,4.59783],[29.81838,5.34817],[30.28411,6.20378],[30.67654,7.15],[30.98895,8.17065],[31.216,9.24827],[31.3538,10.36442]] height=4.4
+yellow_kimono_top = translate [yellow_kimono_top] offset=[0,0,9]
+yellow_leaf_1 = extrude profile=[[-45.4,15],[-43,12.75],[-40.6,15],[-43,17.25]] height=4.4
+yellow_leaf_1 = translate [yellow_leaf_1] offset=[0,0,9]
+yellow_leaf_2 = extrude profile=[[38.4,26],[41,23.6],[43.6,26],[41,28.4]] height=4.4
+yellow_leaf_2 = translate [yellow_leaf_2] offset=[0,0,9]
+yellow_leaf_3 = extrude profile=[[33.8,40],[36,37.9],[38.2,40],[36,42.1]] height=4.4
+yellow_leaf_3 = translate [yellow_leaf_3] offset=[0,0,9]
+yellow_leaf_4 = extrude profile=[[-41.1,42],[-39,39.9],[-36.9,42],[-39,44.1]] height=4.4
+yellow_leaf_4 = translate [yellow_leaf_4] offset=[0,0,9]
+yellow_leaf_5 = extrude profile=[[2.1,43],[4,41.05],[5.9,43],[4,44.95]] height=4.4
+yellow_leaf_5 = translate [yellow_leaf_5] offset=[0,0,9]
+yellow_leaf_6 = extrude profile=[[-48.8,35],[-47,33.2],[-45.2,35],[-47,36.8]] height=4.4
+yellow_leaf_6 = translate [yellow_leaf_6] offset=[0,0,9]
+yellow_leaves_top = union [yellow_leaf_1,yellow_leaf_2,yellow_leaf_3,yellow_leaf_4,yellow_leaf_5,yellow_leaf_6]
+yellow_sand_top = union [yellow_crown_top,yellow_river_top,yellow_kimono_top,yellow_leaves_top]
+yellow_sand_holes = mirror [yellow_sand_top] plane=y keep=true
+yellow_pocket_cyl_top = cylinder radius=50.5 height=1 at=[0,0,11.8] segments=128
+yellow_pocket_cyl_bottom = cylinder radius=50.5 height=1 at=[0,0,11.8] segments=128
+yellow_pocket_top_clip = box size=[108,50,2] at=[0,27,11.5]
+yellow_pocket_bottom_clip = box size=[108,50,2] at=[0,-27,11.5]
+yellow_pocket_top = intersect [yellow_pocket_cyl_top,yellow_pocket_top_clip]
+yellow_pocket_bottom = intersect [yellow_pocket_cyl_bottom,yellow_pocket_bottom_clip]
+yellow_cut = difference [yellow_blank,yellow_sand_holes,yellow_pocket_top,yellow_pocket_bottom]
+yellow_trunk = extrude profile=[[-15.8,38],[-15.84227,38.4292],[-15.96747,38.8419],[-16.17077,39.22225],[-16.44437,39.55563],[-16.77775,39.82923],[-17.1581,40.03253],[-17.5708,40.15773],[-18,40.2],[-18.4292,40.15773],[-18.8419,40.03253],[-19.22225,39.82923],[-19.55563,39.55563],[-19.82923,39.22225],[-20.03253,38.8419],[-20.15773,38.4292],[-20.2,38],[-20.2,-38],[-20.15773,-38.4292],[-20.03253,-38.8419],[-19.82923,-39.22225],[-19.55563,-39.55563],[-19.22225,-39.82923],[-18.8419,-40.03253],[-18.4292,-40.15773],[-18,-40.2],[-17.5708,-40.15773],[-17.1581,-40.03253],[-16.77775,-39.82923],[-16.44437,-39.55563],[-16.17077,-39.22225],[-15.96747,-38.8419],[-15.84227,-38.4292],[-15.8,-38]] height=3.6
+yellow_trunk = translate [yellow_trunk] offset=[0,0,9.2]
+yellow_branch_1 = extrude profile=[[-34.02844,27.7865],[-34.26511,28.01116],[-34.55186,28.16691],[-34.86914,28.24313],[-35.19535,28.23464],[-35.50824,28.14201],[-35.7865,27.97156],[-36.01116,27.73489],[-36.16691,27.44814],[-36.24313,27.13086],[-36.23464,26.80465],[-36.14201,26.49176],[-35.97156,26.2135],[-18.97156,5.2135],[-18.73489,4.98884],[-18.44814,4.83309],[-18.13086,4.75687],[-17.80465,4.76536],[-17.49176,4.85799],[-17.2135,5.02844],[-16.98884,5.26511],[-16.83309,5.55186],[-16.75687,5.86914],[-16.76536,6.19535],[-16.85799,6.50824],[-17.02844,6.7865]] height=3.6
+yellow_branch_1 = translate [yellow_branch_1] offset=[0,0,9.2]
+yellow_branch_2 = extrude profile=[[-4.99042,29.44932],[-4.88229,29.72938],[-4.85034,30.02789],[-4.89673,30.32449],[-5.01831,30.59898],[-5.20679,30.83265],[-5.44932,31.00958],[-5.72938,31.11771],[-6.02789,31.14966],[-6.32449,31.10327],[-6.59898,30.98169],[-6.83265,30.79321],[-7.00958,30.55068],[-19.00958,8.55068],[-19.11771,8.27062],[-19.14966,7.97211],[-19.10327,7.67551],[-18.98169,7.40102],[-18.79321,7.16735],[-18.55068,6.99042],[-18.27062,6.88229],[-17.97211,6.85034],[-17.67551,6.89673],[-17.40102,7.01831],[-17.16735,7.20679],[-16.99042,7.44932]] height=3.6
+yellow_branch_2 = translate [yellow_branch_2] offset=[0,0,9.2]
+yellow_branch_3 = extrude profile=[[-30.18759,31.24997],[-30.27997,31.45172],[-30.42142,31.62269],[-30.6023,31.75122],[-30.81028,31.82856],[-31.03119,31.84943],[-31.24997,31.81241],[-31.45172,31.72003],[-31.62269,31.57858],[-31.75122,31.3977],[-31.82856,31.18972],[-31.84943,30.96881],[-31.81241,30.75003],[-27.81241,17.75003],[-27.72003,17.54828],[-27.57858,17.37731],[-27.3977,17.24878],[-27.18972,17.17144],[-26.96881,17.15057],[-26.75003,17.18759],[-26.54828,17.27997],[-26.37731,17.42142],[-26.24878,17.6023],[-26.17144,17.81028],[-26.15057,18.03119],[-26.18759,18.24997]] height=3.6
+yellow_branch_3 = translate [yellow_branch_3] offset=[0,0,9.2]
+yellow_branch_4 = extrude profile=[[-4.36,27.52],[-4.25757,27.702],[-4.20574,27.90431],[-4.20804,28.11314],[-4.26431,28.31426],[-4.37071,28.49396],[-4.52,28.64],[-4.702,28.74243],[-4.90431,28.79426],[-5.11314,28.79196],[-5.31426,28.73569],[-5.49396,28.62929],[-5.64,28.48],[-11.64,20.48],[-11.74243,20.298],[-11.79426,20.09569],[-11.79196,19.88686],[-11.73569,19.68574],[-11.62929,19.50604],[-11.48,19.36],[-11.298,19.25757],[-11.09569,19.20574],[-10.88686,19.20804],[-10.68574,19.26431],[-10.50604,19.37071],[-10.36,19.52]] height=3.6
+yellow_branch_4 = translate [yellow_branch_4] offset=[0,0,9.2]
+yellow_branch_5 = extrude profile=[[-35.97156,-26.2135],[-36.14201,-26.49176],[-36.23464,-26.80465],[-36.24313,-27.13086],[-36.16691,-27.44814],[-36.01116,-27.73489],[-35.7865,-27.97156],[-35.50824,-28.14201],[-35.19535,-28.23464],[-34.86914,-28.24313],[-34.55186,-28.16691],[-34.26511,-28.01116],[-34.02844,-27.7865],[-17.02844,-6.7865],[-16.85799,-6.50824],[-16.76536,-6.19535],[-16.75687,-5.86914],[-16.83309,-5.55186],[-16.98884,-5.26511],[-17.2135,-5.02844],[-17.49176,-4.85799],[-17.80465,-4.76536],[-18.13086,-4.75687],[-18.44814,-4.83309],[-18.73489,-4.98884],[-18.97156,-5.2135]] height=3.6
+yellow_branch_5 = translate [yellow_branch_5] offset=[0,0,9.2]
+yellow_branch_6 = extrude profile=[[-7.00958,-30.55068],[-6.83265,-30.79321],[-6.59898,-30.98169],[-6.32449,-31.10327],[-6.02789,-31.14966],[-5.72938,-31.11771],[-5.44932,-31.00958],[-5.20679,-30.83265],[-5.01831,-30.59898],[-4.89673,-30.32449],[-4.85034,-30.02789],[-4.88229,-29.72938],[-4.99042,-29.44932],[-16.99042,-7.44932],[-17.16735,-7.20679],[-17.40102,-7.01831],[-17.67551,-6.89673],[-17.97211,-6.85034],[-18.27062,-6.88229],[-18.55068,-6.99042],[-18.79321,-7.16735],[-18.98169,-7.40102],[-19.10327,-7.67551],[-19.14966,-7.97211],[-19.11771,-8.27062],[-19.00958,-8.55068]] height=3.6
+yellow_branch_6 = translate [yellow_branch_6] offset=[0,0,9.2]
+yellow_branch_7 = extrude profile=[[-31.81241,-30.75003],[-31.84943,-30.96881],[-31.82856,-31.18972],[-31.75122,-31.3977],[-31.62269,-31.57858],[-31.45172,-31.72003],[-31.24997,-31.81241],[-31.03119,-31.84943],[-30.81028,-31.82856],[-30.6023,-31.75122],[-30.42142,-31.62269],[-30.27997,-31.45172],[-30.18759,-31.24997],[-26.18759,-18.24997],[-26.15057,-18.03119],[-26.17144,-17.81028],[-26.24878,-17.6023],[-26.37731,-17.42142],[-26.54828,-17.27997],[-26.75003,-17.18759],[-26.96881,-17.15057],[-27.18972,-17.17144],[-27.3977,-17.24878],[-27.57858,-17.37731],[-27.72003,-17.54828],[-27.81241,-17.75003]] height=3.6
+yellow_branch_7 = translate [yellow_branch_7] offset=[0,0,9.2]
+yellow_branch_8 = extrude profile=[[-5.64,-28.48],[-5.49396,-28.62929],[-5.31426,-28.73569],[-5.11314,-28.79196],[-4.90431,-28.79426],[-4.702,-28.74243],[-4.52,-28.64],[-4.37071,-28.49396],[-4.26431,-28.31426],[-4.20804,-28.11314],[-4.20574,-27.90431],[-4.25757,-27.702],[-4.36,-27.52],[-10.36,-19.52],[-10.50604,-19.37071],[-10.68574,-19.26431],[-10.88686,-19.20804],[-11.09569,-19.20574],[-11.298,-19.25757],[-11.48,-19.36],[-11.62929,-19.50604],[-11.73569,-19.68574],[-11.79196,-19.88686],[-11.79426,-20.09569],[-11.74243,-20.298],[-11.64,-20.48]] height=3.6
+yellow_branch_8 = translate [yellow_branch_8] offset=[0,0,9.2]
+yellow_branch_9 = extrude profile=[[-26.50173,39.56056],[-26.66379,39.67042],[-26.84876,39.73459],[-27.04404,39.74871],[-27.23632,39.7118],[-27.41249,39.62638],[-27.56056,39.49827],[-27.67042,39.33621],[-27.73459,39.15124],[-27.74871,38.95596],[-27.7118,38.76368],[-27.62638,38.58751],[-27.49827,38.43944],[-18.49827,30.43944],[-18.33621,30.32958],[-18.15124,30.26541],[-17.95596,30.25129],[-17.76368,30.2882],[-17.58751,30.37362],[-17.43944,30.50173],[-17.32958,30.66379],[-17.26541,30.84876],[-17.25129,31.04404],[-17.2882,31.23632],[-17.37362,31.41249],[-17.50173,31.56056]] height=3.6
+yellow_branch_9 = translate [yellow_branch_9] offset=[0,0,9.2]
+yellow_branch_10 = extrude profile=[[-27.49827,-38.43944],[-27.62638,-38.58751],[-27.7118,-38.76368],[-27.74871,-38.95596],[-27.73459,-39.15124],[-27.67042,-39.33621],[-27.56056,-39.49827],[-27.41249,-39.62638],[-27.23632,-39.7118],[-27.04404,-39.74871],[-26.84876,-39.73459],[-26.66379,-39.67042],[-26.50173,-39.56056],[-17.50173,-31.56056],[-17.37362,-31.41249],[-17.2882,-31.23632],[-17.25129,-31.04404],[-17.26541,-30.84876],[-17.32958,-30.66379],[-17.43944,-30.50173],[-17.58751,-30.37362],[-17.76368,-30.2882],[-17.95596,-30.25129],[-18.15124,-30.26541],[-18.33621,-30.32958],[-18.49827,-30.43944]] height=3.6
+yellow_branch_10 = translate [yellow_branch_10] offset=[0,0,9.2]
+yellow_girl_body = extrude profile=[[29,7],[28.89778,7.77646],[28.59808,8.5],[28.12132,9.12132],[27.5,9.59808],[26.77646,9.89778],[26,10],[25.22354,9.89778],[24.5,9.59808],[23.87868,9.12132],[23.40192,8.5],[23.10222,7.77646],[23,7],[23,-7],[23.10222,-7.77646],[23.40192,-8.5],[23.87868,-9.12132],[24.5,-9.59808],[25.22354,-9.89778],[26,-10],[26.77646,-9.89778],[27.5,-9.59808],[28.12132,-9.12132],[28.59808,-8.5],[28.89778,-7.77646],[29,-7]] height=3.6
+yellow_girl_body = translate [yellow_girl_body] offset=[0,0,9.2]
+yellow_girl_head = cylinder radius=4.1 height=3.6 at=[26,0,9.2] segments=56
+yellow_girl_arm_l = extrude profile=[[17,1.15],[16.70236,1.11081],[16.425,0.99593],[16.18683,0.81317],[16.00407,0.575],[15.88919,0.29764],[15.85,0],[15.88919,-0.29764],[16.00407,-0.575],[16.18683,-0.81317],[16.425,-0.99593],[16.70236,-1.11081],[17,-1.15],[26,-1.15],[26.29764,-1.11081],[26.575,-0.99593],[26.81317,-0.81317],[26.99593,-0.575],[27.11081,-0.29764],[27.15,-0],[27.11081,0.29764],[26.99593,0.575],[26.81317,0.81317],[26.575,0.99593],[26.29764,1.11081],[26,1.15]] height=3.6
+yellow_girl_arm_l = translate [yellow_girl_arm_l] offset=[0,0,9.2]
+yellow_girl_arm_r = extrude profile=[[35,-1.15],[35.29764,-1.11081],[35.575,-0.99593],[35.81317,-0.81317],[35.99593,-0.575],[36.11081,-0.29764],[36.15,0],[36.11081,0.29764],[35.99593,0.575],[35.81317,0.81317],[35.575,0.99593],[35.29764,1.11081],[35,1.15],[26,1.15],[25.70236,1.11081],[25.425,0.99593],[25.18683,0.81317],[25.00407,0.575],[24.88919,0.29764],[24.85,0],[24.88919,-0.29764],[25.00407,-0.575],[25.18683,-0.81317],[25.425,-0.99593],[25.70236,-1.11081],[26,-1.15]] height=3.6
+yellow_girl_arm_r = translate [yellow_girl_arm_r] offset=[0,0,9.2]
+yellow_bank_1 = extrude profile=[[-34.21828,18.12687],[-33.98486,18.10013],[-33.75247,18.13471],[-33.53695,18.22826],[-33.35299,18.3744],[-33.21312,18.56317],[-33.12687,18.78172],[-33.10013,19.01514],[-33.13471,19.24753],[-33.22826,19.46305],[-33.3744,19.64701],[-33.56317,19.78688],[-33.78172,19.87313],[-45.78172,22.87313],[-46.01514,22.89987],[-46.24753,22.86529],[-46.46305,22.77174],[-46.64701,22.6256],[-46.78688,22.43683],[-46.87313,22.21828],[-46.89987,21.98486],[-46.86529,21.75247],[-46.77174,21.53695],[-46.6256,21.35299],[-46.43683,21.21312],[-46.21828,21.12687]] height=3.6
+yellow_bank_1 = translate [yellow_bank_1] offset=[0,0,9.2]
+yellow_bank_2 = extrude profile=[[-5.83238,23.21776],[-5.63563,23.2878],[-5.46371,23.40637],[-5.32834,23.5654],[-5.23875,23.75405],[-5.20103,23.95945],[-5.21776,24.16762],[-5.2878,24.36437],[-5.40637,24.53629],[-5.5654,24.67166],[-5.75405,24.76125],[-5.95945,24.79897],[-6.16762,24.78224],[-20.16762,21.78224],[-20.36437,21.7122],[-20.53629,21.59363],[-20.67166,21.4346],[-20.76125,21.24595],[-20.79897,21.04055],[-20.78224,20.83238],[-20.7122,20.63563],[-20.59363,20.46371],[-20.4346,20.32834],[-20.24595,20.23875],[-20.04055,20.20103],[-19.83238,20.21776]] height=3.6
+yellow_bank_2 = translate [yellow_bank_2] offset=[0,0,9.2]
+yellow_bank_3 = extrude profile=[[23.83238,20.21776],[24.04055,20.20103],[24.24595,20.23875],[24.4346,20.32834],[24.59363,20.46371],[24.7122,20.63563],[24.78224,20.83238],[24.79897,21.04055],[24.76125,21.24595],[24.67166,21.4346],[24.53629,21.59363],[24.36437,21.7122],[24.16762,21.78224],[10.16762,24.78224],[9.95945,24.79897],[9.75405,24.76125],[9.5654,24.67166],[9.40637,24.53629],[9.2878,24.36437],[9.21776,24.16762],[9.20103,23.95945],[9.23875,23.75405],[9.32834,23.5654],[9.46371,23.40637],[9.63563,23.2878],[9.83238,23.21776]] height=3.6
+yellow_bank_3 = translate [yellow_bank_3] offset=[0,0,9.2]
+yellow_bank_4 = extrude profile=[[46.25861,21.13796],[46.47291,21.23426],[46.65499,21.38275],[46.79242,21.57331],[46.87586,21.79294],[46.8996,22.02669],[46.86204,22.25861],[46.76574,22.47291],[46.61725,22.65499],[46.42669,22.79242],[46.20706,22.87586],[45.97331,22.8996],[45.74139,22.86204],[35.74139,19.86204],[35.52709,19.76574],[35.34501,19.61725],[35.20758,19.42669],[35.12414,19.20706],[35.1004,18.97331],[35.13796,18.74139],[35.23426,18.52709],[35.38275,18.34501],[35.57331,18.20758],[35.79294,18.12414],[36.02669,18.1004],[36.25861,18.13796]] height=3.6
+yellow_bank_4 = translate [yellow_bank_4] offset=[0,0,9.2]
+yellow_bank_5 = extrude profile=[[-33.78172,-19.87313],[-33.56317,-19.78688],[-33.3744,-19.64701],[-33.22826,-19.46305],[-33.13471,-19.24753],[-33.10013,-19.01514],[-33.12687,-18.78172],[-33.21312,-18.56317],[-33.35299,-18.3744],[-33.53695,-18.22826],[-33.75247,-18.13471],[-33.98486,-18.10013],[-34.21828,-18.12687],[-46.21828,-21.12687],[-46.43683,-21.21312],[-46.6256,-21.35299],[-46.77174,-21.53695],[-46.86529,-21.75247],[-46.89987,-21.98486],[-46.87313,-22.21828],[-46.78688,-22.43683],[-46.64701,-22.6256],[-46.46305,-22.77174],[-46.24753,-22.86529],[-46.01514,-22.89987],[-45.78172,-22.87313]] height=3.6
+yellow_bank_5 = translate [yellow_bank_5] offset=[0,0,9.2]
+yellow_bank_6 = extrude profile=[[-6.16762,-24.78224],[-5.95945,-24.79897],[-5.75405,-24.76125],[-5.5654,-24.67166],[-5.40637,-24.53629],[-5.2878,-24.36437],[-5.21776,-24.16762],[-5.20103,-23.95945],[-5.23875,-23.75405],[-5.32834,-23.5654],[-5.46371,-23.40637],[-5.63563,-23.2878],[-5.83238,-23.21776],[-19.83238,-20.21776],[-20.04055,-20.20103],[-20.24595,-20.23875],[-20.4346,-20.32834],[-20.59363,-20.46371],[-20.7122,-20.63563],[-20.78224,-20.83238],[-20.79897,-21.04055],[-20.76125,-21.24595],[-20.67166,-21.4346],[-20.53629,-21.59363],[-20.36437,-21.7122],[-20.16762,-21.78224]] height=3.6
+yellow_bank_6 = translate [yellow_bank_6] offset=[0,0,9.2]
+yellow_bank_7 = extrude profile=[[24.16762,-21.78224],[24.36437,-21.7122],[24.53629,-21.59363],[24.67166,-21.4346],[24.76125,-21.24595],[24.79897,-21.04055],[24.78224,-20.83238],[24.7122,-20.63563],[24.59363,-20.46371],[24.4346,-20.32834],[24.24595,-20.23875],[24.04055,-20.20103],[23.83238,-20.21776],[9.83238,-23.21776],[9.63563,-23.2878],[9.46371,-23.40637],[9.32834,-23.5654],[9.23875,-23.75405],[9.20103,-23.95945],[9.21776,-24.16762],[9.2878,-24.36437],[9.40637,-24.53629],[9.5654,-24.67166],[9.75405,-24.76125],[9.95945,-24.79897],[10.16762,-24.78224]] height=3.6
+yellow_bank_7 = translate [yellow_bank_7] offset=[0,0,9.2]
+yellow_bank_8 = extrude profile=[[45.74139,-22.86204],[45.97331,-22.8996],[46.20706,-22.87586],[46.42669,-22.79242],[46.61725,-22.65499],[46.76574,-22.47291],[46.86204,-22.25861],[46.8996,-22.02669],[46.87586,-21.79294],[46.79242,-21.57331],[46.65499,-21.38275],[46.47291,-21.23426],[46.25861,-21.13796],[36.25861,-18.13796],[36.02669,-18.1004],[35.79294,-18.12414],[35.57331,-18.20758],[35.38275,-18.34501],[35.23426,-18.52709],[35.13796,-18.74139],[35.1004,-18.97331],[35.12414,-19.20706],[35.20758,-19.42669],[35.34501,-19.61725],[35.52709,-19.76574],[35.74139,-19.86204]] height=3.6
+yellow_bank_8 = translate [yellow_bank_8] offset=[0,0,9.2]
+yellow_features = union [yellow_trunk,yellow_branch_1,yellow_branch_2,yellow_branch_3,yellow_branch_4,yellow_branch_5,yellow_branch_6,yellow_branch_7,yellow_branch_8,yellow_branch_9,yellow_branch_10,yellow_girl_body,yellow_girl_head,yellow_girl_arm_l,yellow_girl_arm_r,yellow_bank_1,yellow_bank_2,yellow_bank_3,yellow_bank_4,yellow_bank_5,yellow_bank_6,yellow_bank_7,yellow_bank_8]
+yellow_relief_raw = union [yellow_cut,yellow_features]
+yellow_screw_hole_1 = cylinder radius=1.5 height=5 at=[56,0,9] segments=32
+yellow_screw_hole_2 = cylinder radius=1.5 height=5 at=[28,48.49742,9] segments=32
+yellow_screw_hole_3 = cylinder radius=1.5 height=5 at=[-28,48.49742,9] segments=32
+yellow_screw_hole_4 = cylinder radius=1.5 height=5 at=[-56,0,9] segments=32
+yellow_screw_hole_5 = cylinder radius=1.5 height=5 at=[-28,-48.49742,9] segments=32
+yellow_screw_hole_6 = cylinder radius=1.5 height=5 at=[28,-48.49742,9] segments=32
+yellow_relief = difference [yellow_relief_raw,yellow_screw_hole_1,yellow_screw_hole_2,yellow_screw_hole_3,yellow_screw_hole_4,yellow_screw_hole_5,yellow_screw_hole_6]
+pink_tray = mirror [yellow_tray] plane=z keep=false
+pink_glow = mirror [yellow_glow] plane=z keep=false
+pink_window = mirror [yellow_window] plane=z keep=false
+pink_ring_final = mirror [yellow_ring_final] plane=z keep=false
+pink_relief_gasket = mirror [yellow_relief_gasket] plane=z keep=false
+pink_window_gasket = mirror [yellow_window_gasket] plane=z keep=false
+pink_partition_5min = mirror [yellow_partition_5min] plane=z keep=false
+pink_partition_5min_seal = mirror [yellow_partition_5min_seal] plane=z keep=false
+pink_partition_1min = mirror [yellow_partition_1min] plane=z keep=false
+pink_partition_1min_seal = mirror [yellow_partition_1min_seal] plane=z keep=false
+pink_cover_screw_1 = mirror [yellow_cover_screw_1] plane=z keep=false
+pink_cover_screw_2 = mirror [yellow_cover_screw_2] plane=z keep=false
+pink_cover_screw_3 = mirror [yellow_cover_screw_3] plane=z keep=false
+pink_cover_screw_4 = mirror [yellow_cover_screw_4] plane=z keep=false
+pink_cover_screw_5 = mirror [yellow_cover_screw_5] plane=z keep=false
+pink_cover_screw_6 = mirror [yellow_cover_screw_6] plane=z keep=false
+show yellow_tray
+show yellow_glow
+show yellow_window
+show yellow_ring_final
+show yellow_relief_gasket
+show yellow_window_gasket
+show yellow_partition_5min
+show yellow_partition_5min_seal
+show yellow_partition_1min
+show yellow_partition_1min_seal
+show yellow_cover_screw_1
+show yellow_cover_screw_2
+show yellow_cover_screw_3
+show yellow_cover_screw_4
+show yellow_cover_screw_5
+show yellow_cover_screw_6
+# --- pink_local: deep relief, sand openings and plastic foreground ---
+pink_local_blank = cylinder radius=58 height=3.6 at=[0,0,9.2] segments=128
+pink_local_crown_1 = cylinder radius=6.5 height=4.4 at=[-33,28,9] segments=48
+pink_local_crown_2 = cylinder radius=8 height=4.4 at=[-26,33,9] segments=48
+pink_local_crown_3 = cylinder radius=8.5 height=4.4 at=[-17,35,9] segments=48
+pink_local_crown_4 = cylinder radius=7.5 height=4.4 at=[-8,32,9] segments=48
+pink_local_crown_5 = cylinder radius=6 height=4.4 at=[-2,27,9] segments=48
+pink_local_crown_6 = cylinder radius=7 height=4.4 at=[-23,26,9] segments=48
+pink_local_crown_7 = cylinder radius=7 height=4.4 at=[-12,25,9] segments=48
+pink_local_crown_top = union [pink_local_crown_1,pink_local_crown_2,pink_local_crown_3,pink_local_crown_4,pink_local_crown_5,pink_local_crown_6,pink_local_crown_7]
+pink_local_river_top = extrude profile=[[-46.30294,21.02061],[-33.88526,18.09788],[-20.52671,20.05493],[-5.30846,23.08462],[10.31899,23.08354],[24.58543,20.04422],[35.86534,18.09707],[46.18434,20.99077],[47.81566,15.00923],[36.13466,11.90293],[23.41457,13.95578],[9.68101,16.91646],[-4.69154,16.91538],[-19.47329,13.94507],[-34.11474,11.90212],[-47.69706,14.97939]] height=4.4
+pink_local_river_top = translate [pink_local_river_top] offset=[0,0,9]
+pink_local_kimono_top = extrude profile=[[31.4,11.5],[31.3538,12.63558],[31.216,13.75173],[30.98895,14.82935],[30.67654,15.85],[30.28411,16.79622],[29.81838,17.65183],[29.28731,18.40217],[28.7,19.03442],[28.06649,19.53775],[27.39762,19.90355],[26.70484,20.12557],[26,20.2],[25.29516,20.12557],[24.60238,19.90355],[23.93351,19.53775],[23.3,19.03442],[22.71269,18.40217],[22.18162,17.65183],[21.71589,16.79622],[21.32346,15.85],[21.01105,14.82935],[20.784,13.75173],[20.6462,12.63558],[20.6,11.5],[20.6462,10.36442],[20.784,9.24827],[21.01105,8.17065],[21.32346,7.15],[21.71589,6.20378],[22.18162,5.34817],[22.71269,4.59783],[23.3,3.96558],[23.93351,3.46225],[24.60238,3.09645],[25.29516,2.87443],[26,2.8],[26.70484,2.87443],[27.39762,3.09645],[28.06649,3.46225],[28.7,3.96558],[29.28731,4.59783],[29.81838,5.34817],[30.28411,6.20378],[30.67654,7.15],[30.98895,8.17065],[31.216,9.24827],[31.3538,10.36442]] height=4.4
+pink_local_kimono_top = translate [pink_local_kimono_top] offset=[0,0,9]
+pink_local_leaf_1 = extrude profile=[[-40.6,15],[-40.66017,15.26035],[-40.83767,15.50764],[-41.1236,15.72948],[-41.50362,15.91474],[-41.95868,16.05413],[-42.46595,16.14067],[-43,16.17],[-43.53405,16.14067],[-44.04132,16.05413],[-44.49638,15.91474],[-44.8764,15.72948],[-45.16233,15.50764],[-45.33983,15.26035],[-45.4,15],[-45.33983,14.73965],[-45.16233,14.49236],[-44.8764,14.27052],[-44.49638,14.08526],[-44.04132,13.94587],[-43.53405,13.85933],[-43,13.83],[-42.46595,13.85933],[-41.95868,13.94587],[-41.50362,14.08526],[-41.1236,14.27052],[-40.83767,14.49236],[-40.66017,14.73965]] height=4.4
+pink_local_leaf_1 = translate [pink_local_leaf_1] offset=[0,0,9]
+pink_local_leaf_2 = extrude profile=[[43.6,26],[43.53481,26.27771],[43.34252,26.54149],[43.03276,26.77812],[42.62107,26.97573],[42.1281,27.12441],[41.57855,27.21671],[41,27.248],[40.42145,27.21671],[39.8719,27.12441],[39.37893,26.97573],[38.96724,26.77812],[38.65748,26.54149],[38.46519,26.27771],[38.4,26],[38.46519,25.72229],[38.65748,25.45851],[38.96724,25.22188],[39.37893,25.02427],[39.8719,24.87559],[40.42145,24.78329],[41,24.752],[41.57855,24.78329],[42.1281,24.87559],[42.62107,25.02427],[43.03276,25.22188],[43.34252,25.45851],[43.53481,25.72229]] height=4.4
+pink_local_leaf_2 = translate [pink_local_leaf_2] offset=[0,0,9]
+pink_local_leaf_3 = extrude profile=[[38.2,40],[38.14484,40.24299],[37.98213,40.4738],[37.72003,40.68085],[37.37168,40.85376],[36.95454,40.98386],[36.48955,41.06462],[36,41.092],[35.51045,41.06462],[35.04546,40.98386],[34.62832,40.85376],[34.27997,40.68085],[34.01787,40.4738],[33.85516,40.24299],[33.8,40],[33.85516,39.75701],[34.01787,39.5262],[34.27997,39.31915],[34.62832,39.14624],[35.04546,39.01614],[35.51045,38.93538],[36,38.908],[36.48955,38.93538],[36.95454,39.01614],[37.37168,39.14624],[37.72003,39.31915],[37.98213,39.5262],[38.14484,39.75701]] height=4.4
+pink_local_leaf_3 = translate [pink_local_leaf_3] offset=[0,0,9]
+pink_local_leaf_4 = extrude profile=[[-36.9,42],[-36.95265,42.24299],[-37.10797,42.4738],[-37.35815,42.68085],[-37.69067,42.85376],[-38.08884,42.98386],[-38.53271,43.06462],[-39,43.092],[-39.46729,43.06462],[-39.91116,42.98386],[-40.30933,42.85376],[-40.64185,42.68085],[-40.89203,42.4738],[-41.04735,42.24299],[-41.1,42],[-41.04735,41.75701],[-40.89203,41.5262],[-40.64185,41.31915],[-40.30933,41.14624],[-39.91116,41.01614],[-39.46729,40.93538],[-39,40.908],[-38.53271,40.93538],[-38.08884,41.01614],[-37.69067,41.14624],[-37.35815,41.31915],[-37.10797,41.5262],[-36.95265,41.75701]] height=4.4
+pink_local_leaf_4 = translate [pink_local_leaf_4] offset=[0,0,9]
+pink_local_leaf_5 = extrude profile=[[5.9,43],[5.85236,43.22564],[5.71184,43.43996],[5.48548,43.63222],[5.18463,43.79278],[4.82438,43.91358],[4.42279,43.98858],[4,44.014],[3.57721,43.98858],[3.17562,43.91358],[2.81537,43.79278],[2.51452,43.63222],[2.28816,43.43996],[2.14764,43.22564],[2.1,43],[2.14764,42.77436],[2.28816,42.56004],[2.51452,42.36778],[2.81537,42.20722],[3.17562,42.08642],[3.57721,42.01142],[4,41.986],[4.42279,42.01142],[4.82438,42.08642],[5.18463,42.20722],[5.48548,42.36778],[5.71184,42.56004],[5.85236,42.77436]] height=4.4
+pink_local_leaf_5 = translate [pink_local_leaf_5] offset=[0,0,9]
+pink_local_leaf_6 = extrude profile=[[-45.2,35],[-45.24513,35.20828],[-45.37826,35.40612],[-45.5927,35.58359],[-45.87772,35.73179],[-46.21901,35.84331],[-46.59946,35.91253],[-47,35.936],[-47.40054,35.91253],[-47.78099,35.84331],[-48.12228,35.73179],[-48.4073,35.58359],[-48.62174,35.40612],[-48.75487,35.20828],[-48.8,35],[-48.75487,34.79172],[-48.62174,34.59388],[-48.4073,34.41641],[-48.12228,34.26821],[-47.78099,34.15669],[-47.40054,34.08747],[-47,34.064],[-46.59946,34.08747],[-46.21901,34.15669],[-45.87772,34.26821],[-45.5927,34.41641],[-45.37826,34.59388],[-45.24513,34.79172]] height=4.4
+pink_local_leaf_6 = translate [pink_local_leaf_6] offset=[0,0,9]
+pink_local_leaves_top = union [pink_local_leaf_1,pink_local_leaf_2,pink_local_leaf_3,pink_local_leaf_4,pink_local_leaf_5,pink_local_leaf_6]
+pink_local_sand_top = union [pink_local_crown_top,pink_local_river_top,pink_local_kimono_top,pink_local_leaves_top]
+pink_local_sand_holes = mirror [pink_local_sand_top] plane=y keep=true
+pink_local_pocket_cyl_top = cylinder radius=50.5 height=1 at=[0,0,11.8] segments=128
+pink_local_pocket_cyl_bottom = cylinder radius=50.5 height=1 at=[0,0,11.8] segments=128
+pink_local_pocket_top_clip = box size=[108,50,2] at=[0,27,11.5]
+pink_local_pocket_bottom_clip = box size=[108,50,2] at=[0,-27,11.5]
+pink_local_pocket_top = intersect [pink_local_pocket_cyl_top,pink_local_pocket_top_clip]
+pink_local_pocket_bottom = intersect [pink_local_pocket_cyl_bottom,pink_local_pocket_bottom_clip]
+pink_local_cut = difference [pink_local_blank,pink_local_sand_holes,pink_local_pocket_top,pink_local_pocket_bottom]
+pink_local_trunk = extrude profile=[[-15.8,38],[-15.84227,38.4292],[-15.96747,38.8419],[-16.17077,39.22225],[-16.44437,39.55563],[-16.77775,39.82923],[-17.1581,40.03253],[-17.5708,40.15773],[-18,40.2],[-18.4292,40.15773],[-18.8419,40.03253],[-19.22225,39.82923],[-19.55563,39.55563],[-19.82923,39.22225],[-20.03253,38.8419],[-20.15773,38.4292],[-20.2,38],[-20.2,-38],[-20.15773,-38.4292],[-20.03253,-38.8419],[-19.82923,-39.22225],[-19.55563,-39.55563],[-19.22225,-39.82923],[-18.8419,-40.03253],[-18.4292,-40.15773],[-18,-40.2],[-17.5708,-40.15773],[-17.1581,-40.03253],[-16.77775,-39.82923],[-16.44437,-39.55563],[-16.17077,-39.22225],[-15.96747,-38.8419],[-15.84227,-38.4292],[-15.8,-38]] height=3.6
+pink_local_trunk = translate [pink_local_trunk] offset=[0,0,9.2]
+pink_local_branch_1 = extrude profile=[[-34.02844,27.7865],[-34.26511,28.01116],[-34.55186,28.16691],[-34.86914,28.24313],[-35.19535,28.23464],[-35.50824,28.14201],[-35.7865,27.97156],[-36.01116,27.73489],[-36.16691,27.44814],[-36.24313,27.13086],[-36.23464,26.80465],[-36.14201,26.49176],[-35.97156,26.2135],[-18.97156,5.2135],[-18.73489,4.98884],[-18.44814,4.83309],[-18.13086,4.75687],[-17.80465,4.76536],[-17.49176,4.85799],[-17.2135,5.02844],[-16.98884,5.26511],[-16.83309,5.55186],[-16.75687,5.86914],[-16.76536,6.19535],[-16.85799,6.50824],[-17.02844,6.7865]] height=3.6
+pink_local_branch_1 = translate [pink_local_branch_1] offset=[0,0,9.2]
+pink_local_branch_2 = extrude profile=[[-4.99042,29.44932],[-4.88229,29.72938],[-4.85034,30.02789],[-4.89673,30.32449],[-5.01831,30.59898],[-5.20679,30.83265],[-5.44932,31.00958],[-5.72938,31.11771],[-6.02789,31.14966],[-6.32449,31.10327],[-6.59898,30.98169],[-6.83265,30.79321],[-7.00958,30.55068],[-19.00958,8.55068],[-19.11771,8.27062],[-19.14966,7.97211],[-19.10327,7.67551],[-18.98169,7.40102],[-18.79321,7.16735],[-18.55068,6.99042],[-18.27062,6.88229],[-17.97211,6.85034],[-17.67551,6.89673],[-17.40102,7.01831],[-17.16735,7.20679],[-16.99042,7.44932]] height=3.6
+pink_local_branch_2 = translate [pink_local_branch_2] offset=[0,0,9.2]
+pink_local_branch_3 = extrude profile=[[-30.18759,31.24997],[-30.27997,31.45172],[-30.42142,31.62269],[-30.6023,31.75122],[-30.81028,31.82856],[-31.03119,31.84943],[-31.24997,31.81241],[-31.45172,31.72003],[-31.62269,31.57858],[-31.75122,31.3977],[-31.82856,31.18972],[-31.84943,30.96881],[-31.81241,30.75003],[-27.81241,17.75003],[-27.72003,17.54828],[-27.57858,17.37731],[-27.3977,17.24878],[-27.18972,17.17144],[-26.96881,17.15057],[-26.75003,17.18759],[-26.54828,17.27997],[-26.37731,17.42142],[-26.24878,17.6023],[-26.17144,17.81028],[-26.15057,18.03119],[-26.18759,18.24997]] height=3.6
+pink_local_branch_3 = translate [pink_local_branch_3] offset=[0,0,9.2]
+pink_local_branch_4 = extrude profile=[[-4.36,27.52],[-4.25757,27.702],[-4.20574,27.90431],[-4.20804,28.11314],[-4.26431,28.31426],[-4.37071,28.49396],[-4.52,28.64],[-4.702,28.74243],[-4.90431,28.79426],[-5.11314,28.79196],[-5.31426,28.73569],[-5.49396,28.62929],[-5.64,28.48],[-11.64,20.48],[-11.74243,20.298],[-11.79426,20.09569],[-11.79196,19.88686],[-11.73569,19.68574],[-11.62929,19.50604],[-11.48,19.36],[-11.298,19.25757],[-11.09569,19.20574],[-10.88686,19.20804],[-10.68574,19.26431],[-10.50604,19.37071],[-10.36,19.52]] height=3.6
+pink_local_branch_4 = translate [pink_local_branch_4] offset=[0,0,9.2]
+pink_local_branch_5 = extrude profile=[[-35.97156,-26.2135],[-36.14201,-26.49176],[-36.23464,-26.80465],[-36.24313,-27.13086],[-36.16691,-27.44814],[-36.01116,-27.73489],[-35.7865,-27.97156],[-35.50824,-28.14201],[-35.19535,-28.23464],[-34.86914,-28.24313],[-34.55186,-28.16691],[-34.26511,-28.01116],[-34.02844,-27.7865],[-17.02844,-6.7865],[-16.85799,-6.50824],[-16.76536,-6.19535],[-16.75687,-5.86914],[-16.83309,-5.55186],[-16.98884,-5.26511],[-17.2135,-5.02844],[-17.49176,-4.85799],[-17.80465,-4.76536],[-18.13086,-4.75687],[-18.44814,-4.83309],[-18.73489,-4.98884],[-18.97156,-5.2135]] height=3.6
+pink_local_branch_5 = translate [pink_local_branch_5] offset=[0,0,9.2]
+pink_local_branch_6 = extrude profile=[[-7.00958,-30.55068],[-6.83265,-30.79321],[-6.59898,-30.98169],[-6.32449,-31.10327],[-6.02789,-31.14966],[-5.72938,-31.11771],[-5.44932,-31.00958],[-5.20679,-30.83265],[-5.01831,-30.59898],[-4.89673,-30.32449],[-4.85034,-30.02789],[-4.88229,-29.72938],[-4.99042,-29.44932],[-16.99042,-7.44932],[-17.16735,-7.20679],[-17.40102,-7.01831],[-17.67551,-6.89673],[-17.97211,-6.85034],[-18.27062,-6.88229],[-18.55068,-6.99042],[-18.79321,-7.16735],[-18.98169,-7.40102],[-19.10327,-7.67551],[-19.14966,-7.97211],[-19.11771,-8.27062],[-19.00958,-8.55068]] height=3.6
+pink_local_branch_6 = translate [pink_local_branch_6] offset=[0,0,9.2]
+pink_local_branch_7 = extrude profile=[[-31.81241,-30.75003],[-31.84943,-30.96881],[-31.82856,-31.18972],[-31.75122,-31.3977],[-31.62269,-31.57858],[-31.45172,-31.72003],[-31.24997,-31.81241],[-31.03119,-31.84943],[-30.81028,-31.82856],[-30.6023,-31.75122],[-30.42142,-31.62269],[-30.27997,-31.45172],[-30.18759,-31.24997],[-26.18759,-18.24997],[-26.15057,-18.03119],[-26.17144,-17.81028],[-26.24878,-17.6023],[-26.37731,-17.42142],[-26.54828,-17.27997],[-26.75003,-17.18759],[-26.96881,-17.15057],[-27.18972,-17.17144],[-27.3977,-17.24878],[-27.57858,-17.37731],[-27.72003,-17.54828],[-27.81241,-17.75003]] height=3.6
+pink_local_branch_7 = translate [pink_local_branch_7] offset=[0,0,9.2]
+pink_local_branch_8 = extrude profile=[[-5.64,-28.48],[-5.49396,-28.62929],[-5.31426,-28.73569],[-5.11314,-28.79196],[-4.90431,-28.79426],[-4.702,-28.74243],[-4.52,-28.64],[-4.37071,-28.49396],[-4.26431,-28.31426],[-4.20804,-28.11314],[-4.20574,-27.90431],[-4.25757,-27.702],[-4.36,-27.52],[-10.36,-19.52],[-10.50604,-19.37071],[-10.68574,-19.26431],[-10.88686,-19.20804],[-11.09569,-19.20574],[-11.298,-19.25757],[-11.48,-19.36],[-11.62929,-19.50604],[-11.73569,-19.68574],[-11.79196,-19.88686],[-11.79426,-20.09569],[-11.74243,-20.298],[-11.64,-20.48]] height=3.6
+pink_local_branch_8 = translate [pink_local_branch_8] offset=[0,0,9.2]
+pink_local_branch_9 = extrude profile=[[-26.50173,39.56056],[-26.66379,39.67042],[-26.84876,39.73459],[-27.04404,39.74871],[-27.23632,39.7118],[-27.41249,39.62638],[-27.56056,39.49827],[-27.67042,39.33621],[-27.73459,39.15124],[-27.74871,38.95596],[-27.7118,38.76368],[-27.62638,38.58751],[-27.49827,38.43944],[-18.49827,30.43944],[-18.33621,30.32958],[-18.15124,30.26541],[-17.95596,30.25129],[-17.76368,30.2882],[-17.58751,30.37362],[-17.43944,30.50173],[-17.32958,30.66379],[-17.26541,30.84876],[-17.25129,31.04404],[-17.2882,31.23632],[-17.37362,31.41249],[-17.50173,31.56056]] height=3.6
+pink_local_branch_9 = translate [pink_local_branch_9] offset=[0,0,9.2]
+pink_local_branch_10 = extrude profile=[[-27.49827,-38.43944],[-27.62638,-38.58751],[-27.7118,-38.76368],[-27.74871,-38.95596],[-27.73459,-39.15124],[-27.67042,-39.33621],[-27.56056,-39.49827],[-27.41249,-39.62638],[-27.23632,-39.7118],[-27.04404,-39.74871],[-26.84876,-39.73459],[-26.66379,-39.67042],[-26.50173,-39.56056],[-17.50173,-31.56056],[-17.37362,-31.41249],[-17.2882,-31.23632],[-17.25129,-31.04404],[-17.26541,-30.84876],[-17.32958,-30.66379],[-17.43944,-30.50173],[-17.58751,-30.37362],[-17.76368,-30.2882],[-17.95596,-30.25129],[-18.15124,-30.26541],[-18.33621,-30.32958],[-18.49827,-30.43944]] height=3.6
+pink_local_branch_10 = translate [pink_local_branch_10] offset=[0,0,9.2]
+pink_local_girl_body = extrude profile=[[29,7],[28.89778,7.77646],[28.59808,8.5],[28.12132,9.12132],[27.5,9.59808],[26.77646,9.89778],[26,10],[25.22354,9.89778],[24.5,9.59808],[23.87868,9.12132],[23.40192,8.5],[23.10222,7.77646],[23,7],[23,-7],[23.10222,-7.77646],[23.40192,-8.5],[23.87868,-9.12132],[24.5,-9.59808],[25.22354,-9.89778],[26,-10],[26.77646,-9.89778],[27.5,-9.59808],[28.12132,-9.12132],[28.59808,-8.5],[28.89778,-7.77646],[29,-7]] height=3.6
+pink_local_girl_body = translate [pink_local_girl_body] offset=[0,0,9.2]
+pink_local_girl_head = cylinder radius=4.1 height=3.6 at=[26,0,9.2] segments=56
+pink_local_girl_arm_l = extrude profile=[[17,1.15],[16.70236,1.11081],[16.425,0.99593],[16.18683,0.81317],[16.00407,0.575],[15.88919,0.29764],[15.85,0],[15.88919,-0.29764],[16.00407,-0.575],[16.18683,-0.81317],[16.425,-0.99593],[16.70236,-1.11081],[17,-1.15],[26,-1.15],[26.29764,-1.11081],[26.575,-0.99593],[26.81317,-0.81317],[26.99593,-0.575],[27.11081,-0.29764],[27.15,-0],[27.11081,0.29764],[26.99593,0.575],[26.81317,0.81317],[26.575,0.99593],[26.29764,1.11081],[26,1.15]] height=3.6
+pink_local_girl_arm_l = translate [pink_local_girl_arm_l] offset=[0,0,9.2]
+pink_local_girl_arm_r = extrude profile=[[35,-1.15],[35.29764,-1.11081],[35.575,-0.99593],[35.81317,-0.81317],[35.99593,-0.575],[36.11081,-0.29764],[36.15,0],[36.11081,0.29764],[35.99593,0.575],[35.81317,0.81317],[35.575,0.99593],[35.29764,1.11081],[35,1.15],[26,1.15],[25.70236,1.11081],[25.425,0.99593],[25.18683,0.81317],[25.00407,0.575],[24.88919,0.29764],[24.85,0],[24.88919,-0.29764],[25.00407,-0.575],[25.18683,-0.81317],[25.425,-0.99593],[25.70236,-1.11081],[26,-1.15]] height=3.6
+pink_local_girl_arm_r = translate [pink_local_girl_arm_r] offset=[0,0,9.2]
+pink_local_bank_1 = extrude profile=[[-34.21828,18.12687],[-33.98486,18.10013],[-33.75247,18.13471],[-33.53695,18.22826],[-33.35299,18.3744],[-33.21312,18.56317],[-33.12687,18.78172],[-33.10013,19.01514],[-33.13471,19.24753],[-33.22826,19.46305],[-33.3744,19.64701],[-33.56317,19.78688],[-33.78172,19.87313],[-45.78172,22.87313],[-46.01514,22.89987],[-46.24753,22.86529],[-46.46305,22.77174],[-46.64701,22.6256],[-46.78688,22.43683],[-46.87313,22.21828],[-46.89987,21.98486],[-46.86529,21.75247],[-46.77174,21.53695],[-46.6256,21.35299],[-46.43683,21.21312],[-46.21828,21.12687]] height=3.6
+pink_local_bank_1 = translate [pink_local_bank_1] offset=[0,0,9.2]
+pink_local_bank_2 = extrude profile=[[-5.83238,23.21776],[-5.63563,23.2878],[-5.46371,23.40637],[-5.32834,23.5654],[-5.23875,23.75405],[-5.20103,23.95945],[-5.21776,24.16762],[-5.2878,24.36437],[-5.40637,24.53629],[-5.5654,24.67166],[-5.75405,24.76125],[-5.95945,24.79897],[-6.16762,24.78224],[-20.16762,21.78224],[-20.36437,21.7122],[-20.53629,21.59363],[-20.67166,21.4346],[-20.76125,21.24595],[-20.79897,21.04055],[-20.78224,20.83238],[-20.7122,20.63563],[-20.59363,20.46371],[-20.4346,20.32834],[-20.24595,20.23875],[-20.04055,20.20103],[-19.83238,20.21776]] height=3.6
+pink_local_bank_2 = translate [pink_local_bank_2] offset=[0,0,9.2]
+pink_local_bank_3 = extrude profile=[[23.83238,20.21776],[24.04055,20.20103],[24.24595,20.23875],[24.4346,20.32834],[24.59363,20.46371],[24.7122,20.63563],[24.78224,20.83238],[24.79897,21.04055],[24.76125,21.24595],[24.67166,21.4346],[24.53629,21.59363],[24.36437,21.7122],[24.16762,21.78224],[10.16762,24.78224],[9.95945,24.79897],[9.75405,24.76125],[9.5654,24.67166],[9.40637,24.53629],[9.2878,24.36437],[9.21776,24.16762],[9.20103,23.95945],[9.23875,23.75405],[9.32834,23.5654],[9.46371,23.40637],[9.63563,23.2878],[9.83238,23.21776]] height=3.6
+pink_local_bank_3 = translate [pink_local_bank_3] offset=[0,0,9.2]
+pink_local_bank_4 = extrude profile=[[46.25861,21.13796],[46.47291,21.23426],[46.65499,21.38275],[46.79242,21.57331],[46.87586,21.79294],[46.8996,22.02669],[46.86204,22.25861],[46.76574,22.47291],[46.61725,22.65499],[46.42669,22.79242],[46.20706,22.87586],[45.97331,22.8996],[45.74139,22.86204],[35.74139,19.86204],[35.52709,19.76574],[35.34501,19.61725],[35.20758,19.42669],[35.12414,19.20706],[35.1004,18.97331],[35.13796,18.74139],[35.23426,18.52709],[35.38275,18.34501],[35.57331,18.20758],[35.79294,18.12414],[36.02669,18.1004],[36.25861,18.13796]] height=3.6
+pink_local_bank_4 = translate [pink_local_bank_4] offset=[0,0,9.2]
+pink_local_bank_5 = extrude profile=[[-33.78172,-19.87313],[-33.56317,-19.78688],[-33.3744,-19.64701],[-33.22826,-19.46305],[-33.13471,-19.24753],[-33.10013,-19.01514],[-33.12687,-18.78172],[-33.21312,-18.56317],[-33.35299,-18.3744],[-33.53695,-18.22826],[-33.75247,-18.13471],[-33.98486,-18.10013],[-34.21828,-18.12687],[-46.21828,-21.12687],[-46.43683,-21.21312],[-46.6256,-21.35299],[-46.77174,-21.53695],[-46.86529,-21.75247],[-46.89987,-21.98486],[-46.87313,-22.21828],[-46.78688,-22.43683],[-46.64701,-22.6256],[-46.46305,-22.77174],[-46.24753,-22.86529],[-46.01514,-22.89987],[-45.78172,-22.87313]] height=3.6
+pink_local_bank_5 = translate [pink_local_bank_5] offset=[0,0,9.2]
+pink_local_bank_6 = extrude profile=[[-6.16762,-24.78224],[-5.95945,-24.79897],[-5.75405,-24.76125],[-5.5654,-24.67166],[-5.40637,-24.53629],[-5.2878,-24.36437],[-5.21776,-24.16762],[-5.20103,-23.95945],[-5.23875,-23.75405],[-5.32834,-23.5654],[-5.46371,-23.40637],[-5.63563,-23.2878],[-5.83238,-23.21776],[-19.83238,-20.21776],[-20.04055,-20.20103],[-20.24595,-20.23875],[-20.4346,-20.32834],[-20.59363,-20.46371],[-20.7122,-20.63563],[-20.78224,-20.83238],[-20.79897,-21.04055],[-20.76125,-21.24595],[-20.67166,-21.4346],[-20.53629,-21.59363],[-20.36437,-21.7122],[-20.16762,-21.78224]] height=3.6
+pink_local_bank_6 = translate [pink_local_bank_6] offset=[0,0,9.2]
+pink_local_bank_7 = extrude profile=[[24.16762,-21.78224],[24.36437,-21.7122],[24.53629,-21.59363],[24.67166,-21.4346],[24.76125,-21.24595],[24.79897,-21.04055],[24.78224,-20.83238],[24.7122,-20.63563],[24.59363,-20.46371],[24.4346,-20.32834],[24.24595,-20.23875],[24.04055,-20.20103],[23.83238,-20.21776],[9.83238,-23.21776],[9.63563,-23.2878],[9.46371,-23.40637],[9.32834,-23.5654],[9.23875,-23.75405],[9.20103,-23.95945],[9.21776,-24.16762],[9.2878,-24.36437],[9.40637,-24.53629],[9.5654,-24.67166],[9.75405,-24.76125],[9.95945,-24.79897],[10.16762,-24.78224]] height=3.6
+pink_local_bank_7 = translate [pink_local_bank_7] offset=[0,0,9.2]
+pink_local_bank_8 = extrude profile=[[45.74139,-22.86204],[45.97331,-22.8996],[46.20706,-22.87586],[46.42669,-22.79242],[46.61725,-22.65499],[46.76574,-22.47291],[46.86204,-22.25861],[46.8996,-22.02669],[46.87586,-21.79294],[46.79242,-21.57331],[46.65499,-21.38275],[46.47291,-21.23426],[46.25861,-21.13796],[36.25861,-18.13796],[36.02669,-18.1004],[35.79294,-18.12414],[35.57331,-18.20758],[35.38275,-18.34501],[35.23426,-18.52709],[35.13796,-18.74139],[35.1004,-18.97331],[35.12414,-19.20706],[35.20758,-19.42669],[35.34501,-19.61725],[35.52709,-19.76574],[35.74139,-19.86204]] height=3.6
+pink_local_bank_8 = translate [pink_local_bank_8] offset=[0,0,9.2]
+pink_local_features = union [pink_local_trunk,pink_local_branch_1,pink_local_branch_2,pink_local_branch_3,pink_local_branch_4,pink_local_branch_5,pink_local_branch_6,pink_local_branch_7,pink_local_branch_8,pink_local_branch_9,pink_local_branch_10,pink_local_girl_body,pink_local_girl_head,pink_local_girl_arm_l,pink_local_girl_arm_r,pink_local_bank_1,pink_local_bank_2,pink_local_bank_3,pink_local_bank_4,pink_local_bank_5,pink_local_bank_6,pink_local_bank_7,pink_local_bank_8]
+pink_local_relief_raw = union [pink_local_cut,pink_local_features]
+pink_local_screw_hole_1 = cylinder radius=1.5 height=5 at=[56,0,9] segments=32
+pink_local_screw_hole_2 = cylinder radius=1.5 height=5 at=[28,48.49742,9] segments=32
+pink_local_screw_hole_3 = cylinder radius=1.5 height=5 at=[-28,48.49742,9] segments=32
+pink_local_screw_hole_4 = cylinder radius=1.5 height=5 at=[-56,0,9] segments=32
+pink_local_screw_hole_5 = cylinder radius=1.5 height=5 at=[-28,-48.49742,9] segments=32
+pink_local_screw_hole_6 = cylinder radius=1.5 height=5 at=[28,-48.49742,9] segments=32
+pink_local_relief = difference [pink_local_relief_raw,pink_local_screw_hole_1,pink_local_screw_hole_2,pink_local_screw_hole_3,pink_local_screw_hole_4,pink_local_screw_hole_5,pink_local_screw_hole_6]
+pink_relief = mirror [pink_local_relief] plane=z keep=false
+# --- Two-piece screwed housing, tongue/groove and half-axles ---
+front_blank = cylinder radius=68 height=19 at=[0,0,0] segments=160
+front_cavity = cylinder radius=59 height=16.6 at=[0,0,-0.1] segments=160
+front_window = cylinder radius=53 height=4 at=[0,0,16] segments=160
+front_core = difference [front_blank,front_cavity,front_window]
+front_tongue = lathe points=[[63.5,-2],[65.5,-2],[65.5,0.2],[63.5,0.2]] segments=160
+front_bezel = lathe points=[[53,19],[60,19],[60,20],[53,20]] segments=160
+axle_rod_z = cylinder radius=8 height=28 at=[0,0,0] segments=72
+axle_rod_x = rotate [axle_rod_z] angle=90 axis=y
+axle_rod = translate [axle_rod_x] offset=[60,0,0]
+axle_half_clip = box size=[32,20,10] at=[73,0,0]
+front_axle_half = intersect [axle_rod,axle_half_clip]
+axle_flange_z = cylinder radius=11 height=2 at=[0,0,0] segments=72
+axle_flange_x = rotate [axle_flange_z] angle=90 axis=y
+axle_flange = translate [axle_flange_x] offset=[70,0,0]
+front_flange_half = intersect [axle_flange,axle_half_clip]
+left_axle_z = cylinder radius=8 height=28 at=[0,0,0] segments=72
+left_axle_x = rotate [left_axle_z] angle=90 axis=y
+left_axle = translate [left_axle_x] offset=[-88,0,0]
+left_axle_clip = box size=[32,20,10] at=[-73,0,0]
+front_left_axle_half = intersect [left_axle,left_axle_clip]
+left_flange_z = cylinder radius=11 height=2 at=[0,0,0] segments=72
+left_flange_x = rotate [left_flange_z] angle=90 axis=y
+left_flange = translate [left_flange_x] offset=[-72,0,0]
+front_left_flange_half = intersect [left_flange,left_axle_clip]
+rear_axle_rod_z = cylinder radius=8 height=28 at=[0,0,0] segments=72
+rear_axle_rod_x = rotate [rear_axle_rod_z] angle=90 axis=y
+rear_axle_rod = translate [rear_axle_rod_x] offset=[60,0,0]
+rear_axle_half_clip = box size=[32,20,10] at=[73,0,-10]
+rear_axle_half = intersect [rear_axle_rod,rear_axle_half_clip]
+rear_flange_z = cylinder radius=11 height=2 at=[0,0,0] segments=72
+rear_flange_x = rotate [rear_flange_z] angle=90 axis=y
+rear_flange = translate [rear_flange_x] offset=[70,0,0]
+rear_flange_half = intersect [rear_flange,rear_axle_half_clip]
+rear_left_axle_z = cylinder radius=8 height=28 at=[0,0,0] segments=72
+rear_left_axle_x = rotate [rear_left_axle_z] angle=90 axis=y
+rear_left_axle = translate [rear_left_axle_x] offset=[-88,0,0]
+rear_left_axle_clip = box size=[32,20,10] at=[-73,0,-10]
+rear_left_axle_half = intersect [rear_left_axle,rear_left_axle_clip]
+rear_left_flange_z = cylinder radius=11 height=2 at=[0,0,0] segments=72
+rear_left_flange_x = rotate [rear_left_flange_z] angle=90 axis=y
+rear_left_flange = translate [rear_left_flange_x] offset=[-72,0,0]
+rear_left_flange_half = intersect [rear_left_flange,rear_left_axle_clip]
+rear_core = mirror [front_core] plane=z keep=false
+show front_core
+rear_bezel = mirror [front_bezel] plane=z keep=false
+show front_bezel
+front_raw = union [front_core,front_tongue,front_bezel,front_axle_half,front_flange_half,front_left_axle_half,front_left_flange_half]
+rear_groove_outer = cylinder radius=65.7 height=2.4 at=[0,0,-2.2] segments=160
+rear_groove_inner = cylinder radius=63.3 height=3 at=[0,0,-2.3] segments=160
+rear_groove = difference [rear_groove_outer,rear_groove_inner]
+rear_raw = union [rear_core,rear_bezel,rear_axle_half,rear_flange_half,rear_left_axle_half,rear_left_flange_half]
+front_housing_hole_1 = cylinder radius=1.8 height=23 at=[54.12659,31.25,-2.5] segments=40
+rear_housing_pilot_1 = cylinder radius=1.25 height=11 at=[54.12659,31.25,-11] segments=40
+front_housing_head_pocket_1 = cylinder radius=3.2 height=6 at=[54.12659,31.25,15] segments=40
+front_housing_hole_2 = cylinder radius=1.8 height=23 at=[0,62.5,-2.5] segments=40
+rear_housing_pilot_2 = cylinder radius=1.25 height=11 at=[0,62.5,-11] segments=40
+front_housing_head_pocket_2 = cylinder radius=3.2 height=6 at=[0,62.5,15] segments=40
+front_housing_hole_3 = cylinder radius=1.8 height=23 at=[-54.12659,31.25,-2.5] segments=40
+rear_housing_pilot_3 = cylinder radius=1.25 height=11 at=[-54.12659,31.25,-11] segments=40
+front_housing_head_pocket_3 = cylinder radius=3.2 height=6 at=[-54.12659,31.25,15] segments=40
+front_housing_hole_4 = cylinder radius=1.8 height=23 at=[-54.12659,-31.25,-2.5] segments=40
+rear_housing_pilot_4 = cylinder radius=1.25 height=11 at=[-54.12659,-31.25,-11] segments=40
+front_housing_head_pocket_4 = cylinder radius=3.2 height=6 at=[-54.12659,-31.25,15] segments=40
+front_housing_hole_5 = cylinder radius=1.8 height=23 at=[-0,-62.5,-2.5] segments=40
+rear_housing_pilot_5 = cylinder radius=1.25 height=11 at=[-0,-62.5,-11] segments=40
+front_housing_head_pocket_5 = cylinder radius=3.2 height=6 at=[-0,-62.5,15] segments=40
+front_housing_hole_6 = cylinder radius=1.8 height=23 at=[54.12659,-31.25,-2.5] segments=40
+rear_housing_pilot_6 = cylinder radius=1.25 height=11 at=[54.12659,-31.25,-11] segments=40
+front_housing_head_pocket_6 = cylinder radius=3.2 height=6 at=[54.12659,-31.25,15] segments=40
+front_cover_head_pocket_1 = cylinder radius=2.8 height=5.5 at=[56,0,15.3] segments=40
+front_cover_head_pocket_2 = cylinder radius=2.8 height=5.5 at=[28,48.49742,15.3] segments=40
+front_cover_head_pocket_3 = cylinder radius=2.8 height=5.5 at=[-28,48.49742,15.3] segments=40
+front_cover_head_pocket_4 = cylinder radius=2.8 height=5.5 at=[-56,0,15.3] segments=40
+front_cover_head_pocket_5 = cylinder radius=2.8 height=5.5 at=[-28,-48.49742,15.3] segments=40
+front_cover_head_pocket_6 = cylinder radius=2.8 height=5.5 at=[28,-48.49742,15.3] segments=40
+front_axle_pilot_z = cylinder radius=1.25 height=10.2 at=[0,0,0] segments=32
+front_axle_pilot_x = rotate [front_axle_pilot_z] angle=90 axis=y
+front_axle_pilot = translate [front_axle_pilot_x] offset=[78,0,0]
+rear_axle_pilot_z = cylinder radius=1.25 height=10.2 at=[0,0,0] segments=32
+rear_axle_pilot_x = rotate [rear_axle_pilot_z] angle=90 axis=y
+rear_axle_pilot = translate [rear_axle_pilot_x] offset=[78,0,0]
+front_left_axle_pilot_z = cylinder radius=1.25 height=10.2 at=[0,0,0] segments=32
+front_left_axle_pilot_x = rotate [front_left_axle_pilot_z] angle=90 axis=y
+front_left_axle_pilot = translate [front_left_axle_pilot_x] offset=[-88,0,0]
+rear_left_axle_pilot_z = cylinder radius=1.25 height=10.2 at=[0,0,0] segments=32
+rear_left_axle_pilot_x = rotate [rear_left_axle_pilot_z] angle=90 axis=y
+rear_left_axle_pilot = translate [rear_left_axle_pilot_x] offset=[-88,0,0]
+rear_cover_head_pocket_1 = cylinder radius=2.8 height=5.5 at=[56,0,-20.8] segments=40
+rear_cover_head_pocket_2 = cylinder radius=2.8 height=5.5 at=[28,48.49742,-20.8] segments=40
+rear_cover_head_pocket_3 = cylinder radius=2.8 height=5.5 at=[-28,48.49742,-20.8] segments=40
+rear_cover_head_pocket_4 = cylinder radius=2.8 height=5.5 at=[-56,0,-20.8] segments=40
+rear_cover_head_pocket_5 = cylinder radius=2.8 height=5.5 at=[-28,-48.49742,-20.8] segments=40
+rear_cover_head_pocket_6 = cylinder radius=2.8 height=5.5 at=[28,-48.49742,-20.8] segments=40
+front_shell = difference [front_raw,front_housing_hole_1,front_housing_hole_2,front_housing_hole_3,front_housing_hole_4,front_housing_hole_5,front_housing_hole_6,front_cover_head_pocket_1,front_cover_head_pocket_2,front_cover_head_pocket_3,front_cover_head_pocket_4,front_cover_head_pocket_5,front_cover_head_pocket_6,front_housing_head_pocket_1,front_housing_head_pocket_2,front_housing_head_pocket_3,front_housing_head_pocket_4,front_housing_head_pocket_5,front_housing_head_pocket_6,front_axle_pilot,front_left_axle_pilot]
+rear_shell = difference [rear_raw,rear_groove,rear_housing_pilot_1,rear_housing_pilot_2,rear_housing_pilot_3,rear_housing_pilot_4,rear_housing_pilot_5,rear_housing_pilot_6,rear_cover_head_pocket_1,rear_cover_head_pocket_2,rear_cover_head_pocket_3,rear_cover_head_pocket_4,rear_cover_head_pocket_5,rear_cover_head_pocket_6,rear_axle_pilot,rear_left_axle_pilot]
+show front_shell
+show rear_shell
+housing_screw_1_core = cylinder radius=1.05 height=25 at=[54.12659,31.25,-7] segments=48
+housing_screw_1_rib = spring diameter=2.2 wire=0.7 turns=31.2 pitch=0.8 at=[54.12659,31.25,-7]
+housing_screw_1_head = lathe points=[[0,18],[3,18],[3,19.4],[2.4,20.22],[0,20.22]] segments=64
+housing_screw_1_head_placed = translate [housing_screw_1_head] offset=[54.12659,31.25,0]
+housing_screw_1 = union [housing_screw_1_core,housing_screw_1_rib,housing_screw_1_head_placed]
+housing_screw_2_core = cylinder radius=1.05 height=25 at=[0,62.5,-7] segments=48
+housing_screw_2_rib = spring diameter=2.2 wire=0.7 turns=31.2 pitch=0.8 at=[0,62.5,-7]
+housing_screw_2_head = lathe points=[[0,18],[3,18],[3,19.4],[2.4,20.22],[0,20.22]] segments=64
+housing_screw_2_head_placed = translate [housing_screw_2_head] offset=[0,62.5,0]
+housing_screw_2 = union [housing_screw_2_core,housing_screw_2_rib,housing_screw_2_head_placed]
+housing_screw_3_core = cylinder radius=1.05 height=25 at=[-54.12659,31.25,-7] segments=48
+housing_screw_3_rib = spring diameter=2.2 wire=0.7 turns=31.2 pitch=0.8 at=[-54.12659,31.25,-7]
+housing_screw_3_head = lathe points=[[0,18],[3,18],[3,19.4],[2.4,20.22],[0,20.22]] segments=64
+housing_screw_3_head_placed = translate [housing_screw_3_head] offset=[-54.12659,31.25,0]
+housing_screw_3 = union [housing_screw_3_core,housing_screw_3_rib,housing_screw_3_head_placed]
+housing_screw_4_core = cylinder radius=1.05 height=25 at=[-54.12659,-31.25,-7] segments=48
+housing_screw_4_rib = spring diameter=2.2 wire=0.7 turns=31.2 pitch=0.8 at=[-54.12659,-31.25,-7]
+housing_screw_4_head = lathe points=[[0,18],[3,18],[3,19.4],[2.4,20.22],[0,20.22]] segments=64
+housing_screw_4_head_placed = translate [housing_screw_4_head] offset=[-54.12659,-31.25,0]
+housing_screw_4 = union [housing_screw_4_core,housing_screw_4_rib,housing_screw_4_head_placed]
+housing_screw_5_core = cylinder radius=1.05 height=25 at=[-0,-62.5,-7] segments=48
+housing_screw_5_rib = spring diameter=2.2 wire=0.7 turns=31.2 pitch=0.8 at=[-0,-62.5,-7]
+housing_screw_5_head = lathe points=[[0,18],[3,18],[3,19.4],[2.4,20.22],[0,20.22]] segments=64
+housing_screw_5_head_placed = translate [housing_screw_5_head] offset=[-0,-62.5,0]
+housing_screw_5 = union [housing_screw_5_core,housing_screw_5_rib,housing_screw_5_head_placed]
+housing_screw_6_core = cylinder radius=1.05 height=25 at=[54.12659,-31.25,-7] segments=48
+housing_screw_6_rib = spring diameter=2.2 wire=0.7 turns=31.2 pitch=0.8 at=[54.12659,-31.25,-7]
+housing_screw_6_head = lathe points=[[0,18],[3,18],[3,19.4],[2.4,20.22],[0,20.22]] segments=64
+housing_screw_6_head_placed = translate [housing_screw_6_head] offset=[54.12659,-31.25,0]
+housing_screw_6 = union [housing_screw_6_core,housing_screw_6_rib,housing_screw_6_head_placed]
+# --- Cradle: open U-saddles, two screwed retainers, two axle caps ---
+stand_base = box size=[180,8,56] at=[0,-96,-28]
+stand_post_r = box size=[12,92,28] at=[78,-46,-14]
+stand_post_l = box size=[12,92,28] at=[-78,-46,-14]
+stand_raw = union [stand_base,stand_post_r,stand_post_l]
+saddle_cyl_z_r = cylinder radius=8.5 height=18 at=[0,0,0] segments=72
+saddle_cyl_x_r = rotate [saddle_cyl_z_r] angle=90 axis=y
+saddle_r = translate [saddle_cyl_x_r] offset=[70,0,0]
+saddle_cyl_z_l = cylinder radius=8.5 height=18 at=[0,0,0] segments=72
+saddle_cyl_x_l = rotate [saddle_cyl_z_l] angle=90 axis=y
+saddle_l = translate [saddle_cyl_x_l] offset=[-88,0,0]
+saddle_open_r = box size=[18,14,18] at=[78,7,-9]
+saddle_open_l = box size=[18,14,18] at=[-78,7,-9]
+post_pilot_r_1_z = cylinder radius=1.05 height=9 at=[0,0,0] segments=32
+post_pilot_r_1_y = rotate [post_pilot_r_1_z] angle=-90 axis=x
+post_pilot_r_1 = translate [post_pilot_r_1_y] offset=[78,-9,14]
+post_pilot_r_2_z = cylinder radius=1.05 height=9 at=[0,0,0] segments=32
+post_pilot_r_2_y = rotate [post_pilot_r_2_z] angle=-90 axis=x
+post_pilot_r_2 = translate [post_pilot_r_2_y] offset=[78,-9,-14]
+post_pilot_l_1_z = cylinder radius=1.05 height=9 at=[0,0,0] segments=32
+post_pilot_l_1_y = rotate [post_pilot_l_1_z] angle=-90 axis=x
+post_pilot_l_1 = translate [post_pilot_l_1_y] offset=[-78,-9,14]
+post_pilot_l_2_z = cylinder radius=1.05 height=9 at=[0,0,0] segments=32
+post_pilot_l_2_y = rotate [post_pilot_l_2_z] angle=-90 axis=x
+post_pilot_l_2 = translate [post_pilot_l_2_y] offset=[-78,-9,-14]
+stand = difference [stand_raw,saddle_r,saddle_l,saddle_open_r,saddle_open_l,post_pilot_r_1,post_pilot_r_2,post_pilot_l_1,post_pilot_l_2]
+clip_r_bridge = box size=[12,4,32] at=[78,11,-16]
+clip_r_leg_1 = box size=[12,10,4] at=[78,5,12]
+clip_r_leg_2 = box size=[12,10,4] at=[78,5,-16]
+clip_r_raw = union [clip_r_bridge,clip_r_leg_1,clip_r_leg_2]
+clip_r_hole_1_z = cylinder radius=1.5 height=17 at=[0,0,0] segments=32
+clip_r_hole_1_y = rotate [clip_r_hole_1_z] angle=-90 axis=x
+clip_r_hole_1 = translate [clip_r_hole_1_y] offset=[78,-2,14]
+clip_r_hole_2_z = cylinder radius=1.5 height=17 at=[0,0,0] segments=32
+clip_r_hole_2_y = rotate [clip_r_hole_2_z] angle=-90 axis=x
+clip_r_hole_2 = translate [clip_r_hole_2_y] offset=[78,-2,-14]
+clip_r = difference [clip_r_raw,clip_r_hole_1,clip_r_hole_2]
+clip_l_bridge = box size=[12,4,32] at=[-78,11,-16]
+clip_l_leg_1 = box size=[12,10,4] at=[-78,5,12]
+clip_l_leg_2 = box size=[12,10,4] at=[-78,5,-16]
+clip_l_raw = union [clip_l_bridge,clip_l_leg_1,clip_l_leg_2]
+clip_l_hole_1_z = cylinder radius=1.5 height=17 at=[0,0,0] segments=32
+clip_l_hole_1_y = rotate [clip_l_hole_1_z] angle=-90 axis=x
+clip_l_hole_1 = translate [clip_l_hole_1_y] offset=[-78,-2,14]
+clip_l_hole_2_z = cylinder radius=1.5 height=17 at=[0,0,0] segments=32
+clip_l_hole_2_y = rotate [clip_l_hole_2_z] angle=-90 axis=x
+clip_l_hole_2 = translate [clip_l_hole_2_y] offset=[-78,-2,-14]
+clip_l = difference [clip_l_raw,clip_l_hole_1,clip_l_hole_2]
+cap_blank_z = cylinder radius=10 height=8 at=[0,0,0] segments=72
+cap_blank_x = rotate [cap_blank_z] angle=90 axis=y
+cap_blank = translate [cap_blank_x] offset=[84,0,0]
+cap_bore_z = cylinder radius=8.35 height=6.1 at=[0,0,0] segments=72
+cap_bore_x = rotate [cap_bore_z] angle=90 axis=y
+cap_bore = translate [cap_bore_x] offset=[83.9,0,0]
+cap_screw_clear_z = cylinder radius=1.7 height=2.4 at=[0,0,0] segments=32
+cap_screw_clear_x = rotate [cap_screw_clear_z] angle=90 axis=y
+cap_screw_clear = translate [cap_screw_clear_x] offset=[89.9,0,0]
+axle_cap_r = difference [cap_blank,cap_bore,cap_screw_clear]
+axle_cap_l = mirror [axle_cap_r] plane=x keep=false
+show axle_cap_r
+cap_screw_blank_core = cylinder radius=1.05 height=12 at=[0,0,0] segments=48
+cap_screw_blank_rib = spring diameter=2.4 wire=0.5 turns=15 pitch=0.8 at=[0,0,0]
+cap_screw_blank_head = lathe points=[[0,12],[3,12],[3,13.4],[2.4,14.22],[0,14.22]] segments=64
+cap_screw_blank_head_placed = translate [cap_screw_blank_head] offset=[0,0,0]
+cap_screw_blank = union [cap_screw_blank_core,cap_screw_blank_rib,cap_screw_blank_head_placed]
+cap_screw_x = rotate [cap_screw_blank] angle=90 axis=y
+cap_screw_r = translate [cap_screw_x] offset=[80,0,0]
+cap_screw_l = mirror [cap_screw_r] plane=x keep=false
+show cap_screw_r
+sand_cavity = cylinder radius=53.3 height=7.05 at=[0,0,1.85] segments=128
+sand_clip = box size=[108,52,7.05] at=[0,27.5,1.85]
+yellow_sand_raw = intersect [sand_cavity,sand_clip]
+yellow_sand = difference [yellow_sand_raw,yellow_tray,yellow_partition_5min,yellow_partition_5min_seal,yellow_relief]
+pink_sand = mirror [yellow_sand] plane=z keep=false
+show yellow_sand
+hide yellow_tray
+hide yellow_glow
+hide yellow_relief
+hide yellow_window
+hide yellow_ring_final
+hide yellow_relief_gasket
+hide yellow_window_gasket
+hide yellow_partition_5min
+hide yellow_partition_5min_seal
+hide yellow_partition_1min
+hide yellow_partition_1min_seal
+hide yellow_sand
+hide yellow_cover_screw_1
+hide yellow_cover_screw_2
+hide yellow_cover_screw_3
+hide yellow_cover_screw_4
+hide yellow_cover_screw_5
+hide yellow_cover_screw_6
+hide pink_tray
+hide pink_glow
+hide pink_relief
+hide pink_window
+hide pink_ring_final
+hide pink_relief_gasket
+hide pink_window_gasket
+hide pink_partition_5min
+hide pink_partition_5min_seal
+hide pink_partition_1min
+hide pink_partition_1min_seal
+hide pink_sand
+hide pink_cover_screw_1
+hide pink_cover_screw_2
+hide pink_cover_screw_3
+hide pink_cover_screw_4
+hide pink_cover_screw_5
+hide pink_cover_screw_6
+hide front_shell
+hide rear_shell
+hide stand
+hide clip_r
+hide clip_l
+hide axle_cap_r
+hide axle_cap_l
+hide cap_screw_r
+hide cap_screw_l
+hide housing_screw_1
+hide housing_screw_2
+hide housing_screw_3
+hide housing_screw_4
+hide housing_screw_5
+hide housing_screw_6
+hide pink_local_relief
+
+# ===== ONE CASSETTE OPEN FOR SERVICE =====
+yellow_tray_turned = rotate [yellow_tray] angle=90 axis=x
+yellow_tray = translate [yellow_tray_turned] offset=[0,0,100]
+show yellow_tray
+yellow_glow_shifted = translate [yellow_glow] offset=[0,0,15]
+yellow_glow_turned = rotate [yellow_glow_shifted] angle=90 axis=x
+yellow_glow = translate [yellow_glow_turned] offset=[0,0,100]
+show yellow_glow
+yellow_sand_shifted = translate [yellow_sand] offset=[0,0,15]
+yellow_sand_turned = rotate [yellow_sand_shifted] angle=90 axis=x
+yellow_sand = translate [yellow_sand_turned] offset=[0,0,100]
+show yellow_sand
+yellow_partition_5min_seal_shifted = translate [yellow_partition_5min_seal] offset=[0,0,30]
+yellow_partition_5min_seal_turned = rotate [yellow_partition_5min_seal_shifted] angle=90 axis=x
+yellow_partition_5min_seal = translate [yellow_partition_5min_seal_turned] offset=[0,0,100]
+show yellow_partition_5min_seal
+yellow_partition_5min_shifted = translate [yellow_partition_5min] offset=[0,0,45]
+yellow_partition_5min_turned = rotate [yellow_partition_5min_shifted] angle=90 axis=x
+yellow_partition_5min = translate [yellow_partition_5min_turned] offset=[0,0,100]
+show yellow_partition_5min
+yellow_relief_gasket_shifted = translate [yellow_relief_gasket] offset=[0,0,55]
+yellow_relief_gasket_turned = rotate [yellow_relief_gasket_shifted] angle=90 axis=x
+yellow_relief_gasket = translate [yellow_relief_gasket_turned] offset=[0,0,100]
+show yellow_relief_gasket
+yellow_relief_shifted = translate [yellow_relief] offset=[0,0,65]
+yellow_relief_turned = rotate [yellow_relief_shifted] angle=90 axis=x
+yellow_relief = translate [yellow_relief_turned] offset=[0,0,100]
+show yellow_relief
+yellow_window_gasket_shifted = translate [yellow_window_gasket] offset=[0,0,80]
+yellow_window_gasket_turned = rotate [yellow_window_gasket_shifted] angle=90 axis=x
+yellow_window_gasket = translate [yellow_window_gasket_turned] offset=[0,0,100]
+show yellow_window_gasket
+yellow_window_shifted = translate [yellow_window] offset=[0,0,95]
+yellow_window_turned = rotate [yellow_window_shifted] angle=90 axis=x
+yellow_window = translate [yellow_window_turned] offset=[0,0,100]
+show yellow_window
+yellow_ring_final_shifted = translate [yellow_ring_final] offset=[0,0,110]
+yellow_ring_final_turned = rotate [yellow_ring_final_shifted] angle=90 axis=x
+yellow_ring_final = translate [yellow_ring_final_turned] offset=[0,0,100]
+show yellow_ring_final
+yellow_cover_screw_1_shifted = translate [yellow_cover_screw_1] offset=[0,0,130]
+yellow_cover_screw_1_turned = rotate [yellow_cover_screw_1_shifted] angle=90 axis=x
+yellow_cover_screw_1 = translate [yellow_cover_screw_1_turned] offset=[0,0,100]
+show yellow_cover_screw_1
+yellow_cover_screw_2_shifted = translate [yellow_cover_screw_2] offset=[0,0,130]
+yellow_cover_screw_2_turned = rotate [yellow_cover_screw_2_shifted] angle=90 axis=x
+yellow_cover_screw_2 = translate [yellow_cover_screw_2_turned] offset=[0,0,100]
+show yellow_cover_screw_2
+yellow_cover_screw_3_shifted = translate [yellow_cover_screw_3] offset=[0,0,130]
+yellow_cover_screw_3_turned = rotate [yellow_cover_screw_3_shifted] angle=90 axis=x
+yellow_cover_screw_3 = translate [yellow_cover_screw_3_turned] offset=[0,0,100]
+show yellow_cover_screw_3
+yellow_cover_screw_4_shifted = translate [yellow_cover_screw_4] offset=[0,0,130]
+yellow_cover_screw_4_turned = rotate [yellow_cover_screw_4_shifted] angle=90 axis=x
+yellow_cover_screw_4 = translate [yellow_cover_screw_4_turned] offset=[0,0,100]
+show yellow_cover_screw_4
+yellow_cover_screw_5_shifted = translate [yellow_cover_screw_5] offset=[0,0,130]
+yellow_cover_screw_5_turned = rotate [yellow_cover_screw_5_shifted] angle=90 axis=x
+yellow_cover_screw_5 = translate [yellow_cover_screw_5_turned] offset=[0,0,100]
+show yellow_cover_screw_5
+yellow_cover_screw_6_shifted = translate [yellow_cover_screw_6] offset=[0,0,130]
+yellow_cover_screw_6_turned = rotate [yellow_cover_screw_6_shifted] angle=90 axis=x
+yellow_cover_screw_6 = translate [yellow_cover_screw_6_turned] offset=[0,0,100]
+show yellow_cover_screw_6
+
+color yellow_tray #9b6a3c material=plastic rough=0.5
+color yellow_glow #ffd66b material=plastic rough=0.36 emissive=#ffd66b emissive_strength=0.42
+color yellow_relief #70452d material=plastic rough=0.58
+color yellow_window #f7dda0 material=plastic transmission=0.62 rough=0.14
+color yellow_ring_final #a16f3d material=plastic rough=0.46
+color yellow_relief_gasket #d6b46a material=plastic rough=0.72
+color yellow_window_gasket #d6b46a material=plastic rough=0.72
+color pink_tray #93546e material=plastic rough=0.5
+color pink_glow #ff9fbd material=plastic rough=0.36 emissive=#ff9fbd emissive_strength=0.42
+color pink_relief #64364f material=plastic rough=0.58
+color pink_window #f4bfd0 material=plastic transmission=0.62 rough=0.14
+color pink_ring_final #a85e7e material=plastic rough=0.46
+color pink_relief_gasket #b9879c material=plastic rough=0.72
+color pink_window_gasket #b9879c material=plastic rough=0.72
+color yellow_partition_5min #c69a52 material=plastic rough=0.48
+color pink_partition_5min #bd7e96 material=plastic rough=0.48
+color yellow_partition_1min #d5b474 material=plastic rough=0.48
+color pink_partition_1min #d39bb1 material=plastic rough=0.48
+color yellow_partition_5min_seal #6b5540 material=plastic rough=0.72
+color pink_partition_5min_seal #6b4655 material=plastic rough=0.72
+color yellow_partition_1min_seal #6b5540 material=plastic rough=0.72
+color pink_partition_1min_seal #6b4655 material=plastic rough=0.72
+color front_shell #76543e material=plastic rough=0.48
+color rear_shell #5e3d50 material=plastic rough=0.48
+color stand #34434a material=plastic rough=0.56
+color clip_r #52636a material=plastic rough=0.5
+color clip_l #52636a material=plastic rough=0.5
+color axle_cap_r #8a7356 material=plastic rough=0.46
+color axle_cap_l #8a7356 material=plastic rough=0.46
+
+color yellow_sand #e9b94f material=plastic rough=0.94
+color pink_sand #e787aa material=plastic rough=0.94
+

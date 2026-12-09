@@ -1,0 +1,1164 @@
+{
+  "ok": true,
+  "scope": "CAD geometry only; unprinted and uncalibrated",
+  "files": {
+    "assembly": "forma/examples/sand_art_turner/sand_picture.forma",
+    "exploded": "forma/examples/sand_art_turner/sand_picture_exploded.forma",
+    "print": "forma/examples/sand_art_turner/sand_picture_print_plate.forma",
+    "cassette_exploded": "forma/examples/sand_art_turner/sand_picture_cassette_exploded.forma"
+  },
+  "checks": [
+    {
+      "check": "assembly_part_count",
+      "pass": true,
+      "detail": "51 visible solids",
+      "count": 51
+    },
+    {
+      "check": "assembly_watertight_topology",
+      "pass": true,
+      "detail": "all visible solids are closed and non-degenerate"
+    },
+    {
+      "check": "exploded_part_count",
+      "pass": true,
+      "detail": "51 visible solids",
+      "count": 51
+    },
+    {
+      "check": "exploded_watertight_topology",
+      "pass": true,
+      "detail": "all visible solids are closed and non-degenerate"
+    },
+    {
+      "check": "print_part_count",
+      "pass": true,
+      "detail": "53 visible solids",
+      "count": 53
+    },
+    {
+      "check": "print_watertight_topology",
+      "pass": true,
+      "detail": "all visible solids are closed and non-degenerate"
+    },
+    {
+      "check": "cassette_exploded_part_count",
+      "pass": true,
+      "detail": "16 visible solids",
+      "count": 16
+    },
+    {
+      "check": "cassette_exploded_watertight_topology",
+      "pass": true,
+      "detail": "all visible solids are closed and non-degenerate"
+    },
+    {
+      "check": "required_assembly_parts",
+      "pass": true,
+      "detail": "all required parts present"
+    },
+    {
+      "check": "installed_5min_only",
+      "pass": true,
+      "detail": "1-minute partitions are spares, not installed parts",
+      "spares_visible": []
+    },
+    {
+      "check": "housing_halves_do_not_intersect",
+      "pass": true,
+      "detail": "front/rear shell intersection 0.000000 mm^3",
+      "volume_mm3": 0
+    },
+    {
+      "check": "front_shell_clears_stand",
+      "pass": true,
+      "detail": "intersection 0.000000 mm^3",
+      "volume_mm3": 0
+    },
+    {
+      "check": "rear_shell_clears_stand",
+      "pass": true,
+      "detail": "intersection 0.000000 mm^3",
+      "volume_mm3": 0
+    },
+    {
+      "check": "yellow_gasket_has_no_boolean_overlap",
+      "pass": true,
+      "detail": "tray/gasket 0.000692; partition/gasket 0.000000 mm^3"
+    },
+    {
+      "check": "pink_gasket_has_no_boolean_overlap",
+      "pass": true,
+      "detail": "tray/gasket 0.000692; partition/gasket 0.000000 mm^3"
+    },
+    {
+      "check": "yellow_partition_5min_contacts_yellow_partition_5min_seal",
+      "pass": true,
+      "detail": "overlap 0.000000 mm^3; minimum gap 0.000000 mm"
+    },
+    {
+      "check": "yellow_partition_5min_contacts_yellow_relief",
+      "pass": true,
+      "detail": "overlap 0.000000 mm^3; minimum gap 0.000000 mm"
+    },
+    {
+      "check": "yellow_partition_5min_seal_contacts_yellow_tray",
+      "pass": true,
+      "detail": "overlap 0.000692 mm^3; minimum gap 0.000000 mm"
+    },
+    {
+      "check": "yellow_partition_5min_seal_contacts_yellow_relief",
+      "pass": true,
+      "detail": "overlap -0.000000 mm^3; minimum gap 0.000000 mm"
+    },
+    {
+      "check": "yellow_partition_5min_seal_contacts_yellow_relief_gasket",
+      "pass": true,
+      "detail": "overlap 0.000000 mm^3; minimum gap 0.000000 mm"
+    },
+    {
+      "check": "yellow_relief_gasket_contacts_yellow_tray",
+      "pass": true,
+      "detail": "overlap 0.000000 mm^3; minimum gap 0.000000 mm"
+    },
+    {
+      "check": "yellow_relief_gasket_contacts_yellow_relief",
+      "pass": true,
+      "detail": "overlap 0.000000 mm^3; minimum gap 0.000000 mm"
+    },
+    {
+      "check": "yellow_window_gasket_contacts_yellow_relief",
+      "pass": true,
+      "detail": "overlap 0.000000 mm^3; minimum gap 0.000000 mm"
+    },
+    {
+      "check": "yellow_window_gasket_contacts_yellow_window",
+      "pass": true,
+      "detail": "overlap 0.000000 mm^3; minimum gap 0.000000 mm"
+    },
+    {
+      "check": "yellow_window_contacts_yellow_ring_final",
+      "pass": true,
+      "detail": "overlap 0.000000 mm^3; minimum gap 0.000000 mm"
+    },
+    {
+      "check": "yellow_relief_gasket_clears_tray",
+      "pass": true,
+      "detail": "intersection 0.000000 mm^3",
+      "volume_mm3": 0
+    },
+    {
+      "check": "yellow_relief_gasket_clears_relief",
+      "pass": true,
+      "detail": "intersection 0.000000 mm^3",
+      "volume_mm3": 0
+    },
+    {
+      "check": "yellow_relief_gasket_clears_window",
+      "pass": true,
+      "detail": "intersection 0.000000 mm^3",
+      "volume_mm3": 0
+    },
+    {
+      "check": "yellow_relief_gasket_clears_ring_final",
+      "pass": true,
+      "detail": "intersection 0.000000 mm^3",
+      "volume_mm3": 0
+    },
+    {
+      "check": "yellow_relief_gasket_clears_partition_5min",
+      "pass": true,
+      "detail": "intersection 0.000000 mm^3",
+      "volume_mm3": 0
+    },
+    {
+      "check": "yellow_relief_gasket_clears_partition_5min_seal",
+      "pass": true,
+      "detail": "intersection 0.000000 mm^3",
+      "volume_mm3": 0
+    },
+    {
+      "check": "yellow_window_gasket_clears_tray",
+      "pass": true,
+      "detail": "intersection 0.000000 mm^3",
+      "volume_mm3": 0
+    },
+    {
+      "check": "yellow_window_gasket_clears_relief",
+      "pass": true,
+      "detail": "intersection 0.000000 mm^3",
+      "volume_mm3": 0
+    },
+    {
+      "check": "yellow_window_gasket_clears_window",
+      "pass": true,
+      "detail": "intersection 0.000000 mm^3",
+      "volume_mm3": 0
+    },
+    {
+      "check": "yellow_window_gasket_clears_ring_final",
+      "pass": true,
+      "detail": "intersection 0.000000 mm^3",
+      "volume_mm3": 0
+    },
+    {
+      "check": "yellow_window_gasket_clears_partition_5min",
+      "pass": true,
+      "detail": "intersection 0.000000 mm^3",
+      "volume_mm3": 0
+    },
+    {
+      "check": "yellow_window_gasket_clears_partition_5min_seal",
+      "pass": true,
+      "detail": "intersection 0.000000 mm^3",
+      "volume_mm3": 0
+    },
+    {
+      "check": "pink_partition_5min_contacts_pink_partition_5min_seal",
+      "pass": true,
+      "detail": "overlap 0.000000 mm^3; minimum gap 0.000000 mm"
+    },
+    {
+      "check": "pink_partition_5min_contacts_pink_relief",
+      "pass": true,
+      "detail": "overlap 0.000000 mm^3; minimum gap 0.000000 mm"
+    },
+    {
+      "check": "pink_partition_5min_seal_contacts_pink_tray",
+      "pass": true,
+      "detail": "overlap 0.000692 mm^3; minimum gap 0.000000 mm"
+    },
+    {
+      "check": "pink_partition_5min_seal_contacts_pink_relief",
+      "pass": true,
+      "detail": "overlap -0.000000 mm^3; minimum gap 0.000000 mm"
+    },
+    {
+      "check": "pink_partition_5min_seal_contacts_pink_relief_gasket",
+      "pass": true,
+      "detail": "overlap 0.000000 mm^3; minimum gap 0.000000 mm"
+    },
+    {
+      "check": "pink_relief_gasket_contacts_pink_tray",
+      "pass": true,
+      "detail": "overlap 0.000000 mm^3; minimum gap 0.000000 mm"
+    },
+    {
+      "check": "pink_relief_gasket_contacts_pink_relief",
+      "pass": true,
+      "detail": "overlap 0.000000 mm^3; minimum gap 0.000000 mm"
+    },
+    {
+      "check": "pink_window_gasket_contacts_pink_relief",
+      "pass": true,
+      "detail": "overlap 0.000000 mm^3; minimum gap 0.000000 mm"
+    },
+    {
+      "check": "pink_window_gasket_contacts_pink_window",
+      "pass": true,
+      "detail": "overlap 0.000000 mm^3; minimum gap 0.000000 mm"
+    },
+    {
+      "check": "pink_window_contacts_pink_ring_final",
+      "pass": true,
+      "detail": "overlap 0.000000 mm^3; minimum gap 0.000000 mm"
+    },
+    {
+      "check": "pink_relief_gasket_clears_tray",
+      "pass": true,
+      "detail": "intersection 0.000000 mm^3",
+      "volume_mm3": 0
+    },
+    {
+      "check": "pink_relief_gasket_clears_relief",
+      "pass": true,
+      "detail": "intersection 0.000000 mm^3",
+      "volume_mm3": 0
+    },
+    {
+      "check": "pink_relief_gasket_clears_window",
+      "pass": true,
+      "detail": "intersection 0.000000 mm^3",
+      "volume_mm3": 0
+    },
+    {
+      "check": "pink_relief_gasket_clears_ring_final",
+      "pass": true,
+      "detail": "intersection 0.000000 mm^3",
+      "volume_mm3": 0
+    },
+    {
+      "check": "pink_relief_gasket_clears_partition_5min",
+      "pass": true,
+      "detail": "intersection 0.000000 mm^3",
+      "volume_mm3": 0
+    },
+    {
+      "check": "pink_relief_gasket_clears_partition_5min_seal",
+      "pass": true,
+      "detail": "intersection 0.000000 mm^3",
+      "volume_mm3": 0
+    },
+    {
+      "check": "pink_window_gasket_clears_tray",
+      "pass": true,
+      "detail": "intersection 0.000000 mm^3",
+      "volume_mm3": 0
+    },
+    {
+      "check": "pink_window_gasket_clears_relief",
+      "pass": true,
+      "detail": "intersection 0.000000 mm^3",
+      "volume_mm3": 0
+    },
+    {
+      "check": "pink_window_gasket_clears_window",
+      "pass": true,
+      "detail": "intersection 0.000000 mm^3",
+      "volume_mm3": 0
+    },
+    {
+      "check": "pink_window_gasket_clears_ring_final",
+      "pass": true,
+      "detail": "intersection 0.000000 mm^3",
+      "volume_mm3": 0
+    },
+    {
+      "check": "pink_window_gasket_clears_partition_5min",
+      "pass": true,
+      "detail": "intersection 0.000000 mm^3",
+      "volume_mm3": 0
+    },
+    {
+      "check": "pink_window_gasket_clears_partition_5min_seal",
+      "pass": true,
+      "detail": "intersection 0.000000 mm^3",
+      "volume_mm3": 0
+    },
+    {
+      "check": "cassette_mirror_tray",
+      "pass": true,
+      "detail": "yellow/pink mirror symmetric difference 0.000000 mm^3",
+      "volume_mm3": 0
+    },
+    {
+      "check": "cassette_mirror_glow",
+      "pass": true,
+      "detail": "yellow/pink mirror symmetric difference 0.000000 mm^3",
+      "volume_mm3": 0
+    },
+    {
+      "check": "cassette_mirror_window",
+      "pass": true,
+      "detail": "yellow/pink mirror symmetric difference 0.000000 mm^3",
+      "volume_mm3": 0
+    },
+    {
+      "check": "cassette_mirror_ring_final",
+      "pass": true,
+      "detail": "yellow/pink mirror symmetric difference 0.000000 mm^3",
+      "volume_mm3": 0
+    },
+    {
+      "check": "cassette_mirror_partition_5min",
+      "pass": true,
+      "detail": "yellow/pink mirror symmetric difference 0.000000 mm^3",
+      "volume_mm3": 0
+    },
+    {
+      "check": "cassette_mirror_partition_5min_seal",
+      "pass": true,
+      "detail": "yellow/pink mirror symmetric difference 0.000000 mm^3",
+      "volume_mm3": 0
+    },
+    {
+      "check": "cassette_mirror_relief_gasket",
+      "pass": true,
+      "detail": "yellow/pink mirror symmetric difference 0.000000 mm^3",
+      "volume_mm3": 0
+    },
+    {
+      "check": "cassette_mirror_window_gasket",
+      "pass": true,
+      "detail": "yellow/pink mirror symmetric difference 0.000000 mm^3",
+      "volume_mm3": 0
+    },
+    {
+      "check": "cassette_mirror_sand",
+      "pass": true,
+      "detail": "yellow/pink mirror symmetric difference 0.000000 mm^3",
+      "volume_mm3": 0
+    },
+    {
+      "check": "yellow_top_bottom_symmetry",
+      "pass": true,
+      "detail": "top/bottom symmetric difference 0.000000 mm^3",
+      "volume_mm3": 0
+    },
+    {
+      "check": "pink_top_bottom_symmetry",
+      "pass": true,
+      "detail": "top/bottom symmetric difference 0.000000 mm^3",
+      "volume_mm3": 0
+    },
+    {
+      "check": "conditional_sand_volume_matches",
+      "pass": true,
+      "detail": "29.620 cm^3 per cassette; 42 g implies 1.418 g/cm^3 bulk density",
+      "volume_cm3": 29.619840178685624
+    },
+    {
+      "check": "print_has_no_sand",
+      "pass": true,
+      "detail": "sand is not a printed part",
+      "names": []
+    },
+    {
+      "check": "print_parts_on_z0",
+      "pass": true,
+      "detail": "every print-layout solid starts at Z=0"
+    },
+    {
+      "check": "print_layout_has_no_part_collisions",
+      "pass": true,
+      "detail": "no pair of print-layout solids intersects",
+      "collisions": []
+    },
+    {
+      "check": "print_contains_plate_yellow_partition_5min",
+      "pass": true,
+      "detail": "plate_yellow_partition_5min present"
+    },
+    {
+      "check": "print_contains_plate_pink_partition_5min",
+      "pass": true,
+      "detail": "plate_pink_partition_5min present"
+    },
+    {
+      "check": "print_contains_plate_yellow_partition_1min",
+      "pass": true,
+      "detail": "plate_yellow_partition_1min present"
+    },
+    {
+      "check": "print_contains_plate_pink_partition_1min",
+      "pass": true,
+      "detail": "plate_pink_partition_1min present"
+    },
+    {
+      "check": "live_parameters_keep_print_on_z0",
+      "pass": true,
+      "detail": "parameter override keeps all print parts on Z=0"
+    },
+    {
+      "check": "live_slot_parameters_5min",
+      "pass": true,
+      "detail": "partition volume 1516.716 -> 1628.712 mm^3",
+      "before_mm3": 1516.7157547050724,
+      "after_mm3": 1628.7120631931366
+    },
+    {
+      "check": "live_slot_parameters_1min",
+      "pass": true,
+      "detail": "partition volume 1480.716 -> 1624.312 mm^3",
+      "before_mm3": 1480.7157547050672,
+      "after_mm3": 1624.312063193133
+    },
+    {
+      "check": "no_unexpected_assembly_intersections",
+      "pass": true,
+      "detail": "only documented thread-fit engagements intersect",
+      "intersections": []
+    }
+  ],
+  "assembly": {
+    "overall_bbox_mm": [
+      -94.22,
+      -28.0,
+      0.0,
+      94.22,
+      28.0,
+      168.0
+    ],
+    "overall_size_mm": [
+      188.44,
+      56.0,
+      168.0
+    ],
+    "sum_of_printed_part_volumes_cm3": 457.315,
+    "conditional_sand_volume_per_cassette_cm3": 29.62,
+    "starting_fill_g_per_cassette": 42,
+    "implied_bulk_density_g_cm3": 1.418,
+    "parts": [
+      {
+        "name": "yellow_tray",
+        "volume_mm3": 24878.827,
+        "bbox_mm": [
+          -58.0,
+          -9.0,
+          42.0,
+          58.0,
+          0.0,
+          158.0
+        ],
+        "triangles": 900
+      },
+      {
+        "name": "yellow_glow",
+        "volume_mm3": 5377.475,
+        "bbox_mm": [
+          -53.45,
+          -1.8,
+          46.55,
+          53.45,
+          -1.2,
+          153.45
+        ],
+        "triangles": 268
+      },
+      {
+        "name": "yellow_relief",
+        "volume_mm3": 25695.677,
+        "bbox_mm": [
+          -58.0,
+          -12.8,
+          42.0,
+          58.0,
+          -9.2,
+          158.0
+        ],
+        "triangles": 4730
+      },
+      {
+        "name": "yellow_window",
+        "volume_mm3": 11181.652,
+        "bbox_mm": [
+          -54.5,
+          -14.2,
+          45.5,
+          54.5,
+          -13.0,
+          154.5
+        ],
+        "triangles": 268
+      },
+      {
+        "name": "yellow_ring_final",
+        "volume_mm3": 5307.794,
+        "bbox_mm": [
+          -58.5,
+          -16.2,
+          41.5,
+          58.5,
+          -12.8,
+          158.5
+        ],
+        "triangles": 1200
+      },
+      {
+        "name": "yellow_relief_gasket",
+        "volume_mm3": 77.962,
+        "bbox_mm": [
+          -54.6,
+          -9.2,
+          45.4,
+          54.6,
+          -9.0,
+          154.6
+        ],
+        "triangles": 544
+      },
+      {
+        "name": "yellow_window_gasket",
+        "volume_mm3": 60.986,
+        "bbox_mm": [
+          -54.45,
+          -13.0,
+          45.55,
+          54.45,
+          -12.8,
+          154.45
+        ],
+        "triangles": 544
+      },
+      {
+        "name": "yellow_partition_5min",
+        "volume_mm3": 1516.716,
+        "bbox_mm": [
+          -52.75,
+          -9.2,
+          99.0,
+          52.75,
+          -1.8,
+          101.0
+        ],
+        "triangles": 120
+      },
+      {
+        "name": "yellow_partition_5min_seal",
+        "volume_mm3": 1825.696,
+        "bbox_mm": [
+          -53.45,
+          -9.2,
+          46.55,
+          53.45,
+          -1.8,
+          153.45
+        ],
+        "triangles": 680
+      },
+      {
+        "name": "yellow_sand",
+        "volume_mm3": 29619.84,
+        "bbox_mm": [
+          -52.6807,
+          -8.9,
+          101.5,
+          52.6807,
+          -1.85,
+          152.75
+        ],
+        "triangles": 146
+      },
+      {
+        "name": "yellow_cover_screw_1",
+        "volume_mm3": 71.251,
+        "bbox_mm": [
+          53.75,
+          -18.12,
+          97.75,
+          58.25,
+          -3.8,
+          102.25
+        ],
+        "triangles": 13886
+      },
+      {
+        "name": "yellow_cover_screw_2",
+        "volume_mm3": 71.251,
+        "bbox_mm": [
+          25.75,
+          -18.12,
+          146.2474,
+          30.25,
+          -3.8,
+          150.7474
+        ],
+        "triangles": 13902
+      },
+      {
+        "name": "yellow_cover_screw_3",
+        "volume_mm3": 71.251,
+        "bbox_mm": [
+          -30.25,
+          -18.12,
+          146.2474,
+          -25.75,
+          -3.8,
+          150.7474
+        ],
+        "triangles": 13902
+      },
+      {
+        "name": "yellow_cover_screw_4",
+        "volume_mm3": 71.251,
+        "bbox_mm": [
+          -58.25,
+          -18.12,
+          97.75,
+          -53.75,
+          -3.8,
+          102.25
+        ],
+        "triangles": 13886
+      },
+      {
+        "name": "yellow_cover_screw_5",
+        "volume_mm3": 71.251,
+        "bbox_mm": [
+          -30.25,
+          -18.12,
+          49.2526,
+          -25.75,
+          -3.8,
+          53.7526
+        ],
+        "triangles": 13902
+      },
+      {
+        "name": "yellow_cover_screw_6",
+        "volume_mm3": 71.251,
+        "bbox_mm": [
+          25.75,
+          -18.12,
+          49.2526,
+          30.25,
+          -3.8,
+          53.7526
+        ],
+        "triangles": 13902
+      },
+      {
+        "name": "pink_tray",
+        "volume_mm3": 24878.827,
+        "bbox_mm": [
+          -58.0,
+          -0.0,
+          42.0,
+          58.0,
+          9.0,
+          158.0
+        ],
+        "triangles": 900
+      },
+      {
+        "name": "pink_glow",
+        "volume_mm3": 5377.475,
+        "bbox_mm": [
+          -53.45,
+          1.2,
+          46.55,
+          53.45,
+          1.8,
+          153.45
+        ],
+        "triangles": 268
+      },
+      {
+        "name": "pink_relief",
+        "volume_mm3": 25095.892,
+        "bbox_mm": [
+          -58.0,
+          9.2,
+          42.0,
+          58.0,
+          12.8,
+          158.0
+        ],
+        "triangles": 5454
+      },
+      {
+        "name": "pink_window",
+        "volume_mm3": 11181.652,
+        "bbox_mm": [
+          -54.5,
+          13.0,
+          45.5,
+          54.5,
+          14.2,
+          154.5
+        ],
+        "triangles": 268
+      },
+      {
+        "name": "pink_ring_final",
+        "volume_mm3": 5307.794,
+        "bbox_mm": [
+          -58.5,
+          12.8,
+          41.5,
+          58.5,
+          16.2,
+          158.5
+        ],
+        "triangles": 1200
+      },
+      {
+        "name": "pink_relief_gasket",
+        "volume_mm3": 77.962,
+        "bbox_mm": [
+          -54.6,
+          9.0,
+          45.4,
+          54.6,
+          9.2,
+          154.6
+        ],
+        "triangles": 544
+      },
+      {
+        "name": "pink_window_gasket",
+        "volume_mm3": 60.986,
+        "bbox_mm": [
+          -54.45,
+          12.8,
+          45.55,
+          54.45,
+          13.0,
+          154.45
+        ],
+        "triangles": 544
+      },
+      {
+        "name": "pink_partition_5min",
+        "volume_mm3": 1516.716,
+        "bbox_mm": [
+          -52.75,
+          1.8,
+          99.0,
+          52.75,
+          9.2,
+          101.0
+        ],
+        "triangles": 120
+      },
+      {
+        "name": "pink_partition_5min_seal",
+        "volume_mm3": 1825.696,
+        "bbox_mm": [
+          -53.45,
+          1.8,
+          46.55,
+          53.45,
+          9.2,
+          153.45
+        ],
+        "triangles": 680
+      },
+      {
+        "name": "pink_sand",
+        "volume_mm3": 29619.84,
+        "bbox_mm": [
+          -52.6807,
+          1.85,
+          101.5,
+          52.6807,
+          8.9,
+          152.75
+        ],
+        "triangles": 146
+      },
+      {
+        "name": "pink_cover_screw_1",
+        "volume_mm3": 71.251,
+        "bbox_mm": [
+          53.75,
+          3.8,
+          97.75,
+          58.25,
+          18.12,
+          102.25
+        ],
+        "triangles": 13886
+      },
+      {
+        "name": "pink_cover_screw_2",
+        "volume_mm3": 71.251,
+        "bbox_mm": [
+          25.75,
+          3.8,
+          146.2474,
+          30.25,
+          18.12,
+          150.7474
+        ],
+        "triangles": 13902
+      },
+      {
+        "name": "pink_cover_screw_3",
+        "volume_mm3": 71.251,
+        "bbox_mm": [
+          -30.25,
+          3.8,
+          146.2474,
+          -25.75,
+          18.12,
+          150.7474
+        ],
+        "triangles": 13902
+      },
+      {
+        "name": "pink_cover_screw_4",
+        "volume_mm3": 71.251,
+        "bbox_mm": [
+          -58.25,
+          3.8,
+          97.75,
+          -53.75,
+          18.12,
+          102.25
+        ],
+        "triangles": 13886
+      },
+      {
+        "name": "pink_cover_screw_5",
+        "volume_mm3": 71.251,
+        "bbox_mm": [
+          -30.25,
+          3.8,
+          49.2526,
+          -25.75,
+          18.12,
+          53.7526
+        ],
+        "triangles": 13902
+      },
+      {
+        "name": "pink_cover_screw_6",
+        "volume_mm3": 71.251,
+        "bbox_mm": [
+          25.75,
+          3.8,
+          49.2526,
+          30.25,
+          18.12,
+          53.7526
+        ],
+        "triangles": 13902
+      },
+      {
+        "name": "front_shell",
+        "volume_mm3": 79644.963,
+        "bbox_mm": [
+          -88.0,
+          -20.0,
+          32.0,
+          88.0,
+          2.0,
+          168.0
+        ],
+        "triangles": 4056
+      },
+      {
+        "name": "rear_shell",
+        "volume_mm3": 77269.809,
+        "bbox_mm": [
+          -88.0,
+          -0.0,
+          32.0,
+          88.0,
+          20.0,
+          168.0
+        ],
+        "triangles": 3428
+      },
+      {
+        "name": "stand",
+        "volume_mm3": 139703.506,
+        "bbox_mm": [
+          -90.0,
+          -28.0,
+          0.0,
+          90.0,
+          28.0,
+          100.0
+        ],
+        "triangles": 276
+      },
+      {
+        "name": "clip_r",
+        "volume_mm3": 2224.5,
+        "bbox_mm": [
+          72.0,
+          -16.0,
+          100.0,
+          84.0,
+          16.0,
+          113.0
+        ],
+        "triangles": 136
+      },
+      {
+        "name": "clip_l",
+        "volume_mm3": 2224.5,
+        "bbox_mm": [
+          -84.0,
+          -16.0,
+          100.0,
+          -72.0,
+          16.0,
+          113.0
+        ],
+        "triangles": 136
+      },
+      {
+        "name": "axle_cap_r",
+        "volume_mm3": 1176.58,
+        "bbox_mm": [
+          84.0,
+          -10.0,
+          90.0,
+          92.0,
+          10.0,
+          110.0
+        ],
+        "triangles": 288
+      },
+      {
+        "name": "axle_cap_l",
+        "volume_mm3": 1176.58,
+        "bbox_mm": [
+          -92.0,
+          -10.0,
+          90.0,
+          -84.0,
+          10.0,
+          110.0
+        ],
+        "triangles": 288
+      },
+      {
+        "name": "cap_screw_r",
+        "volume_mm3": 116.073,
+        "bbox_mm": [
+          80.0,
+          -3.0,
+          97.0,
+          94.22,
+          3.0,
+          103.0
+        ],
+        "triangles": 16602
+      },
+      {
+        "name": "cap_screw_l",
+        "volume_mm3": 116.073,
+        "bbox_mm": [
+          -94.22,
+          -3.0,
+          97.0,
+          -80.0,
+          3.0,
+          103.0
+        ],
+        "triangles": 16602
+      },
+      {
+        "name": "housing_screw_1",
+        "volume_mm3": 194.857,
+        "bbox_mm": [
+          51.1266,
+          -20.22,
+          128.25,
+          57.1266,
+          7.0,
+          134.25
+        ],
+        "triangles": 28028
+      },
+      {
+        "name": "housing_screw_2",
+        "volume_mm3": 194.857,
+        "bbox_mm": [
+          -3.0,
+          -20.22,
+          159.5,
+          3.0,
+          7.0,
+          165.5
+        ],
+        "triangles": 28002
+      },
+      {
+        "name": "housing_screw_3",
+        "volume_mm3": 194.857,
+        "bbox_mm": [
+          -57.1266,
+          -20.22,
+          128.25,
+          -51.1266,
+          7.0,
+          134.25
+        ],
+        "triangles": 28028
+      },
+      {
+        "name": "housing_screw_4",
+        "volume_mm3": 194.857,
+        "bbox_mm": [
+          -57.1266,
+          -20.22,
+          65.75,
+          -51.1266,
+          7.0,
+          71.75
+        ],
+        "triangles": 28028
+      },
+      {
+        "name": "housing_screw_5",
+        "volume_mm3": 194.857,
+        "bbox_mm": [
+          -3.0,
+          -20.22,
+          34.5,
+          3.0,
+          7.0,
+          40.5
+        ],
+        "triangles": 28002
+      },
+      {
+        "name": "housing_screw_6",
+        "volume_mm3": 194.857,
+        "bbox_mm": [
+          51.1266,
+          -20.22,
+          65.75,
+          57.1266,
+          7.0,
+          71.75
+        ],
+        "triangles": 28028
+      },
+      {
+        "name": "clip_screw_r_1",
+        "volume_mm3": 98.211,
+        "bbox_mm": [
+          75.75,
+          -16.25,
+          93.0,
+          80.25,
+          -11.75,
+          114.92
+        ],
+        "triangles": 22608
+      },
+      {
+        "name": "clip_screw_r_2",
+        "volume_mm3": 98.211,
+        "bbox_mm": [
+          75.75,
+          11.75,
+          93.0,
+          80.25,
+          16.25,
+          114.92
+        ],
+        "triangles": 22608
+      },
+      {
+        "name": "clip_screw_l_1",
+        "volume_mm3": 98.211,
+        "bbox_mm": [
+          -80.25,
+          -16.25,
+          93.0,
+          -75.75,
+          -11.75,
+          114.92
+        ],
+        "triangles": 22608
+      },
+      {
+        "name": "clip_screw_l_2",
+        "volume_mm3": 98.211,
+        "bbox_mm": [
+          -80.25,
+          11.75,
+          93.0,
+          -75.75,
+          16.25,
+          114.92
+        ],
+        "triangles": 22608
+      }
+    ]
+  },
+  "not_verified": [
+    "1-minute and 5-minute flow targets",
+    "sand leakage and long-term seal durability",
+    "clear PETG optical quality",
+    "printed thread strength and flip-cycle fatigue",
+    "slicer-specific supports, warping and dimensional fit"
+  ]
+}

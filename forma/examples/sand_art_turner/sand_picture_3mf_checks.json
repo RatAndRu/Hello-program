@@ -1,0 +1,52 @@
+{
+  "ok": true,
+  "scope": "3MF archive, units and independent mesh re-import",
+  "files": {
+    "sand_picture_print_plate.3mf": {
+      "sha256": "c4940d0db5a142059a1ceb485de58100f97a31a5c14ca0ef2bbe0db60ce2a925",
+      "bytes": 7854884,
+      "zip_crc_ok": true,
+      "unit": "millimeter",
+      "expected_mesh_count": 53,
+      "mesh_count": 53,
+      "watertight_mesh_count": 53,
+      "non_watertight_or_non_volume": [],
+      "bounds_mm": [
+        [
+          -90.0,
+          -68.0,
+          -0.0
+        ],
+        [
+          873.45001,
+          1154.59998,
+          100.0
+        ]
+      ],
+      "pass": true
+    },
+    "sand_picture_assembly.3mf": {
+      "sha256": "494132d133a8269a0a8dd4ecdaa6838316f6f1e31bc95fa2a9d9de57c4f817bf",
+      "bytes": 8613129,
+      "zip_crc_ok": true,
+      "unit": "millimeter",
+      "expected_mesh_count": 51,
+      "mesh_count": 51,
+      "watertight_mesh_count": 51,
+      "non_watertight_or_non_volume": [],
+      "bounds_mm": [
+        [
+          -94.22,
+          -28.0,
+          0.0
+        ],
+        [
+          94.22,
+          28.0,
+          168.0
+        ]
+      ],
+      "pass": true
+    }
+  }
+}
