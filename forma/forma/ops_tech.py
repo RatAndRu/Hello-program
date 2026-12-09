@@ -20,7 +20,8 @@ from .ops import make_solid, op
 def _helix_ridge(radius: float, length: float, pitch: float, depth: float,
                  width: float, steps_per_turn: int = 48, right: bool = True,
                  inset: float = 0.8, fade: float = 0.0,
-                 fade_top: float | None = None) -> mf.Manifold:
+                 fade_top: float | None = None,
+                 rounded: bool = False) -> mf.Manifold:
     """Винтовой гребень; fade/fade_top задают затухание внизу/вверху.
 
     Без fade_top сохраняется прежнее симметричное поведение. Нулевой
@@ -32,7 +33,18 @@ def _helix_ridge(radius: float, length: float, pitch: float, depth: float,
         width = 0.9 * pitch
     turns = length / pitch
     steps = max(12, min(int(turns * steps_per_turn) + 1, 40000))
-    profile = [(-inset, -width / 2.0), (depth, 0.0), (-inset, width / 2.0)]
+    if rounded:
+        # Гладкий выпуклый виток: касательная у вершины и у основания
+        # близка к горизонтальной. Нет острых рёбер, характерных для
+        # треугольного профиля; base остаётся внутри тела резьбы.
+        profile = []
+        for i in range(13):
+            u = -1.0 + 2.0 * i / 12.0
+            z = u * width / 2.0
+            r = -inset + (depth + inset) * (1.0 - u * u) ** 2
+            profile.append((r, z))
+    else:
+        profile = [(-inset, -width / 2.0), (depth, 0.0), (-inset, width / 2.0)]
     sign = 1.0 if right else -1.0
     top_fade = fade if fade_top is None else max(0.0, float(fade_top))
     verts = []
@@ -65,10 +77,16 @@ def _helix_ridge(radius: float, length: float, pitch: float, depth: float,
             c, d = base1 + j2, base1 + j
             faces.append((a, b, c))
             faces.append((a, c, d))
-    # торцы
+    # торцы: manifold принимает треугольники, поэтому многоугольный
+    # скруглённый профиль закрывается веером.
     last = (steps - 1) * n
-    faces.append(tuple(range(n - 1, -1, -1)))
-    faces.append(tuple(last + j for j in range(n)))
+    if n == 3:
+        faces.append(tuple(range(n - 1, -1, -1)))
+        faces.append(tuple(last + j for j in range(n)))
+    else:
+        for j in range(1, n - 1):
+            faces.append((0, j + 1, j))
+            faces.append((last, last + j, last + j + 1))
     faces = np.asarray(faces, dtype=np.int64)
     try:
         ridge = manifold_from_arrays(verts, faces, "резьба")
@@ -90,13 +108,21 @@ def _helix_ridge(radius: float, length: float, pitch: float, depth: float,
             "pitch": "шаг резьбы, мм (1.5)",
             "depth": "глубина витка, мм (0.6 × шаг)",
             "internal": "внутренняя резьба — гайка (false)",
-            "right": "правая резьба (true)"},
+            "cutter": "внутренняя резьба как резец для готовой полости (false)",
+            "right": "правая резьба (true)",
+            "rounded": "скруглённый виток без острых переходов (false)"},
     positional=["objects"])
 def thread(a, name):
     has_obj = bool(a.extra or "objects" in a.kwargs)
     base = a.solids()[0] if has_obj else None
     internal = a.boolean("internal", False)
+    cutter = a.boolean("cutter", False)
     right = a.boolean("right", True)
+    if cutter and not internal:
+        raise GeometryError("cutter=да поддерживается только для внутренней резьбы.")
+    if cutter and (a.extra or "objects" in a.kwargs):
+        raise GeometryError("Резец внутренней резьбы строится без готового тела; "
+                            "затем его нужно вычесть из заранее подготовленной полости.")
     if base is not None:
         bb = base.manifold.bounding_box()
         size = [bb[3] - bb[0], bb[4] - bb[1], bb[5] - bb[2]]
@@ -110,17 +136,23 @@ def thread(a, name):
         z0, cx, cy = 0.0, 0.0, 0.0
     pitch = float(a.num("pitch", max(0.5, diameter * 0.15), minv=0.1, maxv=200.0))
     depth = float(a.num("depth", min(1.2, max(0.2, pitch * 0.6)), minv=0.05, maxv=50.0))
+    rounded = a.boolean("rounded", False)
     if depth * 2.2 >= diameter:
         raise GeometryError("Виток глубже стержня — уменьшите depth или увеличьте diameter.")
     radius = diameter / 2.0
     core = radius - depth
     ridge = _helix_ridge(core, length, pitch, depth, min(pitch * 0.62, 2.4),
-                         right=right, inset=0.6)
+                         right=right, inset=0.6, rounded=rounded)
     ridge = ridge.translate([cx, cy, z0])
     if internal:
         bore = mf.Manifold.cylinder(length + 0.4, core, core, 96).translate(
             [cx, cy, z0 - 0.2])
-        if base is None:
+        if cutter:
+            # Готовая полость уже задана снаружи: вычитаем только отверстие
+            # и винтовой гребень. Это не оставляет тонких обрезков от
+            # совпадающих наружных цилиндров при разности двух гаек.
+            result = bore + ridge
+        elif base is None:
             outer = mf.Manifold.cylinder(length, radius, radius, 96).translate([cx, cy, z0])
             result = outer - bore - ridge
         else:
@@ -135,10 +167,13 @@ def thread(a, name):
     solid = make_solid(a.scene, name, result, a, base=base, kind="thread")
     if base is not None:
         a.scene.consume(base)
-    solid.notes.append(f"резьба Ø{diameter:g}×{pitch:g}, длина {length:g} мм")
+    solid.notes.append(f"резьба Ø{diameter:g}×{pitch:g}, длина {length:g} мм"
+                       + (", скруглённый профиль" if rounded else "")
+                       + (", резец" if cutter else ""))
     a.scene.log("info", f"резьба: Ø{diameter:g} мм, шаг {pitch:g} мм, глубина {depth:g} мм, "
-                        f"длина {length:g} мм, {'внутренняя' if internal else 'наружная'}",
-                a.cmd.line)
+                        f"длина {length:g} мм, {'внутренняя' if internal else 'наружная'}"
+                        + (", резец" if cutter else "")
+                        + (", скруглённая" if rounded else ""), a.cmd.line)
     return solid
 
 

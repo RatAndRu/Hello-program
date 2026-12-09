@@ -6,6 +6,7 @@ import argparse
 import hashlib
 import io
 import json
+import math
 from pathlib import Path
 import sys
 import zipfile
@@ -30,16 +31,18 @@ NAMES = {
 DESCRIPTION = (
     "Unprinted PETG prototype from customer measurements, millimeters. "
     "Two separate upright parts: handle rear face on bed, cap wide open end on bed. "
-    "Unprinted PETG prototype. Closed 3 mm rear base; hollow grip with 3 mm walls; "
-    "three 2 mm slots through the threaded stem to the guard; guard remains whole. "
-    "94 mm body; 26 mm cap; cap Ø17 smooth, Ø19 over ribs and Ø8 nose. "
-    "Right-hand custom thread pitch 2 mm with 0.20 mm radial assembly clearance. "
-    "Cap external dimensions now take priority over the earlier 3/5 mm wall request: "
-    "wall above internal thread grooves is 1.3 mm and nose wall is 2.25 mm. "
-    "Ribs are 1 mm radial (2 mm on diameter), as required by Ø17/Ø19. "
-    "Only about 0.66 mm^3 cone-tip interference is intentional; thread fit, "
-    "elastic clamping, strength, supports and actual retention are unverified. "
-    "1/4-inch 6.35 mm bits do not fit the Ø3.5 mm nose. No G-code or printer profile."
+    "Closed 3 mm rear base; hollow grip with 3 mm walls and 170 shallow waffle "
+    "recesses on the two flat faces; the base stays smooth. A 2 mm high by 2 mm "
+    "radial collar reinforces the petal roots. Stem/thread are 1 mm smaller: "
+    "stem Ø9, rounded-flank custom thread Ø13, tip Ø6, three 1.6 mm slots and "
+    "a Ø4 mm central bore through the petals. 94 mm body. 26 mm cap with "
+    "Ø17 smooth body, Ø19 over ribs, Ø8 nose and Ø3.5 nose opening. "
+    "Cap internal Ø14.4 thread and its cone are preserved, not shrunk to the "
+    "smaller stem: the resulting radial thread clearance is 0.70 mm and the "
+    "cone no longer touches the tip. The entry is relieved to clear the collar. "
+    "Cap wall is 1.3 mm above thread grooves and 2.25 mm at the nose. "
+    "Thread fit, clamping, strength, supports and retention are unverified. "
+    "No G-code or printer profile."
 )
 
 
@@ -58,6 +61,17 @@ def verify_sources() -> None:
 
 def close(actual: float, expected: float, tolerance: float = 0.02) -> bool:
     return abs(actual - expected) <= tolerance
+
+
+def section_radii(manifold, z: float) -> tuple[float, float]:
+    """Min/max radial distance of a section's polygon vertices."""
+    import math
+    radii = []
+    for polygon in manifold.slice(z).to_polygons():
+        radii.extend(math.hypot(p[0], p[1]) for p in polygon)
+    if not radii:
+        raise ValueError(f"Empty section at Z={z}")
+    return min(radii), max(radii)
 
 
 def validate() -> dict:
@@ -95,9 +109,10 @@ def validate() -> dict:
 
     overlap = mf.Manifold.batch_boolean(
         [body.manifold, cap.manifold], mf.OpType.Intersect).volume()
-    # Intended only at the final cone ring: this is not an interference-free fit.
-    if not 0.0 < overlap < 2.0:
-        raise ValueError(f"Unexpected assembly interference volume: {overlap:.3f} mm^3")
+    # The preserved cap cavity is larger than the reduced stem. No collision
+    # is expected; this also means the cone no longer provides the old preload.
+    if abs(overlap) > 1e-6:
+        raise ValueError(f"Unexpected assembly interference: {overlap:.6f} mm^3")
 
     # Independent section measurements of the actual built mesh.
     base_section = body.manifold.slice(1.0)
@@ -123,6 +138,36 @@ def validate() -> dict:
     if body.manifold.slice(75.0).num_contour() != 3:
         raise ValueError("Three slots do not pass through the threaded stem")
 
+    rim_max_r = section_radii(body.manifold, 72.0)[1]
+    thread_max_r = section_radii(body.manifold, 78.0)[1]
+    tip_min_r, _tip_max_r = section_radii(body.manifold, 90.0)
+    tip_top_max_r = section_radii(body.manifold, 93.9)[1]
+    if not close(2 * rim_max_r, 13.0, 0.05):
+        raise ValueError(f"Petal-root collar is not Ø13: {2 * rim_max_r}")
+    if not close(2 * thread_max_r, 13.0, 0.05):
+        raise ValueError(f"Reduced thread is not Ø13: {2 * thread_max_r}")
+    if not close(2 * tip_min_r, 4.0, 0.15):
+        raise ValueError(f"Central petal bore is not Ø4: {2 * tip_min_r}")
+    if not close(2 * tip_top_max_r, 6.0, 0.15):
+        raise ValueError(f"Reduced stem tip is not Ø6: {2 * tip_top_max_r}")
+    # The cap outer rim is Ø19; inspect the inner contour separately below.
+    cap_inner_radii = []
+    for polygon in cap.manifold.slice(78.0).to_polygons():
+        points = list(polygon)
+        radii = [math.hypot(p[0], p[1]) for p in points]
+        cap_inner_radii.append((min(radii), max(radii)))
+    cap_inner_radii.sort()
+    if cap_inner_radii[0][0] < 6.19 or cap_inner_radii[0][1] < 7.19:
+        raise ValueError(f"Cap internal thread was reduced below Ø14.4: {cap_inner_radii}")
+    if cap.manifold.slice(78.0).num_contour() != 2:
+        raise ValueError("Cap internal thread is not one clean threaded wall")
+    waffle_count = sum(
+        1 for line in maker.common_geometry().splitlines()
+        if " = sphere radius=1.35 at=" in line
+    )
+    if waffle_count != 170:
+        raise ValueError(f"Expected 170 waffle recesses, got {waffle_count}")
+
     nose = plate["на_столе_колпачок"].manifold.slice(25.9)
     if nose.num_contour() != 2:
         raise ValueError("Cap nose must have a wall and an opening")
@@ -137,21 +182,26 @@ def validate() -> dict:
 
     report = {
         "units": "mm",
-        "status": "unprinted prototype; fit/function unverified",
+        "status": "unprinted prototype; thread looseness and lost cone preload unverified",
         "overall_handle_length": float(bb[5] - bb[2]),
         "handle_bbox": [float(v) for v in bb],
         "cap_bbox": [float(v) for v in cb],
         "grip_central_section": [outer_grip[0], outer_grip[1]],
         "grip_cavity_central_section": [inner_grip[0], inner_grip[1]],
         "rear_base": "closed, 3 mm; no through-hole",
-        "slots": "three 2 mm slots from guard top through threaded stem",
+        "grip": "hollow with 3 mm walls; 170 waffle recesses on two flats, Z=9..53.8",
+        "collar": "2 mm high x 2 mm radial, Ø13, directly on guard",
+        "stem_and_tip": "stem Ø9, tip Ø6; central bore Ø4 through the petals",
+        "slots": "three 1.6 mm slots from guard top through collar/thread/tip",
         "handle_volume_mm3": float(body.manifold.volume()),
         "cap_volume_mm3": float(cap.manifold.volume()),
         "cap_diameters": {"smooth": 17.0, "over_ribs": 19.0, "nose": 8.0, "nose_hole": 3.5},
-        "cap_wall_note": "1.3 mm above thread grooves; 3.3 mm under ribs; 2.25 mm nose",
+        "cap_wall_note": "1.3 mm above thread grooves; 2.3 mm under ribs; 2.25 mm nose",
         "assembly_interference_mm3": float(overlap),
-        "thread": "custom right hand, pitch 2 mm, 5 turns, radial gap 0.20 mm",
-        "cap_priority": "external Ø17/Ø19 and Ø8 nose override earlier 3/5 mm wall request",
+        "thread": "rounded flanks, right hand, Ø13, pitch 2 mm, 5 turns",
+        "cap_fit": "cap thread kept Ø14.4/Ø12.4; 0.70 mm radial clearance over Ø13 stem",
+        "cap_cone": "preserved; no contact or preload with the reduced Ø6 tip",
+        "collar_entry_clearance_mm": 0.20,
         "print": "two separate solids, upright on Z=0, PETG; no slicer profile",
     }
     return report

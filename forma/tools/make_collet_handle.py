@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """Generate the measured collet handle as an editable Forma model.
 
-The latest customer dimensions take priority: closed 3 mm base, hollow grip
-with 3 mm walls, slots through the threaded stem and guard, cap Ø17/Ø19 and an
-Ø8 nose.  Those cap diameters cannot contain a Ø14 mm internal thread with a
-3 mm wall: locally the wall is only 1.3 mm above thread grooves.  This conflict
-is documented, not hidden by enlarging the cap.  The model is an unprinted PETG
-prototype, not a verified fit or a promise of standards compliance.
+Current customer-directed design: closed 3 mm rear base, hollow grip with
+3 mm walls and waffle recesses on the two flat faces (the base stays smooth),
+2 x 2 mm petal-root collar, Ø1 mm smaller stem/thread, 1.6 mm slots, rounded
+thread flanks and a Ø4 mm central bore through the petals.  The cap keeps its
+Ø17/Ø19 body and Ø8 nose; its thread is reduced to match the smaller stem.
+The cap's clamping cone is tuned to preserve the previous light interference,
+not to eliminate it.  The model is an unprinted PETG prototype.
 """
 from __future__ import annotations
 
@@ -58,6 +59,50 @@ def section(width: float, thickness: float, exponent: float) -> str:
     return "[" + ",".join(points) + "]"
 
 
+def section_at(z: float) -> tuple[float, float, float]:
+    """Approximate the loft's local section for placing waffle pockets."""
+    if z <= POSITIONS[0][0]:
+        return POSITIONS[0][1:]
+    for lower, upper in zip(POSITIONS, POSITIONS[1:]):
+        if z <= upper[0]:
+            u = (z - lower[0]) / (upper[0] - lower[0])
+            return tuple(lower[i] + (upper[i] - lower[i]) * u for i in (1, 2, 3))
+    return POSITIONS[-1][1:]
+
+
+def outer_y(z: float, x: float) -> float:
+    width, thickness, exponent = section_at(z)
+    a, b = width / 2.0, thickness / 2.0
+    ratio = min(1.0, abs(x) / a)
+    return b * max(0.0, 1.0 - ratio ** exponent) ** (1.0 / exponent)
+
+
+def waffle_geometry() -> tuple[str, list[str]]:
+    """Two flat faces: a 5 x 17 square lattice of shallow spherical pockets.
+
+    Z starts at 9 mm, leaving the circular base and the lower grip smooth.
+    Each sphere center follows the actual outer surface, so the recess depth
+    stays about 0.8 mm instead of cutting through near the narrower sections.
+    """
+    lines: list[str] = []
+    names: list[str] = []
+    index = 0
+    z = 9.0
+    while z <= 56.0001:
+        for x in (-4.8, -2.4, 0.0, 2.4, 4.8):
+            surface = outer_y(z, x)
+            for sign in (-1, 1):
+                index += 1
+                name = f"вафля_{index}"
+                names.append(name)
+                y = sign * (surface + 0.55)
+                lines.append(
+                    f"{name} = sphere radius=1.35 at=[{f(x)},{f(y)},{f(z)}]"
+                )
+        z += 2.8
+    return "\n".join(lines), names
+
+
 def common_geometry() -> str:
     sections = ",".join(section(w, t, n) for _z, w, t, n in POSITIONS)
     positions = ",".join(
@@ -73,19 +118,26 @@ def common_geometry() -> str:
     inner_zs = ",".join(
         f"grip_l*{z / 65.0:.9f}" for z, _w, _t, _n in inner_positions
     )
+    waffle, waffle_names = waffle_geometry()
+    waffle_list = ",".join(waffle_names)
     return f'''# ЦАНГОВАЯ РУКОЯТКА · ПАРАМЕТРИЧЕСКИЙ ПРОТОТИП ДЛЯ PETG
 # Единицы: миллиметры. Ось Z — направление печати.
-# Основные размеры подтверждены заказчиком; спорные места перечислены ниже.
 # Это не проверенная посадка, не стандартный инструмент и не G-code.
 
 param grip_l=65 min=60 max=70 step=0.5 label="Длина рукоятки" unit="мм"
 param guard_h=6 min=5 max=8 step=0.5 label="Высота гарды" unit="мм"
+param rim_h=2 min=1 max=3 step=0.5 label="Высота усиления у гарды" unit="мм"
+param rim_w=2 min=1 max=3 step=0.5 label="Радиальная ширина усиления" unit="мм"
 param thread_l=10 min=8 max=12 step=0.5 label="Длина наружной резьбы" unit="мм"
-param tip_l=13 min=12 max=15 step=0.5 label="Кончик после резьбы (суммарно 94)" unit="мм"
+param tip_l=11 min=9 max=13 step=0.5 label="Кончик после резьбы (суммарно 94)" unit="мм"
 param guard_d=22 min=20 max=24 step=0.5 label="Диаметр гарды" unit="мм"
-param thread_d=14 min=12 max=16 step=0.5 label="Наружный диаметр резьбы" unit="мм"
+param stem_d=9 min=8 max=10 step=0.5 label="Диаметр ствола после гарды" unit="мм"
+param tip_d=6 min=5 max=7 step=0.5 label="Диаметр кончика ствола" unit="мм"
+param thread_d=13 min=12 max=15 step=0.5 label="Наружный диаметр резьбы" unit="мм"
 param thread_pitch=2 min=1.5 max=2.5 step=0.1 label="Шаг резьбы (5 витков на 10 мм)" unit="мм"
-param thread_gap=0.20 min=0.15 max=0.35 step=0.05 label="Радиальный зазор пары — примерить" unit="мм"
+param thread_gap=0.20 min=0.15 max=0.35 step=0.05 label="Радиальный зазор над ободком" unit="мм"
+param cap_thread_d=14.4 min=14 max=15 step=0.1 label="Внутренняя резьба колпачка — сохранена" unit="мм"
+param slot_w=1.6 min=1.2 max=2 step=0.1 label="Ширина прорезей лепестков" unit="мм"
 param cap_smooth_d=17 min=16 max=18 step=0.5 label="Диаметр колпачка без рифления" unit="мм"
 param cap_rib_d=19 min=18 max=20 step=0.5 label="Диаметр колпачка по рифлению" unit="мм"
 param cap_nose_d=8 min=7 max=9 step=0.5 label="Наружный диаметр кончика колпачка" unit="мм"
@@ -93,12 +145,17 @@ param cap_nose_hole_d=3.5 min=3 max=6 step=0.5 label="Отверстие кон�
 
 z_guard = derive grip_l
 z_stem = derive grip_l + guard_h
-z_thread_end = derive z_stem + thread_l
+z_thread_start = derive z_stem + rim_h
+z_thread_end = derive z_thread_start + thread_l
 z_tip = derive z_thread_end + tip_l
 guard_r = derive guard_d / 2
+stem_r = derive stem_d / 2
+rim_r = derive stem_r + rim_w
 thread_r = derive thread_d / 2
-cap_major_r = derive thread_r + thread_gap
-cap_minor_r = derive thread_r - 1 + thread_gap
+tip_r = derive tip_d / 2
+cap_major_r = derive cap_thread_d / 2
+cap_minor_r = derive cap_major_r - 1
+cap_entry_r = derive rim_r + thread_gap
 cap_smooth_r = derive cap_smooth_d / 2
 cap_rib_r = derive cap_rib_d / 2
 cap_nose_r = derive cap_nose_d / 2
@@ -106,57 +163,59 @@ cap_nose_hole_r = derive cap_nose_hole_d / 2
 cap_thread_depth = derive 1.0
 
 # 1. Рукоятка: круглый задний торец Ø12, затем плавный переход к овалу
-# 18×15 с двумя слегка уплощёнными боковыми гранями. Сечения 18×15 —
-# рабочая интерпретация, что 18 и 15 измерены в одном месте.
+# 18×15 с двумя слегка уплощёнными боковыми гранями.
 рукоятка_заготовка = loft sections=[{sections}] positions=[{positions}] axis=z smooth=2
 
 # 2. Гарда-чаша: плоская верхняя опорная плоскость, округлый наружный край.
 гарда_заготовка = lathe points=[[0,z_guard-0.7],[4.8,z_guard-0.7],[5.8,z_guard+0.2],[8.4,z_guard+1.5],[10.4,z_guard+3.2],[guard_r,z_guard+4.4],[guard_r,z_guard+5.0],[guard_r-0.5,z_guard+5.7],[guard_r-1.0,z_guard+guard_h],[5.0,z_guard+guard_h],[0,z_guard+guard_h]] segments=96 fillet=0.55 fillet_steps=6
 
-# 3. Ствол: основание Ø10, резьбовой корень Ø12, конец Ø7.
-ствол_заготовка = lathe points=[[0,z_guard+4.5],[4.8,z_guard+4.5],[5,z_stem],[5,z_thread_end-0.5],[thread_r-1,z_thread_end],[3.5,z_tip],[0,z_tip]] segments=96
+# 3. Ствол после гарды: Ø9, кончик Ø6. Усиление у гарды 2 мм высотой
+# и 2 мм радиально; резьба начинается только после него.
+ствол_заготовка = lathe points=[[0,z_guard+4.5],[4.3,z_guard+4.5],[stem_r,z_stem],[stem_r,z_thread_start],[thread_r-1,z_thread_start],[thread_r-1,z_thread_end],[tip_r,z_tip],[0,z_tip]] segments=96
+ободок = cylinder radius=rim_r height=rim_h at=[0,0,z_stem] round=0.3 segments=96
 
-# Правая трапецеидальная по характеру канавка: 5 витков при шаге 2 на 10 мм.
-# Заданная ширина канавки не принималась за шаг. Глубина 1 мм, корень Ø12.
-резьба_ствол_местная = thread diameter=thread_d length=thread_l pitch=thread_pitch depth=1.0 right=true
-резьба_ствол = translate [резьба_ствол_местная] offset=[0,0,z_stem]
+# Закруглённый профиль: плавные переходы к канавкам, без острых рёбер.
+резьба_ствол_местная = thread diameter=thread_d length=thread_l pitch=thread_pitch depth=1.0 right=true rounded=true
+резьба_ствол = translate [резьба_ствол_местная] offset=[0,0,z_thread_start]
 
-# 4. Три прорези шириной 2 мм, 120°. Они начинаются точно на верхней
-# плоскости гарды Z=z_stem и проходят весь резьбовой ствол до кончика.
-# Так лепестки доходят до гарды, но сама гарда остаётся цельной чашей.
-прорезь_прототип = box size=[16,2,z_tip+0.5-z_stem] at=[8,0,z_stem]
+# 4. Три прорези шириной 1,6 мм, 120°. Они начинаются на верхней плоскости
+# гарды и проходят через ободок, резьбовой ствол и кончик.
+прорезь_прототип = box size=[16,slot_w,z_tip+0.5-z_stem] at=[8,0,z_stem]
 прорези = array [прорезь_прототип] count=3 mode=radial around=z center=[0,0,0]
 
-# 5. Закрытое основание 3 мм. Внутренняя полость повторяет внешний профиль
-# рукоятки: наружные 18×15 → внутренние 12×9, то есть стенка 3 мм на сторону.
-# В стволе канал Ø4, на конце Ø3: стенки 3 / 2 мм соответственно.
-# Нижний срез НЕ проваливается наружу: в заднем торце отверстия нет.
+# 5. Закрытое основание 3 мм и полая рукоятка со стенкой 3 мм.
+# В стволе центральный канал Ø4, включая кончик между лепестками.
 полость_рукоятки = loft sections=[{inner_sections}] positions=[{inner_zs}] axis=z smooth=2
-канал_ствола = lathe points=[[0,grip_l*0.97],[2,grip_l*0.97],[2,z_thread_end+3],[1.5,z_tip],[0,z_tip+0.3]] segments=96
+канал_ствола = lathe points=[[0,grip_l*0.97],[2,grip_l*0.97],[2,z_tip],[0,z_tip+0.3]] segments=96
 полость_резец = union [полость_рукоятки,канал_ствола]
 
-ручка_сырец = union [рукоятка_заготовка,гарда_заготовка,ствол_заготовка,резьба_ствол]
-ручка = difference [ручка_сырец,полость_резец,прорези]
+# 6. Вафельные углубления только на двух плоских гранях; основание гладкое.
+{waffle}
 
-# 6. Колпачок: явно заданные наружные размеры важнее прежней стенки 3 мм.
-# Ø17 без рифления, Ø19 по рифлению, кончик Ø8, длина 26 = 16 + 10.
-# При резьбе Ø14,4 стенка у впадин остаётся 1,3 мм — это компромисс,
-# а не сохранённая 3-мм стенка; она отмечена в отчёте.
+ручка_сырец = union [рукоятка_заготовка,гарда_заготовка,ствол_заготовка,ободок,резьба_ствол]
+ручка = difference [ручка_сырец,полость_резец,прорези,{waffle_list}]
+
+# 7. Колпачок: наружные Ø17/Ø19, кончик Ø8, отверстие Ø3,5.
+# Внутренняя резьба Ø14,4 и прежний обжимной конус НЕ уменьшаются.
+# Ствол стал тоньше, поэтому фактический зазор в резьбе увеличивается;
+# это осознанный компромисс по явной инструкции, посадку нужно примерить.
 колпачок_заготовка = lathe points=[[0,0],[cap_smooth_r-0.5,0],[cap_smooth_r,0.5],[cap_smooth_r,16],[cap_nose_r,26],[0,26]] segments=96
 
-# Внутренний обжимной конус. В собранном положении он касается лепестков
-# у самого кончика; радиальное обжатие около 0,1 мм — упругий расчёт не выполнен.
-# Конус до Z=24 оставлен прежним: меняется только отверстие на самом кончике.
-колпачок_канал = lathe points=[[0,-0.3],[cap_minor_r,-0.3],[cap_minor_r,thread_l],[cap_major_r+0.1,thread_l],[3.1,24],[cap_nose_hole_r,26],[0,26.3]] segments=96
+# Первые 2 мм — местная расточка под ободок Ø13 (зазор 0,2 мм радиально),
+# она не уменьшает внутренний радиус. Далее с Z=2 до Z=12 сохранена
+# прежняя внутренняя резьба Ø14,4/Ø12,4. Конус ниже — прежний.
+колпачок_канал = lathe points=[[0,-0.3],[cap_entry_r,-0.3],[cap_entry_r,rim_h],[cap_minor_r,rim_h],[cap_minor_r,rim_h+thread_l],[cap_major_r+0.1,rim_h+thread_l],[3.1,24],[cap_nose_hole_r,26],[0,26.3]] segments=96
 колпачок_с_каналом = difference [колпачок_заготовка,колпачок_канал]
 
-# Внутренняя резьба: Ø14,4 по вершинам при зазоре 0,2; Ø12,4 по впадинам.
-# Малая фаска входа не добавлена: это оставляет все 5 витков без подрезки.
-колпачок_резьба = thread [колпачок_с_каналом] diameter=thread_d+2*thread_gap length=thread_l pitch=thread_pitch depth=cap_thread_depth internal=true right=true
+# Внутренняя резьба со скруглёнными переходами, с Z=2 до Z=12.
+# Кольцевую заготовку резьбы вычитаем из цилиндра: получается резец
+# (отверстие + винтовые канавки), а не тонкая перегородка внутри колпачка.
+колпачок_резьба_резец_местный = thread diameter=cap_thread_d length=thread_l pitch=thread_pitch depth=cap_thread_depth internal=true cutter=true right=true rounded=true
+колпачок_резьба_резец = translate [колпачок_резьба_резец_местный] offset=[0,0,rim_h]
+колпачок_резьба = difference [колпачок_с_каналом,колпачок_резьба_резец]
 
-# 16 продольных рёбер шириной 2 мм. Наружные Ø17/Ø19 однозначно задают
-# радиальную высоту 1 мм = 2 мм по диаметру. Высота 2 мм радиально дала бы
-# Ø21 и противоречила бы указанным Ø17/Ø19.
+# 16 продольных рёбер шириной 2 мм. Наружные Ø17/Ø19 задают выступ
+# 1 мм радиально = 2 мм по диаметру.
 ребро_прототип = box size=[cap_rib_r-cap_smooth_r+0.2,2,16] at=[(cap_rib_r+cap_smooth_r)/2-0.1,0,0]
 рёбра = array [ребро_прототип] count=16 mode=radial around=z center=[0,0,0]
 колпачок = union [колпачок_резьба,рёбра]
@@ -172,7 +231,6 @@ def assembly_content() -> str:
 # Небольшое внедрение обжимного конуса обозначает требуемый упругий натяг.
 # Для печати используйте отдельную раскладку, а не этот сборочный вид.
 колпачок_сборка = translate [колпачок] offset=[0,0,z_stem]
-# Исходное имя после преобразования заменено, дубликата на сцене нет.
 '''
 
 

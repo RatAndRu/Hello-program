@@ -1,7 +1,8 @@
-"""Collet handle prototype: dimensions, upright print layout and export gate."""
+"""Collet handle prototype: revised dimensions, upright layout and export gate."""
 from __future__ import annotations
 
 import io
+import math
 from pathlib import Path
 import sys
 import unittest
@@ -24,11 +25,28 @@ def build_objects(path: Path):
     return {obj.name: obj for obj in result.visible_solids()}
 
 
+def inside_polygons(polygons, x, y) -> bool:
+    """Even-odd point test for the actual built section polygons."""
+    inside = False
+    for polygon in polygons:
+        points = list(polygon)
+        j = len(points) - 1
+        for i, (xi, yi) in enumerate(points):
+            xj, yj = points[j]
+            if ((yi > y) != (yj > y)) and (
+                    x < (xj - xi) * (y - yi) / (yj - yi) + xi):
+                inside = not inside
+            j = i
+    return inside
+
+
 class ColletHandleTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.assembly = build_objects(maker.ASSEMBLY)
         cls.plate = build_objects(maker.PRINT_PLATE)
+        cls.body = cls.assembly["ручка"].manifold
+        cls.cap = cls.assembly["колпачок_сборка"].manifold
 
     def test_sources_are_reproducible(self):
         for path, expected in maker.outputs().items():
@@ -43,46 +61,119 @@ class ColletHandleTest(unittest.TestCase):
             dims.append((max(xs) - min(xs), max(ys) - min(ys)))
         return sorted(dims, reverse=True)
 
+    @staticmethod
+    def radii(manifold, z):
+        result = []
+        for polygon in manifold.slice(z).to_polygons():
+            values = [math.hypot(p[0], p[1]) for p in polygon]
+            result.append((min(values), max(values)))
+        return sorted(result)
+
     def test_body_and_guard_dimensions(self):
-        body = self.assembly["ручка"].manifold
-        box = body.bounding_box()
+        box = self.body.bounding_box()
         self.assertAlmostEqual(box[2], 0.0, delta=1e-6)
         self.assertAlmostEqual(box[5], 94.0, delta=1e-6)
         self.assertAlmostEqual(box[3] - box[0], 22.0, delta=1e-6)
-        self.assertEqual(body.status(), mf.Error.NoError)
-        self.assertEqual(len(body.decompose()), 1)
-        outer = self.section_dims(body, 30.0)[0]
+        self.assertEqual(self.body.status(), mf.Error.NoError)
+        self.assertEqual(len(self.body.decompose()), 1)
+        outer = self.section_dims(self.body, 30.0)[0]
         self.assertAlmostEqual(outer[0], 18.0, delta=0.1)
         self.assertAlmostEqual(outer[1], 15.0, delta=0.1)
 
     def test_closed_base_and_three_millimeter_hollow_grip(self):
-        body = self.assembly["ручка"].manifold
-        self.assertEqual(body.slice(1.0).num_contour(), 1)
-        self.assertEqual(body.slice(2.9).num_contour(), 1)
-        self.assertEqual(body.slice(3.1).num_contour(), 2)
-        outer, inner = self.section_dims(body, 30.0)
+        self.assertEqual(self.body.slice(1.0).num_contour(), 1)
+        self.assertEqual(self.body.slice(2.9).num_contour(), 1)
+        self.assertEqual(self.body.slice(3.1).num_contour(), 2)
+        outer, inner = self.section_dims(self.body, 30.0)
         self.assertAlmostEqual(outer[0] - inner[0], 6.0, delta=0.1)
         self.assertAlmostEqual(outer[1] - inner[1], 6.0, delta=0.1)
         self.assertAlmostEqual(inner[0], 12.0, delta=0.1)
         self.assertAlmostEqual(inner[1], 9.0, delta=0.1)
 
-    def test_slots_reach_guard_without_cutting_it(self):
-        body = self.assembly["ручка"].manifold
-        self.assertEqual(body.slice(70.0).num_contour(), 2)
-        self.assertEqual(body.slice(75.0).num_contour(), 3)
-        self.assertEqual(body.slice(85.0).num_contour(), 3)
+    def test_slots_are_1_6_mm_and_reach_guard_without_cutting_it(self):
+        self.assertEqual(self.body.slice(70.0).num_contour(), 2)
+        self.assertEqual(self.body.slice(75.0).num_contour(), 3)
+        self.assertEqual(self.body.slice(85.0).num_contour(), 3)
+        polygons = list(self.body.slice(78.0).to_polygons())
+        self.assertFalse(inside_polygons(polygons, 4.0, 0.0))
+        self.assertFalse(inside_polygons(polygons, 4.0, 0.79))
+        self.assertTrue(inside_polygons(polygons, 4.0, 0.81))
+        self.assertFalse(inside_polygons(polygons, 4.0, -0.79))
+        self.assertTrue(inside_polygons(polygons, 4.0, -0.81))
+
+    def test_root_collar_is_2_by_2_and_thread_is_above_it(self):
+        self.assertAlmostEqual(max(r[1] for r in self.radii(self.body, 72.0)), 6.5, delta=0.02)
+        self.assertAlmostEqual(max(r[1] for r in self.radii(self.body, 78.0)), 6.5, delta=0.02)
+        text = maker.ASSEMBLY.read_text(encoding="utf-8")
+        self.assertIn("param rim_h=2 ", text)
+        self.assertIn("param rim_w=2 ", text)
+        self.assertIn("z_thread_start = derive z_stem + rim_h", text)
+        self.assertIn("at=[0,0,z_stem]", text)
+
+    def test_reduced_stem_and_four_millimeter_petal_bore(self):
+        self.assertAlmostEqual(max(r[1] for r in self.radii(self.body, 78.0)) * 2, 13.0, delta=0.05)
+        self.assertAlmostEqual(max(r[1] for r in self.radii(self.body, 93.9)) * 2, 6.0, delta=0.05)
+        polygons = list(self.body.slice(78.0).to_polygons())
+        for angle in (30, 60, 90):
+            a = math.radians(angle)
+            self.assertFalse(inside_polygons(
+                polygons, 1.95 * math.cos(a), 1.95 * math.sin(a)))
+            self.assertTrue(inside_polygons(
+                polygons, 2.05 * math.cos(a), 2.05 * math.sin(a)))
+
+    def test_waffle_recesses_are_on_flats_but_not_base(self):
+        lines = maker.common_geometry().splitlines()
+        self.assertEqual(sum(" = sphere radius=1.35 at=" in line for line in lines), 170)
+        for z in (28.6, 31.4):
+            surface = maker.outer_y(z, 0.0)
+            polygons = list(self.body.slice(z).to_polygons())
+            self.assertTrue(inside_polygons(polygons, 0.0, surface - 1.0))
+            self.assertFalse(inside_polygons(polygons, 0.0, surface - 0.7))
+        base = list(self.body.slice(2.0).to_polygons())
+        surface = maker.outer_y(2.0, 0.0)
+        self.assertTrue(inside_polygons(base, 0.0, surface - 0.3))
+        self.assertFalse(inside_polygons(base, 0.0, surface + 0.1))
 
     def test_cap_external_dimensions_and_nose(self):
-        cap = self.assembly["колпачок_сборка"].manifold
-        box = cap.bounding_box()
+        box = self.cap.bounding_box()
         self.assertAlmostEqual(box[5] - box[2], 26.0, delta=1e-6)
         self.assertAlmostEqual(box[3] - box[0], 19.0, delta=0.01)
         self.assertAlmostEqual(box[2], 71.0, delta=1e-6)
-        self.assertEqual(len(cap.decompose()), 1)
+        self.assertEqual(len(self.cap.decompose()), 1)
         outer, inner = self.section_dims(
             self.plate["на_столе_колпачок"].manifold, 25.9)
         self.assertAlmostEqual(outer[0], 8.0, delta=0.15)
         self.assertAlmostEqual(inner[0], 3.5, delta=0.15)
+
+    def test_cap_internal_radius_is_not_reduced(self):
+        self.assertEqual(self.cap.slice(78.0).num_contour(), 2)
+        inner = self.radii(self.cap, 78.0)[0]
+        self.assertGreater(inner[0], 6.19)  # preserved Ø12.4 root
+        self.assertGreater(inner[1], 7.19)  # preserved Ø14.4 crest
+        text = maker.ASSEMBLY.read_text(encoding="utf-8")
+        self.assertIn("param cap_thread_d=14.4 ", text)
+        self.assertIn("колпачок_канал", text)
+        self.assertIn("[3.1,24]", text)
+        self.assertIn("[cap_nose_hole_r,26]", text)
+
+    def test_both_threads_use_rounded_transitions(self):
+        text = maker.ASSEMBLY.read_text(encoding="utf-8")
+        self.assertIn("резьба_ствол_местная = thread", text)
+        self.assertIn("колпачок_резьба_резец_местный = thread", text)
+        male = next(line for line in text.splitlines()
+                    if line.startswith("резьба_ствол_местная ="))
+        female = next(line for line in text.splitlines()
+                      if line.startswith("колпачок_резьба_резец_местный ="))
+        self.assertIn("right=true", male)
+        self.assertIn("rounded=true", male)
+        self.assertIn("internal=true", female)
+        self.assertIn("cutter=true", female)
+        self.assertIn("rounded=true", female)
+
+    def test_preserved_cap_clearance_has_no_collision_but_preload_is_unverified(self):
+        overlap = mf.Manifold.batch_boolean(
+            [self.body, self.cap], mf.OpType.Intersect).volume()
+        self.assertLess(abs(overlap), 1e-6)
 
     def test_print_plate_is_upright_and_separate(self):
         self.assertEqual(set(self.plate), {"на_столе_ручка", "на_столе_колпачок"})
@@ -90,14 +181,6 @@ class ColletHandleTest(unittest.TestCase):
             self.assertAlmostEqual(obj.manifold.bounding_box()[2], 0.0, delta=1e-6)
             self.assertEqual(len(obj.manifold.decompose()), 1)
         self.assertGreater(self.plate["на_столе_колпачок"].manifold.bounding_box()[0], 30)
-
-    def test_only_small_elastic_cone_interference(self):
-        overlap = mf.Manifold.batch_boolean(
-            [self.assembly["ручка"].manifold,
-             self.assembly["колпачок_сборка"].manifold],
-            mf.OpType.Intersect).volume()
-        self.assertGreater(overlap, 0.0)
-        self.assertLess(overlap, 2.0)
 
     def test_3mf_has_two_independent_millimeter_parts(self):
         path = maker.OUT / "collet_handle_PETG_print.3mf"

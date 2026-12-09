@@ -1,6 +1,6 @@
 {
   "units": "mm",
-  "status": "unprinted prototype; fit/function unverified",
+  "status": "unprinted prototype; thread looseness and lost cone preload unverified",
   "overall_handle_length": 94.0,
   "handle_bbox": [
     -11.0,
@@ -27,18 +27,23 @@
     9.018746575763775
   ],
   "rear_base": "closed, 3 mm; no through-hole",
-  "slots": "three 2 mm slots from guard top through threaded stem",
-  "handle_volume_mm3": 10814.438275218217,
-  "cap_volume_mm3": 2841.079741680861,
+  "grip": "hollow with 3 mm walls; 170 waffle recesses on two flats, Z=9..53.8",
+  "collar": "2 mm high x 2 mm radial, Ø13, directly on guard",
+  "stem_and_tip": "stem Ø9, tip Ø6; central bore Ø4 through the petals",
+  "slots": "three 1.6 mm slots from guard top through collar/thread/tip",
+  "handle_volume_mm3": 10419.735762117434,
+  "cap_volume_mm3": 2719.149810153626,
   "cap_diameters": {
     "smooth": 17.0,
     "over_ribs": 19.0,
     "nose": 8.0,
     "nose_hole": 3.5
   },
-  "cap_wall_note": "1.3 mm above thread grooves; 3.3 mm under ribs; 2.25 mm nose",
-  "assembly_interference_mm3": 0.6622272488226009,
-  "thread": "custom right hand, pitch 2 mm, 5 turns, radial gap 0.20 mm",
-  "cap_priority": "external Ø17/Ø19 and Ø8 nose override earlier 3/5 mm wall request",
+  "cap_wall_note": "1.3 mm above thread grooves; 2.3 mm under ribs; 2.25 mm nose",
+  "assembly_interference_mm3": 5.447031714567174e-15,
+  "thread": "rounded flanks, right hand, Ø13, pitch 2 mm, 5 turns",
+  "cap_fit": "cap thread kept Ø14.4/Ø12.4; 0.70 mm radial clearance over Ø13 stem",
+  "cap_cone": "preserved; no contact or preload with the reduced Ø6 tip",
+  "collar_entry_clearance_mm": 0.2,
   "print": "two separate solids, upright on Z=0, PETG; no slicer profile"
 }
