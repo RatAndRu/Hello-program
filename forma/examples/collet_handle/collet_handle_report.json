@@ -30,8 +30,8 @@
   "grip": "hollow with 3 mm walls; 170 square waffle recesses on two flats, Z=9..53.8",
   "collar": "2 mm high x 2 mm radial, Ø13, directly on guard",
   "stem_and_tip": "stem Ø9, tip Ø6; central bore Ø4 through the petals",
-  "slots": "three 1.6 mm slots from guard top through collar/thread/tip",
-  "handle_volume_mm3": 10254.965616783404,
+  "slots": "three 1.6 mm slots; R0.8 semicircular blind bottoms stop 1 mm above guard",
+  "handle_volume_mm3": 10280.967491917665,
   "cap_volume_mm3": 3035.7936217301954,
   "cap_diameters": {
     "smooth": 17.0,

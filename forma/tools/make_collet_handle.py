@@ -145,6 +145,7 @@ param thread_runout=1.0 min=0.5 max=2.0 step=0.1 label="Длина плавно�
 param cap_thread_d=14.4 min=14 max=15 step=0.1 label="База внутренней резьбы колпачка — сохранить" unit="мм"
 param cap_cone_pinch=0.5 min=0.2 max=0.8 step=0.1 label="Насколько радиус внутреннего конуса меньше у кончика ручки" unit="мм"
 param slot_w=1.6 min=1.2 max=2 step=0.1 label="Ширина прорезей лепестков" unit="мм"
+param slot_guard_gap=1.0 min=0.5 max=2 step=0.1 label="Недоход полукруглого дна щели до гарды" unit="мм"
 param cap_smooth_d=17 min=16 max=18 step=0.5 label="Диаметр колпачка без рифления" unit="мм"
 param cap_rib_d=19 min=18 max=20 step=0.5 label="Диаметр колпачка по рифлению" unit="мм"
 param cap_nose_d=8 min=7 max=9 step=0.5 label="Наружный диаметр кончика колпачка" unit="мм"
@@ -173,6 +174,9 @@ cap_cone_start_r = derive thread_r - 1
 cap_cone_tip_r = derive tip_r - cap_cone_pinch
 cap_cone_start_z = derive rim_h + thread_l + 0.3
 cap_cone_tip_z = derive rim_h + thread_l + tip_l
+slot_round_r = derive slot_w / 2
+slot_bottom_z = derive z_stem + slot_guard_gap
+slot_round_center_z = derive slot_bottom_z + slot_round_r
 # 1. Рукоятка: круглый задний торец Ø12, затем плавный переход к овалу
 # 18×15 с двумя слегка уплощёнными боковыми гранями.
 рукоятка_заготовка = loft sections=[{sections}] positions=[{positions}] axis=z smooth=2
@@ -197,9 +201,14 @@ cap_cone_tip_z = derive rim_h + thread_l + tip_l
 резьба_ствол_ограничитель = lathe points=[[0,z_thread_start],[thread_r+0.2,z_thread_start],[thread_r+0.2,z_thread_end-thread_runout],[thread_root_r-0.2,z_thread_end],[0,z_thread_end]] segments=96
 резьба_ствол = intersect [резьба_ствол_виток_сырец,резьба_ствол_ограничитель]
 
-# 4. Три прорези шириной 1,6 мм, 120°. Они начинаются на верхней плоскости
-# гарды и проходят через ободок, резьбовой ствол и кончик.
-прорезь_прототип = box size=[16,slot_w,z_tip+0.5-z_stem] at=[8,0,z_stem]
+# 4. Три прорези шириной 1,6 мм, 120°. Их нижний конец не доходит 1 мм
+# до гарды и имеет полукруглое дно R0,8, а не плоский прямоугольный торец.
+# Центр полукруга находится на 0,8 мм выше нижней точки Z=72.
+прорезь_верх = box size=[16,slot_w,z_tip+0.5-slot_round_center_z] at=[8,0,slot_round_center_z]
+прорезь_полукруг_сырец = cylinder radius=slot_round_r height=16 at=[0,0,0] segments=48
+прорезь_полукруг_горизонт = rotate [прорезь_полукруг_сырец] angle=90 axis=y
+прорезь_полукруг = translate [прорезь_полукруг_горизонт] offset=[0,0,slot_round_center_z]
+прорезь_прототип = union [прорезь_верх,прорезь_полукруг]
 прорези = array [прорезь_прототип] count=3 mode=radial around=z center=[0,0,0]
 
 # 5. Закрытое основание 3 мм и полая рукоятка со стенкой 3 мм.

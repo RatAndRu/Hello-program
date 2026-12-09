@@ -90,8 +90,23 @@ class ColletHandleTest(unittest.TestCase):
         self.assertAlmostEqual(inner[0], 12.0, delta=0.1)
         self.assertAlmostEqual(inner[1], 9.0, delta=0.1)
 
-    def test_slots_are_1_6_mm_and_reach_guard_without_cutting_it(self):
+    def test_slots_have_semicircular_blind_ends_1mm_above_guard(self):
         self.assertEqual(self.body.slice(70.0).num_contour(), 2)
+        # The lowest point of each R0.8 bottom is Z=72, one millimetre above
+        # the guard top at Z=71.  Below it the collar remains uncut.
+        self.assertTrue(inside_polygons(
+            list(self.body.slice(71.9).to_polygons()), 4.0, 0.0))
+        # At Z=72.1 only the narrow middle of the semicircle is open; by
+        # Z=72.8 the slot reaches its full 1.6 mm width.
+        lower = list(self.body.slice(72.1).to_polygons())
+        self.assertFalse(inside_polygons(lower, 4.0, 0.0))
+        self.assertTrue(inside_polygons(lower, 4.0, 0.4))
+        widening = list(self.body.slice(72.2).to_polygons())
+        self.assertFalse(inside_polygons(widening, 4.0, 0.4))
+        self.assertTrue(inside_polygons(widening, 4.0, 0.7))
+        full = list(self.body.slice(72.8).to_polygons())
+        self.assertFalse(inside_polygons(full, 4.0, 0.79))
+        self.assertTrue(inside_polygons(full, 4.0, 0.81))
         # A rounded ridge can add a separate contour in one horizontal slice;
         # the 3D body is still one solid and the slots are checked by probes.
         self.assertIn(self.body.slice(75.0).num_contour(), (3, 4))

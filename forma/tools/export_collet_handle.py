@@ -35,7 +35,8 @@ DESCRIPTION = (
     "square recesses on the two flat faces; the base stays smooth. A 2 mm high "
     "by 2 mm radial collar reinforces the petal roots. Stem/thread are 1 mm "
     "smaller: stem Ø9, wide round-flank custom thread Ø13 max, tip Ø6, three "
-    "1.6 mm slots and a Ø4 mm central bore through the petals. 94 mm body. 26 mm cap with "
+    "1.6 mm slots with R0.8 semicircular blind bottoms stopping 1 mm above "
+    "the guard, plus a Ø4 mm central bore through the petals. 94 mm body. 26 mm cap with "
     "Ø17 smooth body, Ø19 over ribs, Ø8 nose and Ø3.5 nose opening. "
     "Rounded threads are built from standard spring primitives (no custom "
     "thread parameters), pitch 2 mm, narrower 1.3 mm round hills, wide grooves "
@@ -148,12 +149,24 @@ def validate() -> dict:
     if not close(inner_grip[0], 12.0, 0.1) or not close(inner_grip[1], 9.0, 0.1):
         raise ValueError(f"Grip cavity is not 12 x 9 (3 mm wall): {inner_grip}")
     if body.manifold.slice(70.0).num_contour() != 2:
-        raise ValueError("Slots cut through the guard instead of stopping at it")
+        raise ValueError("Slots cut through the guard instead of stopping above it")
     if body.manifold.slice(75.0).num_contour() not in (3, 4):
         raise ValueError("Three slots do not pass through the threaded stem")
-    slot_probe = mf.Manifold.cube([0.1, 0.1, 0.1], True).translate([4.0, 0.0, 75.0])
-    if mf.Manifold.batch_boolean(
-            [body.manifold, slot_probe], mf.OpType.Intersect).volume() > 1e-9:
+
+    def slot_probe(x: float, y: float, z: float) -> float:
+        probe = mf.Manifold.cube([0.1, 0.1, 0.1], True).translate([x, y, z])
+        return mf.Manifold.batch_boolean(
+            [body.manifold, probe], mf.OpType.Intersect).volume()
+
+    if slot_probe(4.0, 0.0, 71.9) <= 1e-9:
+        raise ValueError("The slot bottom reaches closer than 1 mm to the guard")
+    if slot_probe(4.0, 0.0, 72.1) > 1e-9:
+        raise ValueError("The semicircular slot bottom is blocked")
+    if slot_probe(4.0, 0.4, 72.1) <= 1e-9:
+        raise ValueError("The slot bottom is rectangular instead of semicircular")
+    if slot_probe(4.0, 0.7, 72.2) <= 1e-9:
+        raise ValueError("The semicircular slot bottom does not widen correctly")
+    if slot_probe(4.0, 0.0, 75.0) > 1e-9:
         raise ValueError("The 1.6 mm slot is blocked at the threaded stem")
 
     rim_max_r = section_radii(body.manifold, 72.0)[1]
@@ -224,7 +237,7 @@ def validate() -> dict:
         "grip": "hollow with 3 mm walls; 170 square waffle recesses on two flats, Z=9..53.8",
         "collar": "2 mm high x 2 mm radial, Ø13, directly on guard",
         "stem_and_tip": "stem Ø9, tip Ø6; central bore Ø4 through the petals",
-        "slots": "three 1.6 mm slots from guard top through collar/thread/tip",
+        "slots": "three 1.6 mm slots; R0.8 semicircular blind bottoms stop 1 mm above guard",
         "handle_volume_mm3": float(body.manifold.volume()),
         "cap_volume_mm3": float(cap.manifold.volume()),
         "cap_diameters": {"smooth": 17.0, "over_ribs": 19.0, "nose": 8.0, "nose_hole": 3.5},
