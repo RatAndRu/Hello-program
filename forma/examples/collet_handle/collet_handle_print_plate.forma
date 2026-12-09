@@ -12,9 +12,9 @@ param guard_d=22 min=20 max=24 step=0.5 label="Диаметр гарды" unit="
 param stem_d=9 min=8 max=10 step=0.5 label="Диаметр ствола после гарды" unit="мм"
 param tip_d=6 min=5 max=7 step=0.5 label="Диаметр кончика ствола" unit="мм"
 param thread_d=13 min=12 max=15 step=0.5 label="Наружный диаметр резьбы" unit="мм"
-param thread_pitch=2 min=1.5 max=2.5 step=0.1 label="Шаг резьбы (5 витков на 10 мм)" unit="мм"
+param thread_pitch=2.05 min=2.05 max=2.5 step=0.05 label="Шаг округлой резьбы (около 5 витков)" unit="мм"
 param thread_gap=0.20 min=0.15 max=0.35 step=0.05 label="Радиальный зазор над ободком" unit="мм"
-param cap_thread_d=14.4 min=14 max=15 step=0.1 label="Внутренняя резьба колпачка — сохранена" unit="мм"
+param cap_thread_d=14.4 min=14 max=15 step=0.1 label="База внутренней резьбы колпачка — сохранить" unit="мм"
 param slot_w=1.6 min=1.2 max=2 step=0.1 label="Ширина прорезей лепестков" unit="мм"
 param cap_smooth_d=17 min=16 max=18 step=0.5 label="Диаметр колпачка без рифления" unit="мм"
 param cap_rib_d=19 min=18 max=20 step=0.5 label="Диаметр колпачка по рифлению" unit="мм"
@@ -31,8 +31,9 @@ stem_r = derive stem_d / 2
 rim_r = derive stem_r + rim_w
 thread_r = derive thread_d / 2
 tip_r = derive tip_d / 2
-cap_major_r = derive cap_thread_d / 2
-cap_minor_r = derive cap_major_r - 1
+cap_major_r = derive cap_thread_d / 2 + 0.05
+cap_minor_r = derive cap_thread_d / 2 - 1 + 0.1
+cap_spring_d = derive 2 * (cap_major_r - 1)
 cap_entry_r = derive rim_r + thread_gap
 cap_smooth_r = derive cap_smooth_d / 2
 cap_rib_r = derive cap_rib_d / 2
@@ -52,9 +53,13 @@ cap_thread_depth = derive 1.0
 ствол_заготовка = lathe points=[[0,z_guard+4.5],[4.3,z_guard+4.5],[stem_r,z_stem],[stem_r,z_thread_start],[thread_r-1,z_thread_start],[thread_r-1,z_thread_end],[tip_r,z_tip],[0,z_tip]] segments=96
 ободок = cylinder radius=rim_r height=rim_h at=[0,0,z_stem] round=0.3 segments=96
 
-# Закруглённый профиль: плавные переходы к канавкам, без острых рёбер.
-резьба_ствол_местная = thread diameter=thread_d length=thread_l pitch=thread_pitch depth=1.0 right=true rounded=true
-резьба_ствол = translate [резьба_ствол_местная] offset=[0,0,z_thread_start]
+# Закруглённая винтовая канавка: стандартная пружина с круглой проволокой
+# Ø2 на среднем диаметре Ø11 даёт наружный Ø13 и плавные касательные к
+# сердечнику Ø11. Обрезка оставляет ровно 10 мм резьбы. Никаких новых
+# параметров команды thread — файл открывается и в прежней версии Forma.
+резьба_ствол_виток_сырец = spring diameter=thread_d-2 wire=2 turns=thread_l/thread_pitch pitch=thread_pitch right=true at=[0,0,z_thread_start]
+резьба_ствол_зона = box size=[20,20,thread_l] at=[0,0,z_thread_start]
+резьба_ствол = intersect [резьба_ствол_виток_сырец,резьба_ствол_зона]
 
 # 4. Три прорези шириной 1,6 мм, 120°. Они начинаются на верхней плоскости
 # гарды и проходят через ободок, резьбовой ствол и кончик.
@@ -250,15 +255,17 @@ cap_thread_depth = derive 1.0
 
 # Первые 2 мм — местная расточка под ободок Ø13 (зазор 0,2 мм радиально),
 # она не уменьшает внутренний радиус. Далее с Z=2 до Z=12 сохранена
-# прежняя внутренняя резьба Ø14,4/Ø12,4. Конус ниже — прежний.
+# прежняя внутренняя резьба не меньше Ø14,4/Ø12,4. Конус ниже — прежний.
 колпачок_канал = lathe points=[[0,-0.3],[cap_entry_r,-0.3],[cap_entry_r,rim_h],[cap_minor_r,rim_h],[cap_minor_r,rim_h+thread_l],[cap_major_r+0.1,rim_h+thread_l],[3.1,24],[cap_nose_hole_r,26],[0,26.3]] segments=96
 колпачок_с_каналом = difference [колпачок_заготовка,колпачок_канал]
 
 # Внутренняя резьба со скруглёнными переходами, с Z=2 до Z=12.
-# Кольцевую заготовку резьбы вычитаем из цилиндра: получается резец
-# (отверстие + винтовые канавки), а не тонкая перегородка внутри колпачка.
-колпачок_резьба_резец_местный = thread diameter=cap_thread_d length=thread_l pitch=thread_pitch depth=cap_thread_depth internal=true cutter=true right=true rounded=true
-колпачок_резьба_резец = translate [колпачок_резьба_резец_местный] offset=[0,0,rim_h]
+# Пружина-резец Ø12,5 по оси проволоки Ø2 вырезает канавку Ø14,5; полость
+# Ø12,6 и небольшой припуск на фасетки гарантируют, что старый внутренний
+# радиус Ø14,4/Ø12,4 нигде не уменьшен. Это стандартные операции Forma.
+колпачок_резьба_виток_сырец = spring diameter=cap_spring_d wire=2 turns=thread_l/thread_pitch pitch=thread_pitch right=true at=[0,0,rim_h]
+колпачок_резьба_зона = box size=[20,20,thread_l] at=[0,0,rim_h]
+колпачок_резьба_резец = intersect [колпачок_резьба_виток_сырец,колпачок_резьба_зона]
 колпачок_резьба = difference [колпачок_с_каналом,колпачок_резьба_резец]
 
 # 16 продольных рёбер шириной 2 мм. Наружные Ø17/Ø19 задают выступ

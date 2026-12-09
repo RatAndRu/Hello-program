@@ -37,10 +37,12 @@ DESCRIPTION = (
     "stem Ø9, rounded-flank custom thread Ø13, tip Ø6, three 1.6 mm slots and "
     "a Ø4 mm central bore through the petals. 94 mm body. 26 mm cap with "
     "Ø17 smooth body, Ø19 over ribs, Ø8 nose and Ø3.5 nose opening. "
-    "Cap internal Ø14.4 thread and its cone are preserved, not shrunk to the "
-    "smaller stem: the resulting radial thread clearance is 0.70 mm and the "
+    "Rounded threads are built from standard spring primitives (no custom "
+    "thread parameters), pitch 2.05 mm. The cap's previous internal thread "
+    "envelope and cone are not shrunk to the smaller stem: effective internal "
+    "thread is about Ø14.5/Ø12.5, radial clearance is about 0.75 mm and the "
     "cone no longer touches the tip. The entry is relieved to clear the collar. "
-    "Cap wall is 1.3 mm above thread grooves and 2.25 mm at the nose. "
+    "Cap wall is about 1.25 mm above thread grooves and 2.25 mm at the nose. "
     "Thread fit, clamping, strength, supports and retention are unverified. "
     "No G-code or printer profile."
 )
@@ -157,7 +159,7 @@ def validate() -> dict:
         radii = [math.hypot(p[0], p[1]) for p in points]
         cap_inner_radii.append((min(radii), max(radii)))
     cap_inner_radii.sort()
-    if cap_inner_radii[0][0] < 6.19 or cap_inner_radii[0][1] < 7.19:
+    if cap_inner_radii[0][0] < 6.20 or cap_inner_radii[0][1] < 7.20:
         raise ValueError(f"Cap internal thread was reduced below Ø14.4: {cap_inner_radii}")
     if cap.manifold.slice(78.0).num_contour() != 2:
         raise ValueError("Cap internal thread is not one clean threaded wall")
@@ -196,10 +198,10 @@ def validate() -> dict:
         "handle_volume_mm3": float(body.manifold.volume()),
         "cap_volume_mm3": float(cap.manifold.volume()),
         "cap_diameters": {"smooth": 17.0, "over_ribs": 19.0, "nose": 8.0, "nose_hole": 3.5},
-        "cap_wall_note": "1.3 mm above thread grooves; 2.3 mm under ribs; 2.25 mm nose",
+        "cap_wall_note": "about 1.25 mm above thread grooves; 2.25 mm under ribs; 2.25 mm nose",
         "assembly_interference_mm3": float(overlap),
-        "thread": "rounded flanks, right hand, Ø13, pitch 2 mm, 5 turns",
-        "cap_fit": "cap thread kept Ø14.4/Ø12.4; 0.70 mm radial clearance over Ø13 stem",
+        "thread": "rounded wire on spring primitive, right hand, Ø13, pitch 2.05 mm, 4.88 turns",
+        "cap_fit": "internal envelope not reduced; effective about Ø14.5/Ø12.5, 0.75 mm radial clearance",
         "cap_cone": "preserved; no contact or preload with the reduced Ø6 tip",
         "collar_entry_clearance_mm": 0.20,
         "print": "two separate solids, upright on Z=0, PETG; no slicer profile",

@@ -148,27 +148,31 @@ class ColletHandleTest(unittest.TestCase):
     def test_cap_internal_radius_is_not_reduced(self):
         self.assertEqual(self.cap.slice(78.0).num_contour(), 2)
         inner = self.radii(self.cap, 78.0)[0]
-        self.assertGreater(inner[0], 6.19)  # preserved Ø12.4 root
-        self.assertGreater(inner[1], 7.19)  # preserved Ø14.4 crest
+        self.assertGreater(inner[0], 6.20)  # not below the old Ø12.4 root
+        self.assertGreater(inner[1], 7.20)  # not below the old Ø14.4 crest
         text = maker.ASSEMBLY.read_text(encoding="utf-8")
         self.assertIn("param cap_thread_d=14.4 ", text)
         self.assertIn("колпачок_канал", text)
         self.assertIn("[3.1,24]", text)
         self.assertIn("[cap_nose_hole_r,26]", text)
 
-    def test_both_threads_use_rounded_transitions(self):
+    def test_both_threads_use_portable_rounded_spring_profiles(self):
         text = maker.ASSEMBLY.read_text(encoding="utf-8")
-        self.assertIn("резьба_ствол_местная = thread", text)
-        self.assertIn("колпачок_резьба_резец_местный = thread", text)
+        # Do not require runtime extensions unavailable in older Forma builds.
+        self.assertNotIn("= thread", text)
+        self.assertNotIn("rounded=", text)
+        self.assertNotIn("cutter=", text)
         male = next(line for line in text.splitlines()
-                    if line.startswith("резьба_ствол_местная ="))
+                    if line.startswith("резьба_ствол_виток_сырец = spring"))
         female = next(line for line in text.splitlines()
-                      if line.startswith("колпачок_резьба_резец_местный ="))
-        self.assertIn("right=true", male)
-        self.assertIn("rounded=true", male)
-        self.assertIn("internal=true", female)
-        self.assertIn("cutter=true", female)
-        self.assertIn("rounded=true", female)
+                      if line.startswith("колпачок_резьба_виток_сырец = spring"))
+        for line in (male, female):
+            self.assertIn("wire=2", line)
+            self.assertIn("turns=thread_l/thread_pitch", line)
+            self.assertIn("pitch=thread_pitch", line)
+            self.assertIn("right=true", line)
+        self.assertIn("резьба_ствол = intersect", text)
+        self.assertIn("колпачок_резьба = difference", text)
 
     def test_preserved_cap_clearance_has_no_collision_but_preload_is_unverified(self):
         overlap = mf.Manifold.batch_boolean(
