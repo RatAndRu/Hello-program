@@ -29,15 +29,15 @@
   "rear_base": "closed, 3 mm; no through-hole",
   "slots": "three 2 mm slots from guard top through threaded stem",
   "handle_volume_mm3": 10814.438275218217,
-  "cap_volume_mm3": 2829.631039628808,
+  "cap_volume_mm3": 2841.079741680861,
   "cap_diameters": {
     "smooth": 17.0,
     "over_ribs": 19.0,
     "nose": 8.0,
-    "nose_hole": 5.0
+    "nose_hole": 3.5
   },
-  "cap_wall_note": "1.3 mm above thread grooves; 3.3 mm under ribs; 1.5 mm nose",
-  "assembly_interference_mm3": 0.66222724882261,
+  "cap_wall_note": "1.3 mm above thread grooves; 3.3 mm under ribs; 2.25 mm nose",
+  "assembly_interference_mm3": 0.6622272488226009,
   "thread": "custom right hand, pitch 2 mm, 5 turns, radial gap 0.20 mm",
   "cap_priority": "external Ø17/Ø19 and Ø8 nose override earlier 3/5 mm wall request",
   "print": "two separate solids, upright on Z=0, PETG; no slicer profile"

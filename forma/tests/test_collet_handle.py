@@ -82,7 +82,7 @@ class ColletHandleTest(unittest.TestCase):
         outer, inner = self.section_dims(
             self.plate["на_столе_колпачок"].manifold, 25.9)
         self.assertAlmostEqual(outer[0], 8.0, delta=0.15)
-        self.assertAlmostEqual(inner[0], 5.0, delta=0.15)
+        self.assertAlmostEqual(inner[0], 3.5, delta=0.15)
 
     def test_print_plate_is_upright_and_separate(self):
         self.assertEqual(set(self.plate), {"на_столе_ручка", "на_столе_колпачок"})

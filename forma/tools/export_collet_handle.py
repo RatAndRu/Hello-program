@@ -35,11 +35,11 @@ DESCRIPTION = (
     "94 mm body; 26 mm cap; cap Ø17 smooth, Ø19 over ribs and Ø8 nose. "
     "Right-hand custom thread pitch 2 mm with 0.20 mm radial assembly clearance. "
     "Cap external dimensions now take priority over the earlier 3/5 mm wall request: "
-    "wall above internal thread grooves is 1.3 mm and nose wall is 1.5 mm. "
+    "wall above internal thread grooves is 1.3 mm and nose wall is 2.25 mm. "
     "Ribs are 1 mm radial (2 mm on diameter), as required by Ø17/Ø19. "
     "Only about 0.66 mm^3 cone-tip interference is intentional; thread fit, "
     "elastic clamping, strength, supports and actual retention are unverified. "
-    "1/4-inch 6.35 mm bits do not fit the Ø5 mm nose. No G-code or printer profile."
+    "1/4-inch 6.35 mm bits do not fit the Ø3.5 mm nose. No G-code or printer profile."
 )
 
 
@@ -132,8 +132,8 @@ def validate() -> dict:
         ys = [p[1] for p in polygon]
         nose_dims.append((max(xs) - min(xs), max(ys) - min(ys)))
     nose_dims.sort(reverse=True)
-    if not close(nose_dims[0][0], 8.0, 0.15) or not close(nose_dims[1][0], 5.0, 0.15):
-        raise ValueError(f"Cap nose is not Ø8 outside / Ø5 inside: {nose_dims}")
+    if not close(nose_dims[0][0], 8.0, 0.15) or not close(nose_dims[1][0], 3.5, 0.15):
+        raise ValueError(f"Cap nose is not Ø8 outside / Ø3.5 inside: {nose_dims}")
 
     report = {
         "units": "mm",
@@ -147,8 +147,8 @@ def validate() -> dict:
         "slots": "three 2 mm slots from guard top through threaded stem",
         "handle_volume_mm3": float(body.manifold.volume()),
         "cap_volume_mm3": float(cap.manifold.volume()),
-        "cap_diameters": {"smooth": 17.0, "over_ribs": 19.0, "nose": 8.0, "nose_hole": 5.0},
-        "cap_wall_note": "1.3 mm above thread grooves; 3.3 mm under ribs; 1.5 mm nose",
+        "cap_diameters": {"smooth": 17.0, "over_ribs": 19.0, "nose": 8.0, "nose_hole": 3.5},
+        "cap_wall_note": "1.3 mm above thread grooves; 3.3 mm under ribs; 2.25 mm nose",
         "assembly_interference_mm3": float(overlap),
         "thread": "custom right hand, pitch 2 mm, 5 turns, radial gap 0.20 mm",
         "cap_priority": "external Ø17/Ø19 and Ø8 nose override earlier 3/5 mm wall request",

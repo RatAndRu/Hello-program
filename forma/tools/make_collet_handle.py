@@ -89,7 +89,7 @@ param thread_gap=0.20 min=0.15 max=0.35 step=0.05 label="Радиальный з
 param cap_smooth_d=17 min=16 max=18 step=0.5 label="Диаметр колпачка без рифления" unit="мм"
 param cap_rib_d=19 min=18 max=20 step=0.5 label="Диаметр колпачка по рифлению" unit="мм"
 param cap_nose_d=8 min=7 max=9 step=0.5 label="Наружный диаметр кончика колпачка" unit="мм"
-param cap_nose_hole_d=5 min=4 max=6 step=0.5 label="Отверстие кончика колпачка" unit="мм"
+param cap_nose_hole_d=3.5 min=3 max=6 step=0.5 label="Отверстие кончика колпачка" unit="мм"
 
 z_guard = derive grip_l
 z_stem = derive grip_l + guard_h
@@ -146,7 +146,8 @@ cap_thread_depth = derive 1.0
 
 # Внутренний обжимной конус. В собранном положении он касается лепестков
 # у самого кончика; радиальное обжатие около 0,1 мм — упругий расчёт не выполнен.
-колпачок_канал = lathe points=[[0,-0.3],[cap_minor_r,-0.3],[cap_minor_r,thread_l],[cap_major_r+0.1,thread_l],[cap_nose_hole_r,26],[0,26.3]] segments=96
+# Конус до Z=24 оставлен прежним: меняется только отверстие на самом кончике.
+колпачок_канал = lathe points=[[0,-0.3],[cap_minor_r,-0.3],[cap_minor_r,thread_l],[cap_major_r+0.1,thread_l],[3.1,24],[cap_nose_hole_r,26],[0,26.3]] segments=96
 колпачок_с_каналом = difference [колпачок_заготовка,колпачок_канал]
 
 # Внутренняя резьба: Ø14,4 по вершинам при зазоре 0,2; Ø12,4 по впадинам.
