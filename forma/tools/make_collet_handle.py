@@ -78,11 +78,13 @@ def outer_y(z: float, x: float) -> float:
 
 
 def waffle_geometry() -> tuple[str, list[str]]:
-    """Two flat faces: a 5 x 17 square lattice of shallow spherical pockets.
+    """Two flat faces: a 5 x 17 grid of square recessed waffle cells.
 
-    Z starts at 9 mm, leaving the circular base and the lower grip smooth.
-    Each sphere center follows the actual outer surface, so the recess depth
-    stays about 0.8 mm instead of cutting through near the narrower sections.
+    Each pocket is a real 2 x 2 mm rectangular recess, not a circular dimple.
+    Neighbouring pockets leave 0.8 mm raised ridges, making an actual square
+    waffle lattice. Z starts at 9 mm so the circular base stays smooth. Each
+    box follows the local outer surface and cuts about 0.8 mm into it; the
+    3 mm grip wall remains intact.
     """
     lines: list[str] = []
     names: list[str] = []
@@ -95,9 +97,10 @@ def waffle_geometry() -> tuple[str, list[str]]:
                 index += 1
                 name = f"вафля_{index}"
                 names.append(name)
-                y = sign * (surface + 0.55)
+                y = sign * surface
                 lines.append(
-                    f"{name} = sphere radius=1.35 at=[{f(x)},{f(y)},{f(z)}]"
+                    f"{name} = box size=[2,1.6,2] "
+                    f"at=[{f(x)},{f(y)},{f(z - 1.0)}]"
                 )
         z += 2.8
     return "\n".join(lines), names
@@ -134,7 +137,8 @@ param guard_d=22 min=20 max=24 step=0.5 label="Диаметр гарды" unit="
 param stem_d=9 min=8 max=10 step=0.5 label="Диаметр ствола после гарды" unit="мм"
 param tip_d=6 min=5 max=7 step=0.5 label="Диаметр кончика ствола" unit="мм"
 param thread_d=13 min=12 max=15 step=0.5 label="Наружный диаметр резьбы" unit="мм"
-param thread_pitch=2.05 min=2.05 max=2.5 step=0.05 label="Шаг округлой резьбы (около 5 витков)" unit="мм"
+param thread_pitch=3.0 min=2.9 max=4 step=0.1 label="Шаг широкой округлой резьбы" unit="мм"
+param thread_wire=2.8 min=2.1 max=2.8 step=0.1 label="Ширина округлого витка" unit="мм"
 param thread_gap=0.20 min=0.15 max=0.35 step=0.05 label="Радиальный зазор над ободком" unit="мм"
 param cap_thread_d=14.4 min=14 max=15 step=0.1 label="База внутренней резьбы колпачка — сохранить" unit="мм"
 param slot_w=1.6 min=1.2 max=2 step=0.1 label="Ширина прорезей лепестков" unit="мм"
@@ -153,9 +157,9 @@ stem_r = derive stem_d / 2
 rim_r = derive stem_r + rim_w
 thread_r = derive thread_d / 2
 tip_r = derive tip_d / 2
-cap_major_r = derive cap_thread_d / 2 + 0.05
+cap_major_r = derive cap_thread_d / 2 + 0.10
 cap_minor_r = derive cap_thread_d / 2 - 1 + 0.1
-cap_spring_d = derive 2 * (cap_major_r - 1)
+cap_spring_d = derive 2 * (cap_major_r - thread_wire / 2)
 cap_entry_r = derive rim_r + thread_gap
 cap_smooth_r = derive cap_smooth_d / 2
 cap_rib_r = derive cap_rib_d / 2
@@ -176,10 +180,11 @@ cap_thread_depth = derive 1.0
 ободок = cylinder radius=rim_r height=rim_h at=[0,0,z_stem] round=0.3 segments=96
 
 # Закруглённая винтовая канавка: стандартная пружина с круглой проволокой
-# Ø2 на среднем диаметре Ø11 даёт наружный Ø13 и плавные касательные к
-# сердечнику Ø11. Обрезка оставляет ровно 10 мм резьбы. Никаких новых
-# параметров команды thread — файл открывается и в прежней версии Forma.
-резьба_ствол_виток_сырец = spring diameter=thread_d-2 wire=2 turns=thread_l/thread_pitch pitch=thread_pitch right=true at=[0,0,z_thread_start]
+# Ø2,8 на среднем диаметре Ø10,15 даёт наружный Ø12,95. Запас 0,05 мм
+# на фасетки винтовой трубы гарантирует, что фактический максимум не выйдет
+# за Ø13. Широкий виток плавно переходит к сердечнику Ø11.
+# Обрезка оставляет ровно 10 мм резьбы. Никаких новых параметров thread.
+резьба_ствол_виток_сырец = spring diameter=thread_d-thread_wire-0.05 wire=thread_wire turns=thread_l/thread_pitch pitch=thread_pitch right=true at=[0,0,z_thread_start]
 резьба_ствол_зона = box size=[20,20,thread_l] at=[0,0,z_thread_start]
 резьба_ствол = intersect [резьба_ствол_виток_сырец,резьба_ствол_зона]
 
@@ -194,7 +199,8 @@ cap_thread_depth = derive 1.0
 канал_ствола = lathe points=[[0,grip_l*0.97],[2,grip_l*0.97],[2,z_tip],[0,z_tip+0.3]] segments=96
 полость_резец = union [полость_рукоятки,канал_ствола]
 
-# 6. Вафельные углубления только на двух плоских гранях; основание гладкое.
+# 6. Квадратная вафельная решётка только на двух плоских гранях;
+# основание гладкое. Это прямоугольные лунки, а не круглые сферические.
 {waffle}
 
 ручка_сырец = union [рукоятка_заготовка,гарда_заготовка,ствол_заготовка,ободок,резьба_ствол]
@@ -213,10 +219,10 @@ cap_thread_depth = derive 1.0
 колпачок_с_каналом = difference [колпачок_заготовка,колпачок_канал]
 
 # Внутренняя резьба со скруглёнными переходами, с Z=2 до Z=12.
-# Пружина-резец Ø12,5 по оси проволоки Ø2 вырезает канавку Ø14,5; полость
+# Пружина-резец шириной Ø2,8 вырезает широкую канавку около Ø14,6; полость
 # Ø12,6 и небольшой припуск на фасетки гарантируют, что старый внутренний
 # радиус Ø14,4/Ø12,4 нигде не уменьшен. Это стандартные операции Forma.
-колпачок_резьба_виток_сырец = spring diameter=cap_spring_d wire=2 turns=thread_l/thread_pitch pitch=thread_pitch right=true at=[0,0,rim_h]
+колпачок_резьба_виток_сырец = spring diameter=cap_spring_d wire=thread_wire turns=thread_l/thread_pitch pitch=thread_pitch right=true at=[0,0,rim_h]
 колпачок_резьба_зона = box size=[20,20,thread_l] at=[0,0,rim_h]
 колпачок_резьба_резец = intersect [колпачок_резьба_виток_сырец,колпачок_резьба_зона]
 колпачок_резьба = difference [колпачок_с_каналом,колпачок_резьба_резец]
@@ -235,7 +241,7 @@ color колпачок #5c7889 material=plastic rough=0.42
 def assembly_content() -> str:
     return common_geometry() + '''
 # Сборка в рабочем положении: торец колпачка упирается в плоскость гарды.
-# Небольшое внедрение обжимного конуса обозначает требуемый упругий натяг.
+# Внутренний радиус колпачка сохранён, поэтому преднатяг конуса отсутствует.
 # Для печати используйте отдельную раскладку, а не этот сборочный вид.
 колпачок_сборка = translate [колпачок] offset=[0,0,z_stem]
 '''

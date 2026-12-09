@@ -103,7 +103,6 @@ class ColletHandleTest(unittest.TestCase):
 
     def test_root_collar_is_2_by_2_and_thread_is_above_it(self):
         self.assertAlmostEqual(max(r[1] for r in self.radii(self.body, 72.0)), 6.5, delta=0.02)
-        self.assertAlmostEqual(max(r[1] for r in self.radii(self.body, 78.0)), 6.5, delta=0.02)
         text = maker.ASSEMBLY.read_text(encoding="utf-8")
         self.assertIn("param rim_h=2 ", text)
         self.assertIn("param rim_w=2 ", text)
@@ -111,8 +110,13 @@ class ColletHandleTest(unittest.TestCase):
         self.assertIn("at=[0,0,z_stem]", text)
 
     def test_reduced_stem_and_four_millimeter_petal_bore(self):
-        self.assertAlmostEqual(max(r[1] for r in self.radii(self.body, 78.0)) * 2, 13.0, delta=0.05)
         self.assertAlmostEqual(max(r[1] for r in self.radii(self.body, 93.9)) * 2, 6.0, delta=0.05)
+        measured = 0.0
+        for index in range(101):
+            z = 73.0 + 10.0 * index / 100.0
+            measured = max(measured, max(r[1] for r in self.radii(self.body, z)))
+        self.assertLessEqual(2 * measured, 13.0)
+        self.assertGreater(2 * measured, 12.9)
         polygons = list(self.body.slice(78.0).to_polygons())
         for angle in (30, 60, 90):
             a = math.radians(angle)
@@ -123,7 +127,8 @@ class ColletHandleTest(unittest.TestCase):
 
     def test_waffle_recesses_are_on_flats_but_not_base(self):
         lines = maker.common_geometry().splitlines()
-        self.assertEqual(sum(" = sphere radius=1.35 at=" in line for line in lines), 170)
+        self.assertEqual(sum(" = box size=[2,1.6,2] at=" in line for line in lines), 170)
+        self.assertFalse(any(" = sphere radius=1.35 at=" in line for line in lines))
         for z in (28.6, 31.4):
             surface = maker.outer_y(z, 0.0)
             polygons = list(self.body.slice(z).to_polygons())
@@ -133,6 +138,24 @@ class ColletHandleTest(unittest.TestCase):
         surface = maker.outer_y(2.0, 0.0)
         self.assertTrue(inside_polygons(base, 0.0, surface - 0.3))
         self.assertFalse(inside_polygons(base, 0.0, surface + 0.1))
+
+        # A square corner and the straight 2 mm sides prove this is a waffle
+        # lattice, not a field of circular dimples.
+        z = 28.6
+        for dx, dz, expected in (
+                (0.9, 0.0, 0.0),
+                (0.9, 0.9, 0.0),
+                (0.95, 0.95, 0.0),
+                (1.1, 0.0, 0.000512),
+                (1.2, 0.0, 0.000512),
+                (0.0, 1.2, 0.000512),
+                (1.05, 1.05, 0.000512)):
+            y = maker.outer_y(z + dz, dx) - 0.2
+            probe = mf.Manifold.cube([0.08, 0.08, 0.08], True).translate(
+                [dx, y, z + dz])
+            volume = mf.Manifold.batch_boolean(
+                [self.body, probe], mf.OpType.Intersect).volume()
+            self.assertAlmostEqual(volume, expected, delta=1e-6)
 
     def test_cap_external_dimensions_and_nose(self):
         box = self.cap.bounding_box()
@@ -167,10 +190,12 @@ class ColletHandleTest(unittest.TestCase):
         female = next(line for line in text.splitlines()
                       if line.startswith("колпачок_резьба_виток_сырец = spring"))
         for line in (male, female):
-            self.assertIn("wire=2", line)
+            self.assertIn("wire=thread_wire", line)
             self.assertIn("turns=thread_l/thread_pitch", line)
             self.assertIn("pitch=thread_pitch", line)
             self.assertIn("right=true", line)
+        self.assertIn("param thread_pitch=3.0 ", text)
+        self.assertIn("param thread_wire=2.8 ", text)
         self.assertIn("резьба_ствол = intersect", text)
         self.assertIn("колпачок_резьба = difference", text)
 
