@@ -194,8 +194,9 @@ class ColletHandleTest(unittest.TestCase):
             self.assertIn("turns=thread_l/thread_pitch", line)
             self.assertIn("pitch=thread_pitch", line)
             self.assertIn("right=true", line)
-        self.assertIn("param thread_pitch=3.0 ", text)
-        self.assertIn("param thread_wire=2.8 ", text)
+        self.assertIn("param thread_pitch=2.0 ", text)
+        self.assertIn("param thread_wire=1.9 ", text)
+        self.assertIn("turns=thread_l/thread_pitch", text)
         self.assertIn("резьба_ствол = intersect", text)
         self.assertIn("колпачок_резьба = difference", text)
 

@@ -137,8 +137,8 @@ param guard_d=22 min=20 max=24 step=0.5 label="Диаметр гарды" unit="
 param stem_d=9 min=8 max=10 step=0.5 label="Диаметр ствола после гарды" unit="мм"
 param tip_d=6 min=5 max=7 step=0.5 label="Диаметр кончика ствола" unit="мм"
 param thread_d=13 min=12 max=15 step=0.5 label="Наружный диаметр резьбы" unit="мм"
-param thread_pitch=3.0 min=2.9 max=4 step=0.1 label="Шаг широкой округлой резьбы" unit="мм"
-param thread_wire=2.8 min=2.1 max=2.8 step=0.1 label="Ширина округлого витка" unit="мм"
+param thread_pitch=2.0 min=2.0 max=4 step=0.1 label="Шаг округлой резьбы (5 витков)" unit="мм"
+param thread_wire=1.9 min=1.5 max=1.9 step=0.05 label="Толщина округлой горки витка" unit="мм"
 param thread_gap=0.20 min=0.15 max=0.35 step=0.05 label="Радиальный зазор над ободком" unit="мм"
 param cap_thread_d=14.4 min=14 max=15 step=0.1 label="База внутренней резьбы колпачка — сохранить" unit="мм"
 param slot_w=1.6 min=1.2 max=2 step=0.1 label="Ширина прорезей лепестков" unit="мм"
@@ -180,9 +180,9 @@ cap_thread_depth = derive 1.0
 ободок = cylinder radius=rim_r height=rim_h at=[0,0,z_stem] round=0.3 segments=96
 
 # Закруглённая винтовая канавка: стандартная пружина с круглой проволокой
-# Ø2,8 на среднем диаметре Ø10,15 даёт наружный Ø12,95. Запас 0,05 мм
+# Ø1,9 на среднем диаметре Ø11,05 даёт наружный Ø12,95. Запас 0,05 мм
 # на фасетки винтовой трубы гарантирует, что фактический максимум не выйдет
-# за Ø13. Широкий виток плавно переходит к сердечнику Ø11.
+# за Ø13. Виток остаётся круглым, но теперь помещается 5 витков.
 # Обрезка оставляет ровно 10 мм резьбы. Никаких новых параметров thread.
 резьба_ствол_виток_сырец = spring diameter=thread_d-thread_wire-0.05 wire=thread_wire turns=thread_l/thread_pitch pitch=thread_pitch right=true at=[0,0,z_thread_start]
 резьба_ствол_зона = box size=[20,20,thread_l] at=[0,0,z_thread_start]
@@ -219,7 +219,7 @@ cap_thread_depth = derive 1.0
 колпачок_с_каналом = difference [колпачок_заготовка,колпачок_канал]
 
 # Внутренняя резьба со скруглёнными переходами, с Z=2 до Z=12.
-# Пружина-резец шириной Ø2,8 вырезает широкую канавку около Ø14,6; полость
+# Пружина-резец шириной Ø1,9 вырезает канавку около Ø14,6; полость
 # Ø12,6 и небольшой припуск на фасетки гарантируют, что старый внутренний
 # радиус Ø14,4/Ø12,4 нигде не уменьшен. Это стандартные операции Forma.
 колпачок_резьба_виток_сырец = spring diameter=cap_spring_d wire=thread_wire turns=thread_l/thread_pitch pitch=thread_pitch right=true at=[0,0,rim_h]
