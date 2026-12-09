@@ -33,22 +33,23 @@ DESCRIPTION = (
     "Two separate upright parts: handle rear face on bed, cap wide open end on bed. "
     "Closed 3 mm rear base; hollow grip with 3 mm walls and 170 shallow waffle "
     "square recesses on the two flat faces; the base stays smooth. A 2 mm high "
-    "by 2 mm radial collar reinforces the petal roots. Stem/thread are 1 mm "
-    "smaller: stem Ø9, wide round-flank custom thread Ø13 max, tip Ø6, three "
-    "1.6 mm slots with R0.8 semicircular blind bottoms stopping 1 mm above "
-    "the guard, plus a Ø4 mm central bore through the petals. 94 mm body. 26 mm cap with "
-    "Ø17 smooth body, Ø19 over ribs, Ø8 nose and Ø3.5 nose opening. "
-    "Rounded threads are built from standard spring primitives (no custom "
-    "thread parameters), pitch 2 mm, narrower 1.3 mm round hills, wide grooves "
-    "and exactly 5 turns. The male thread has a 1 mm tapered runout into the "
-    "stem, so its last turn is not cut off as a thin flat disk. "
-    "The cap's previous internal thread envelope is not shrunk to the smaller "
-    "stem: effective internal thread is about Ø14.6/Ø12.5 and radial clearance "
-    "is about 0.82 mm. The entry is relieved to clear the collar. The inner "
-    "cone now follows the handle cone shape but is slightly sharper: R5.5 at "
-    "the thread exit to R2.5 at the handle tip, whose radius is R3.0. This is "
-    "a deliberate 0.5 mm radial geometric interference for clamping. Cap wall "
-    "is about 1.2 mm above thread grooves and 2.25 mm at the nose. "
+    "by 2 mm radial collar is now Ø14. Stem is Ø10, the wide round-flank custom "
+    "thread is Ø14 max, and the tip is Ø7. Three 1.6 mm slots have R0.8 "
+    "semicircular blind bottoms stopping 1 mm above the guard; the central "
+    "petal bore is Ø4. 94 mm body. 26 mm cap with Ø17 smooth body, Ø19 over "
+    "ribs, Ø8 nose and Ø4.5 nose opening. "
+    "Rounded threads use standard spring primitives (no custom thread "
+    "parameters), pitch 2 mm, 1.3 mm round hills, wide grooves and exactly "
+    "5 turns. The male thread has a 1 mm tapered runout into the stem, so its "
+    "last turn is not a thin flat clipped disk. "
+    "The cap internal thread is also 1 mm larger in diameter: about "
+    "Ø15.6/Ø13.5, preserving about 0.82 mm radial clearance over the Ø14 male "
+    "thread. The entry is relieved to clear the Ø14 collar. The cap inner cone "
+    "follows the handle cone but is slightly sharper: R6.0 at the thread exit "
+    "to R3.0 at the handle tip, whose radius is R3.5. This preserves the "
+    "deliberate 0.5 mm radial geometric clamping interference. "
+    "Cap wall is about 0.7 mm above thread grooves, 1.7 mm under ribs and "
+    "1.75 mm at the nose (approximately the requested 2 mm). "
     "Thread fit, clamping, strength, supports and retention are unverified. "
     "No G-code or printer profile."
 )
@@ -172,27 +173,27 @@ def validate() -> dict:
     rim_max_r = section_radii(body.manifold, 72.0)[1]
     tip_min_r, _tip_max_r = section_radii(body.manifold, 90.0)
     tip_top_max_r = section_radii(body.manifold, 93.9)[1]
-    if not close(2 * rim_max_r, 13.0, 0.05):
-        raise ValueError(f"Petal-root collar is not Ø13: {2 * rim_max_r}")
+    if not close(2 * rim_max_r, 14.0, 0.05):
+        raise ValueError(f"Petal-root collar is not Ø14: {2 * rim_max_r}")
     measured_thread_max_r = 0.0
     for index in range(101):
         z = 73.0 + 10.0 * index / 100.0
         measured_thread_max_r = max(
             measured_thread_max_r, section_radii(body.manifold, z)[1])
     measured_thread_d = 2 * measured_thread_max_r
-    if not 12.9 <= measured_thread_d <= 13.0:
+    if not 13.9 <= measured_thread_d <= 14.0:
         raise ValueError(
-            f"Thread must approach but not exceed Ø13: measured Ø{measured_thread_d:.4f}")
+            f"Thread must approach but not exceed Ø14: measured Ø{measured_thread_d:.4f}")
     if not close(2 * tip_min_r, 4.0, 0.15):
         raise ValueError(f"Central petal bore is not Ø4: {2 * tip_min_r}")
-    if not close(2 * tip_top_max_r, 6.0, 0.15):
-        raise ValueError(f"Reduced stem tip is not Ø6: {2 * tip_top_max_r}")
+    if not close(2 * tip_top_max_r, 7.0, 0.15):
+        raise ValueError(f"Enlarged stem tip is not Ø7: {2 * tip_top_max_r}")
     cap_tip_inner_r = section_radii(cap.manifold, 93.9)[0]
     measured_tip_interference = tip_top_max_r - cap_tip_inner_r
-    if not close(cap_tip_inner_r, 2.5, 0.05) or not close(
+    if not close(cap_tip_inner_r, 3.0, 0.05) or not close(
             measured_tip_interference, 0.5, 0.05):
         raise ValueError(
-            f"Cap cone tip is not R2.5 with 0.5 mm radial interference: "
+            f"Cap cone tip is not R3.0 with 0.5 mm radial interference: "
             f"inner R{cap_tip_inner_r:.4f}, interference "
             f"{measured_tip_interference:.4f}")
     # The cap outer rim is Ø19; inspect the inner contour separately below.
@@ -202,8 +203,8 @@ def validate() -> dict:
         radii = [math.hypot(p[0], p[1]) for p in points]
         cap_inner_radii.append((min(radii), max(radii)))
     cap_inner_radii.sort()
-    if cap_inner_radii[0][0] < 6.20 or cap_inner_radii[0][1] < 7.20:
-        raise ValueError(f"Cap internal thread was reduced below Ø14.4: {cap_inner_radii}")
+    if cap_inner_radii[0][0] < 6.70 or cap_inner_radii[0][1] < 7.70:
+        raise ValueError(f"Cap internal thread was reduced below Ø15.4: {cap_inner_radii}")
     if cap.manifold.slice(78.0).num_contour() != 2:
         raise ValueError("Cap internal thread is not one clean threaded wall")
     waffle_count = sum(
@@ -222,8 +223,8 @@ def validate() -> dict:
         ys = [p[1] for p in polygon]
         nose_dims.append((max(xs) - min(xs), max(ys) - min(ys)))
     nose_dims.sort(reverse=True)
-    if not close(nose_dims[0][0], 8.0, 0.15) or not close(nose_dims[1][0], 3.5, 0.15):
-        raise ValueError(f"Cap nose is not Ø8 outside / Ø3.5 inside: {nose_dims}")
+    if not close(nose_dims[0][0], 8.0, 0.15) or not close(nose_dims[1][0], 4.5, 0.15):
+        raise ValueError(f"Cap nose is not Ø8 outside / Ø4.5 inside: {nose_dims}")
 
     report = {
         "units": "mm",
@@ -235,19 +236,19 @@ def validate() -> dict:
         "grip_cavity_central_section": [inner_grip[0], inner_grip[1]],
         "rear_base": "closed, 3 mm; no through-hole",
         "grip": "hollow with 3 mm walls; 170 square waffle recesses on two flats, Z=9..53.8",
-        "collar": "2 mm high x 2 mm radial, Ø13, directly on guard",
-        "stem_and_tip": "stem Ø9, tip Ø6; central bore Ø4 through the petals",
+        "collar": "2 mm high x 2 mm radial, Ø14, directly on guard",
+        "stem_and_tip": "stem Ø10, tip Ø7; central bore Ø4 through the petals",
         "slots": "three 1.6 mm slots; R0.8 semicircular blind bottoms stop 1 mm above guard",
         "handle_volume_mm3": float(body.manifold.volume()),
         "cap_volume_mm3": float(cap.manifold.volume()),
-        "cap_diameters": {"smooth": 17.0, "over_ribs": 19.0, "nose": 8.0, "nose_hole": 3.5},
-        "cap_wall_note": "about 1.2 mm above thread grooves; 2.2 mm under ribs; 2.25 mm nose",
+        "cap_diameters": {"smooth": 17.0, "over_ribs": 19.0, "nose": 8.0, "nose_hole": 4.5},
+        "cap_wall_note": "about 0.7 mm above thread grooves; 1.7 mm under ribs; 1.75 mm nose",
         "assembly_interference_mm3": float(overlap),
-        "thread": "round wire, right hand, Ø13 max, pitch 2 mm, 5 turns, hill 1.3 mm, groove about 0.85 mm",
+        "thread": "round wire, right hand, Ø14 max, pitch 2 mm, 5 turns, hill 1.3 mm, groove about 0.85 mm",
         "thread_measured_max_diameter_mm": float(2 * measured_thread_max_r),
-        "thread_top_runout": "1 mm tapered runout into the stem; no flat clipped end turn",
-        "cap_fit": "internal thread not reduced; effective about Ø14.6/Ø12.5, 0.82 mm radial clearance",
-        "cap_cone": "sharper than handle cone: R5.5 at thread exit to R2.5 at handle tip; handle tip R3.0",
+        "thread_top_runout": "1 mm tapered runout into the Ø12 thread root; no flat clipped end turn",
+        "cap_fit": "internal thread +1 mm in diameter; effective about Ø15.6/Ø13.5, 0.82 mm radial clearance",
+        "cap_cone": "sharper than handle cone: R6.0 at thread exit to R3.0 at handle tip; handle tip R3.5",
         "cap_cone_tip_radius_mm": float(cap_tip_inner_r),
         "handle_cone_tip_radius_mm": float(tip_top_max_r),
         "cap_cone_radial_interference_mm": float(measured_tip_interference),

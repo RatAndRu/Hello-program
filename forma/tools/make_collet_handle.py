@@ -3,11 +3,12 @@
 
 Current customer-directed design: closed 3 mm rear base, hollow grip with
 3 mm walls and waffle recesses on the two flat faces (the base stays smooth),
-2 x 2 mm petal-root collar, Ø1 mm smaller stem/thread, 1.6 mm slots, rounded
-thread flanks and a Ø4 mm central bore through the petals.  The cap keeps its
-Ø17/Ø19 body and Ø8 nose; its thread is reduced to match the smaller stem.
-The cap's inner cone follows the handle cone but is 0.5 mm smaller in radius
-at the handle tip, giving a deliberate geometric clamping interference.
+2 x 2 mm petal-root collar, 1.6 mm slots, rounded thread flanks and a Ø4 mm
+central bore through the petals. The protruding stem, Ø14 thread, cone and
+cap internal diameters are 1 mm larger than the previous iteration. The cap
+keeps its Ø17/Ø19 body and Ø8 nose; its nose opening is Ø4.5, leaving a
+1.75 mm wall. The cap's inner cone follows the handle cone but is 0.5 mm
+smaller in radius at the handle tip, giving deliberate geometric clamping.
 The model is an unprinted PETG prototype.
 """
 from __future__ import annotations
@@ -135,21 +136,21 @@ param rim_w=2 min=1 max=3 step=0.5 label="Радиальная ширина ус
 param thread_l=10 min=8 max=12 step=0.5 label="Длина наружной резьбы" unit="мм"
 param tip_l=11 min=9 max=13 step=0.5 label="Кончик после резьбы (суммарно 94)" unit="мм"
 param guard_d=22 min=20 max=24 step=0.5 label="Диаметр гарды" unit="мм"
-param stem_d=9 min=8 max=10 step=0.5 label="Диаметр ствола после гарды" unit="мм"
-param tip_d=6 min=5 max=7 step=0.5 label="Диаметр кончика ствола" unit="мм"
-param thread_d=13 min=12 max=15 step=0.5 label="Наружный диаметр резьбы" unit="мм"
+param stem_d=10 min=8 max=11 step=0.5 label="Диаметр ствола после гарды (+1 мм)" unit="мм"
+param tip_d=7 min=5 max=8 step=0.5 label="Диаметр кончика ствола (+1 мм)" unit="мм"
+param thread_d=14 min=12 max=15 step=0.5 label="Наружный диаметр резьбы (+1 мм)" unit="мм"
 param thread_pitch=2.0 min=2.0 max=4 step=0.1 label="Шаг округлой резьбы (5 витков)" unit="мм"
 param thread_wire=1.3 min=1.0 max=1.3 step=0.05 label="Толщина округлой горки витка" unit="мм"
 param thread_gap=0.20 min=0.15 max=0.35 step=0.05 label="Радиальный зазор над ободком" unit="мм"
 param thread_runout=1.0 min=0.5 max=2.0 step=0.1 label="Длина плавного схода последнего витка" unit="мм"
-param cap_thread_d=14.4 min=14 max=15 step=0.1 label="База внутренней резьбы колпачка — сохранить" unit="мм"
+param cap_thread_d=15.4 min=14 max=16 step=0.1 label="База внутренней резьбы колпачка (+1 мм)" unit="мм"
 param cap_cone_pinch=0.5 min=0.2 max=0.8 step=0.1 label="Насколько радиус внутреннего конуса меньше у кончика ручки" unit="мм"
 param slot_w=1.6 min=1.2 max=2 step=0.1 label="Ширина прорезей лепестков" unit="мм"
 param slot_guard_gap=1.0 min=0.5 max=2 step=0.1 label="Недоход полукруглого дна щели до гарды" unit="мм"
 param cap_smooth_d=17 min=16 max=18 step=0.5 label="Диаметр колпачка без рифления" unit="мм"
 param cap_rib_d=19 min=18 max=20 step=0.5 label="Диаметр колпачка по рифлению" unit="мм"
 param cap_nose_d=8 min=7 max=9 step=0.5 label="Наружный диаметр кончика колпачка" unit="мм"
-param cap_nose_hole_d=3.5 min=3 max=6 step=0.5 label="Отверстие кончика колпачка" unit="мм"
+param cap_nose_hole_d=4.5 min=3 max=6 step=0.5 label="Отверстие кончика колпачка (+1 мм)" unit="мм"
 
 z_guard = derive grip_l
 z_stem = derive grip_l + guard_h
@@ -184,7 +185,7 @@ slot_round_center_z = derive slot_bottom_z + slot_round_r
 # 2. Гарда-чаша: плоская верхняя опорная плоскость, округлый наружный край.
 гарда_заготовка = lathe points=[[0,z_guard-0.7],[4.8,z_guard-0.7],[5.8,z_guard+0.2],[8.4,z_guard+1.5],[10.4,z_guard+3.2],[guard_r,z_guard+4.4],[guard_r,z_guard+5.0],[guard_r-0.5,z_guard+5.7],[guard_r-1.0,z_guard+guard_h],[5.0,z_guard+guard_h],[0,z_guard+guard_h]] segments=96 fillet=0.55 fillet_steps=6
 
-# 3. Ствол после гарды: Ø9, кончик Ø6. Усиление у гарды 2 мм высотой
+# 3. Ствол после гарды: Ø10, кончик Ø7. Усиление у гарды 2 мм высотой
 # и 2 мм радиально; резьба начинается только после него.
 ствол_заготовка = lathe points=[[0,z_guard+4.5],[4.3,z_guard+4.5],[stem_r,z_stem],[stem_r,z_thread_start],[thread_root_r,z_thread_start],[thread_root_r,z_thread_end],[tip_r,z_tip],[0,z_tip]] segments=96
 ободок = cylinder radius=rim_r height=rim_h at=[0,0,z_stem] round=0.3 segments=96
@@ -192,11 +193,11 @@ slot_round_center_z = derive slot_bottom_z + slot_round_r
 # Закруглённая винтовая канавка: стандартная пружина с круглой проволокой
 # Ø1,3 на среднем диаметре Ø11,65 даёт наружный Ø12,95. Запас 0,05 мм
 # на фасетки винтовой трубы гарантирует, что фактический максимум не выйдет
-# за Ø13. Узкий виток оставляет широкую канавку — меньше похоже на «колбасу».
+# за Ø14. Узкий виток оставляет широкую канавку — меньше похоже на «колбасу».
 # Верхний виток не обрезается плоским торцом: на последнем 1 мм его высота
 # плавно сходит к сердечнику Ø11. Так исчезает тонкий плоский срез на конце.
 # Нижний торец остаётся на широком ободке и полностью закрыт им.
-# Пять витков, шаг 2 мм и наружный предел Ø13 сохраняются.
+# Пять витков, шаг 2 мм и новый наружный предел Ø14 сохраняются.
 резьба_ствол_виток_сырец = spring diameter=thread_d-thread_wire-0.05 wire=thread_wire turns=thread_l/thread_pitch pitch=thread_pitch right=true at=[0,0,z_thread_start]
 резьба_ствол_ограничитель = lathe points=[[0,z_thread_start],[thread_r+0.2,z_thread_start],[thread_r+0.2,z_thread_end-thread_runout],[thread_root_r-0.2,z_thread_end],[0,z_thread_end]] segments=96
 резьба_ствол = intersect [резьба_ствол_виток_сырец,резьба_ствол_ограничитель]
@@ -224,26 +225,26 @@ slot_round_center_z = derive slot_bottom_z + slot_round_r
 ручка_сырец = union [рукоятка_заготовка,гарда_заготовка,ствол_заготовка,ободок,резьба_ствол]
 ручка = difference [ручка_сырец,полость_резец,прорези,{waffle_list}]
 
-# 7. Колпачок: наружные Ø17/Ø19, кончик Ø8, отверстие Ø3,5.
-# Внутренняя резьба остаётся не меньше прежних Ø14,4/Ø12,4.
+# 7. Колпачок: наружные Ø17/Ø19, кончик Ø8, отверстие Ø4,5.
+# Внутренняя резьба увеличена на 1 мм: около Ø15,6/Ø13,5.
 # Внутренний конус повторяет форму конуса ручки, но его радиус у кончика
-# на cap_cone_pinch = 0,5 мм меньше: R2,5 против R3,0 у ручки.
+# на cap_cone_pinch = 0,5 мм меньше: R3,0 против R3,5 у ручки.
 колпачок_заготовка = lathe points=[[0,0],[cap_smooth_r-0.5,0],[cap_smooth_r,0.5],[cap_smooth_r,16],[cap_nose_r,26],[0,26]] segments=96
 
-# Первые 2 мм — местная расточка под ободок Ø13 (зазор 0,2 мм радиально),
+# Первые 2 мм — местная расточка под ободок Ø14 (зазор 0,2 мм радиально),
 # она не уменьшает внутренний радиус. Далее с Z=2 до Z=12 сохранена
-# прежняя внутренняя резьба не меньше Ø14,4/Ø12,4.
-# После резьбы начинается внутренний конус с R5,5, как основание конуса
+# увеличенная внутренняя резьба около Ø15,6/Ø13,5.
+# После резьбы начинается внутренний конус с R6,0, как основание конуса
 # ручки. Он чуть круче: к уровню кончика ручки Z=94 (локально Z=23)
-# радиус колпачка становится R2,5 вместо R3,0 у ручки. Это расчётный
+# радиус колпачка становится R3,0 вместо R3,5 у ручки. Это расчётный
 # радиальный преднатяг 0,5 мм, а не проверенное усилие обжатия PETG.
 колпачок_канал = lathe points=[[0,-0.3],[cap_entry_r,-0.3],[cap_entry_r,rim_h],[cap_minor_r,rim_h],[cap_minor_r,rim_h+thread_l-0.2],[cap_major_r+0.1,cap_cone_start_z-0.3],[cap_cone_start_r,cap_cone_start_z],[cap_cone_tip_r,cap_cone_tip_z],[cap_nose_hole_r,26],[0,26.3]] segments=96
 колпачок_с_каналом = difference [колпачок_заготовка,колпачок_канал]
 
 # Внутренняя резьба со скруглёнными переходами, с Z=2 до Z=12.
-# Пружина-резец шириной Ø1,3 вырезает узкую канавку около Ø14,5; полость
+# Пружина-резец шириной Ø1,3 вырезает узкую канавку около Ø15,6; полость
 # Ø12,6 и небольшой припуск на фасетки гарантируют, что старый внутренний
-# радиус Ø14,4/Ø12,4 нигде не уменьшен. Это стандартные операции Forma.
+# внутренний диаметр увеличен на 1 мм. Это стандартные операции Forma.
 колпачок_резьба_виток_сырец = spring diameter=cap_spring_d wire=thread_wire turns=thread_l/thread_pitch pitch=thread_pitch right=true at=[0,0,rim_h]
 колпачок_резьба_зона = box size=[20,20,thread_l] at=[0,0,rim_h]
 колпачок_резьба_резец = intersect [колпачок_резьба_виток_сырец,колпачок_резьба_зона]
@@ -264,7 +265,7 @@ def assembly_content() -> str:
     return common_geometry() + '''
 # Сборка в рабочем положении: торец колпачка упирается в плоскость гарды.
 # Внутренняя резьба остаётся свободной; более крутой конус колпачка даёт
-# расчётный радиальный преднатяг 0,5 мм у кончика Ø6.
+# расчётный радиальный преднатяг 0,5 мм у кончика Ø7.
 # Для печати используйте отдельную раскладку, а не этот сборочный вид.
 колпачок_сборка = translate [колпачок] offset=[0,0,z_stem]
 '''

@@ -119,21 +119,21 @@ class ColletHandleTest(unittest.TestCase):
         self.assertTrue(inside_polygons(polygons, 4.0, -0.81))
 
     def test_root_collar_is_2_by_2_and_thread_is_above_it(self):
-        self.assertAlmostEqual(max(r[1] for r in self.radii(self.body, 72.0)), 6.5, delta=0.02)
+        self.assertAlmostEqual(max(r[1] for r in self.radii(self.body, 72.0)), 7.0, delta=0.02)
         text = maker.ASSEMBLY.read_text(encoding="utf-8")
         self.assertIn("param rim_h=2 ", text)
         self.assertIn("param rim_w=2 ", text)
         self.assertIn("z_thread_start = derive z_stem + rim_h", text)
         self.assertIn("at=[0,0,z_stem]", text)
 
-    def test_reduced_stem_and_four_millimeter_petal_bore(self):
-        self.assertAlmostEqual(max(r[1] for r in self.radii(self.body, 93.9)) * 2, 6.0, delta=0.05)
+    def test_enlarged_stem_thread_and_four_millimeter_petal_bore(self):
+        self.assertAlmostEqual(max(r[1] for r in self.radii(self.body, 93.9)) * 2, 7.0, delta=0.05)
         measured = 0.0
         for index in range(101):
             z = 73.0 + 10.0 * index / 100.0
             measured = max(measured, max(r[1] for r in self.radii(self.body, z)))
-        self.assertLessEqual(2 * measured, 13.0)
-        self.assertGreater(2 * measured, 12.9)
+        self.assertLessEqual(2 * measured, 14.0)
+        self.assertGreater(2 * measured, 13.9)
         polygons = list(self.body.slice(78.0).to_polygons())
         for angle in (30, 60, 90):
             a = math.radians(angle)
@@ -183,7 +183,7 @@ class ColletHandleTest(unittest.TestCase):
         outer, inner = self.section_dims(
             self.plate["на_столе_колпачок"].manifold, 25.9)
         self.assertAlmostEqual(outer[0], 8.0, delta=0.15)
-        self.assertAlmostEqual(inner[0], 3.5, delta=0.15)
+        self.assertAlmostEqual(inner[0], 4.5, delta=0.15)
 
     def test_thread_end_runs_out_without_flat_clipped_turn(self):
         mesh = self.body.to_mesh()
@@ -193,7 +193,7 @@ class ColletHandleTest(unittest.TestCase):
             points = [vertices[i] for i in triangle]
             if not all(abs(point[2] - 83.0) < 1e-6 for point in points):
                 continue
-            if max(math.hypot(point[0], point[1]) for point in points) <= 5.5001:
+            if max(math.hypot(point[0], point[1]) for point in points) <= 6.5001:
                 continue
             a, b, c = points
             ab = [b[i] - a[i] for i in range(3)]
@@ -210,10 +210,10 @@ class ColletHandleTest(unittest.TestCase):
     def test_cap_internal_radius_is_not_reduced(self):
         self.assertEqual(self.cap.slice(78.0).num_contour(), 2)
         inner = self.radii(self.cap, 78.0)[0]
-        self.assertGreater(inner[0], 6.20)  # not below the old Ø12.4 root
-        self.assertGreater(inner[1], 7.20)  # not below the old Ø14.4 crest
+        self.assertGreater(inner[0], 6.70)  # enlarged Ø13.5 root
+        self.assertGreater(inner[1], 7.70)  # enlarged Ø15.6 crest
         text = maker.ASSEMBLY.read_text(encoding="utf-8")
-        self.assertIn("param cap_thread_d=14.4 ", text)
+        self.assertIn("param cap_thread_d=15.4 ", text)
         self.assertIn("колпачок_канал", text)
         self.assertIn("param cap_cone_pinch=0.5 ", text)
         self.assertIn("[cap_cone_tip_r,cap_cone_tip_z]", text)
@@ -236,6 +236,10 @@ class ColletHandleTest(unittest.TestCase):
             self.assertIn("right=true", line)
         self.assertIn("param thread_pitch=2.0 ", text)
         self.assertIn("param thread_wire=1.3 ", text)
+        self.assertIn("param stem_d=10 ", text)
+        self.assertIn("param tip_d=7 ", text)
+        self.assertIn("param thread_d=14 ", text)
+        self.assertIn("param cap_nose_hole_d=4.5 ", text)
         self.assertIn("param thread_runout=1.0 ", text)
         self.assertIn("резьба_ствол_ограничитель = lathe", text)
         self.assertIn("turns=thread_l/thread_pitch", text)
@@ -245,8 +249,8 @@ class ColletHandleTest(unittest.TestCase):
     def test_sharper_cap_cone_has_half_millimeter_tip_interference(self):
         body_tip_r = max(r[1] for r in self.radii(self.body, 93.9))
         cap_tip_r = min(r[0] for r in self.radii(self.cap, 93.9))
-        self.assertAlmostEqual(body_tip_r, 3.0, delta=0.05)
-        self.assertAlmostEqual(cap_tip_r, 2.5, delta=0.05)
+        self.assertAlmostEqual(body_tip_r, 3.5, delta=0.05)
+        self.assertAlmostEqual(cap_tip_r, 3.0, delta=0.05)
         self.assertAlmostEqual(body_tip_r - cap_tip_r, 0.5, delta=0.05)
 
         overlap_shape = mf.Manifold.batch_boolean(
