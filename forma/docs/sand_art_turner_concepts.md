@@ -48,6 +48,7 @@
 
 Эскизы рельефов (не CAD и не проверенная схема течения):
 
+- [Сравнение двух сторон](../examples/sand_art_turner/concepts/autumn_sakura_comparison.jpg)
 - [Осенняя сторона](../examples/sand_art_turner/concepts/autumn_tree_relief.png)
 - [Сторона сакуры](../examples/sand_art_turner/concepts/sakura_tree_relief.png)
 
