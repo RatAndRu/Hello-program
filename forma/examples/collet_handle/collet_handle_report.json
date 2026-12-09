@@ -1,0 +1,31 @@
+{
+  "units": "mm",
+  "status": "unprinted prototype; fit/function unverified",
+  "overall_handle_length": 94.0,
+  "handle_bbox": [
+    -11.0,
+    -11.0,
+    0.0,
+    11.0,
+    11.0,
+    94.0
+  ],
+  "cap_bbox": [
+    -12.2,
+    -12.2,
+    71.0,
+    12.2,
+    12.2,
+    97.0
+  ],
+  "grip_central_section": [
+    18.074907302856445,
+    15.037493705749512
+  ],
+  "handle_volume_mm3": 13604.130337747734,
+  "cap_volume_mm3": 5643.540788378558,
+  "assembly_interference_mm3": 0.6622272488226059,
+  "thread": "custom right hand, pitch 2 mm, 5 turns, radial gap 0.20 mm",
+  "cap_priority": "3 mm smooth wall and 5 mm under ribs; OD 20.4/24.4 mm",
+  "print": "two separate solids, upright on Z=0, PETG; no slicer profile"
+}
