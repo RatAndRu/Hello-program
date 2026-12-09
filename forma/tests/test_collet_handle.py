@@ -178,7 +178,8 @@ class ColletHandleTest(unittest.TestCase):
         text = maker.ASSEMBLY.read_text(encoding="utf-8")
         self.assertIn("param cap_thread_d=14.4 ", text)
         self.assertIn("колпачок_канал", text)
-        self.assertIn("[3.1,24]", text)
+        self.assertIn("param cap_cone_pinch=0.5 ", text)
+        self.assertIn("[cap_cone_tip_r,cap_cone_tip_z]", text)
         self.assertIn("[cap_nose_hole_r,26]", text)
 
     def test_both_threads_use_portable_rounded_spring_profiles(self):
@@ -202,10 +203,23 @@ class ColletHandleTest(unittest.TestCase):
         self.assertIn("резьба_ствол = intersect", text)
         self.assertIn("колпачок_резьба = difference", text)
 
-    def test_preserved_cap_clearance_has_no_collision_but_preload_is_unverified(self):
-        overlap = mf.Manifold.batch_boolean(
-            [self.body, self.cap], mf.OpType.Intersect).volume()
-        self.assertLess(abs(overlap), 1e-6)
+    def test_sharper_cap_cone_has_half_millimeter_tip_interference(self):
+        body_tip_r = max(r[1] for r in self.radii(self.body, 93.9))
+        cap_tip_r = min(r[0] for r in self.radii(self.cap, 93.9))
+        self.assertAlmostEqual(body_tip_r, 3.0, delta=0.05)
+        self.assertAlmostEqual(cap_tip_r, 2.5, delta=0.05)
+        self.assertAlmostEqual(body_tip_r - cap_tip_r, 0.5, delta=0.05)
+
+        overlap_shape = mf.Manifold.batch_boolean(
+            [self.body, self.cap], mf.OpType.Intersect)
+        overlap_parts = [p for p in overlap_shape.decompose()
+                         if p.volume() > 1e-6]
+        overlap = sum(p.volume() for p in overlap_parts)
+        self.assertGreater(overlap, 1.0)
+        self.assertLess(overlap, 100.0)
+        # The overlap must be only the clamping cone, not the thread pair.
+        self.assertGreater(min(p.bounding_box()[2] for p in overlap_parts), 83.0)
+        self.assertLessEqual(max(p.bounding_box()[5] for p in overlap_parts), 94.001)
 
     def test_print_plate_is_upright_and_separate(self):
         self.assertEqual(set(self.plate), {"на_столе_ручка", "на_столе_колпачок"})

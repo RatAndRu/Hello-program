@@ -6,8 +6,9 @@ Current customer-directed design: closed 3 mm rear base, hollow grip with
 2 x 2 mm petal-root collar, Ø1 mm smaller stem/thread, 1.6 mm slots, rounded
 thread flanks and a Ø4 mm central bore through the petals.  The cap keeps its
 Ø17/Ø19 body and Ø8 nose; its thread is reduced to match the smaller stem.
-The cap's clamping cone is tuned to preserve the previous light interference,
-not to eliminate it.  The model is an unprinted PETG prototype.
+The cap's inner cone follows the handle cone but is 0.5 mm smaller in radius
+at the handle tip, giving a deliberate geometric clamping interference.
+The model is an unprinted PETG prototype.
 """
 from __future__ import annotations
 
@@ -141,6 +142,7 @@ param thread_pitch=2.0 min=2.0 max=4 step=0.1 label="Шаг округлой р�
 param thread_wire=1.3 min=1.0 max=1.3 step=0.05 label="Толщина округлой горки витка" unit="мм"
 param thread_gap=0.20 min=0.15 max=0.35 step=0.05 label="Радиальный зазор над ободком" unit="мм"
 param cap_thread_d=14.4 min=14 max=15 step=0.1 label="База внутренней резьбы колпачка — сохранить" unit="мм"
+param cap_cone_pinch=0.5 min=0.2 max=0.8 step=0.1 label="Насколько радиус внутреннего конуса меньше у кончика ручки" unit="мм"
 param slot_w=1.6 min=1.2 max=2 step=0.1 label="Ширина прорезей лепестков" unit="мм"
 param cap_smooth_d=17 min=16 max=18 step=0.5 label="Диаметр колпачка без рифления" unit="мм"
 param cap_rib_d=19 min=18 max=20 step=0.5 label="Диаметр колпачка по рифлению" unit="мм"
@@ -165,6 +167,10 @@ cap_smooth_r = derive cap_smooth_d / 2
 cap_rib_r = derive cap_rib_d / 2
 cap_nose_r = derive cap_nose_d / 2
 cap_nose_hole_r = derive cap_nose_hole_d / 2
+cap_cone_start_r = derive thread_r - 1
+cap_cone_tip_r = derive tip_r - cap_cone_pinch
+cap_cone_start_z = derive rim_h + thread_l + 0.3
+cap_cone_tip_z = derive rim_h + thread_l + tip_l
 # 1. Рукоятка: круглый задний торец Ø12, затем плавный переход к овалу
 # 18×15 с двумя слегка уплощёнными боковыми гранями.
 рукоятка_заготовка = loft sections=[{sections}] positions=[{positions}] axis=z smooth=2
@@ -205,16 +211,19 @@ cap_nose_hole_r = derive cap_nose_hole_d / 2
 ручка = difference [ручка_сырец,полость_резец,прорези,{waffle_list}]
 
 # 7. Колпачок: наружные Ø17/Ø19, кончик Ø8, отверстие Ø3,5.
-# Внутренняя резьба Ø14,4 и прежний обжимной конус НЕ уменьшаются.
-# Ствол стал тоньше, поэтому фактический зазор в резьбе увеличивается;
-# это осознанный компромисс по явной инструкции, посадку нужно примерить.
+# Внутренняя резьба остаётся не меньше прежних Ø14,4/Ø12,4.
+# Внутренний конус повторяет форму конуса ручки, но его радиус у кончика
+# на cap_cone_pinch = 0,5 мм меньше: R2,5 против R3,0 у ручки.
 колпачок_заготовка = lathe points=[[0,0],[cap_smooth_r-0.5,0],[cap_smooth_r,0.5],[cap_smooth_r,16],[cap_nose_r,26],[0,26]] segments=96
 
 # Первые 2 мм — местная расточка под ободок Ø13 (зазор 0,2 мм радиально),
 # она не уменьшает внутренний радиус. Далее с Z=2 до Z=12 сохранена
-# прежняя внутренняя резьба не меньше Ø14,4/Ø12,4. Выход к конусу сделан
-# пологой расточкой, без острой ступеньки, которая давала микрообломок.
-колпачок_канал = lathe points=[[0,-0.3],[cap_entry_r,-0.3],[cap_entry_r,rim_h],[cap_minor_r,rim_h],[cap_minor_r,rim_h+thread_l-0.2],[cap_major_r+0.1,rim_h+thread_l+0.3],[3.1,24],[cap_nose_hole_r,26],[0,26.3]] segments=96
+# прежняя внутренняя резьба не меньше Ø14,4/Ø12,4.
+# После резьбы начинается внутренний конус с R5,5, как основание конуса
+# ручки. Он чуть круче: к уровню кончика ручки Z=94 (локально Z=23)
+# радиус колпачка становится R2,5 вместо R3,0 у ручки. Это расчётный
+# радиальный преднатяг 0,5 мм, а не проверенное усилие обжатия PETG.
+колпачок_канал = lathe points=[[0,-0.3],[cap_entry_r,-0.3],[cap_entry_r,rim_h],[cap_minor_r,rim_h],[cap_minor_r,rim_h+thread_l-0.2],[cap_major_r+0.1,cap_cone_start_z-0.3],[cap_cone_start_r,cap_cone_start_z],[cap_cone_tip_r,cap_cone_tip_z],[cap_nose_hole_r,26],[0,26.3]] segments=96
 колпачок_с_каналом = difference [колпачок_заготовка,колпачок_канал]
 
 # Внутренняя резьба со скруглёнными переходами, с Z=2 до Z=12.
@@ -240,7 +249,8 @@ color колпачок #5c7889 material=plastic rough=0.42
 def assembly_content() -> str:
     return common_geometry() + '''
 # Сборка в рабочем положении: торец колпачка упирается в плоскость гарды.
-# Внутренний радиус колпачка сохранён, поэтому преднатяг конуса отсутствует.
+# Внутренняя резьба остаётся свободной; более крутой конус колпачка даёт
+# расчётный радиальный преднатяг 0,5 мм у кончика Ø6.
 # Для печати используйте отдельную раскладку, а не этот сборочный вид.
 колпачок_сборка = translate [колпачок] offset=[0,0,z_stem]
 '''

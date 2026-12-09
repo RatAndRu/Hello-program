@@ -40,11 +40,13 @@ DESCRIPTION = (
     "Rounded threads are built from standard spring primitives (no custom "
     "thread parameters), pitch 2 mm, narrower 1.3 mm round hills, wide grooves "
     "and exactly 5 turns. "
-    "The cap's previous internal thread envelope and cone are not shrunk to "
-    "the smaller stem: effective internal thread is about Ø14.6/Ø12.5, radial "
-    "clearance is about 0.82 mm and the cone no longer touches the tip. The "
-    "entry is relieved to clear the collar. Cap wall is about 1.2 mm above "
-    "thread grooves and 2.25 mm at the nose. "
+    "The cap's previous internal thread envelope is not shrunk to the smaller "
+    "stem: effective internal thread is about Ø14.6/Ø12.5 and radial clearance "
+    "is about 0.82 mm. The entry is relieved to clear the collar. The inner "
+    "cone now follows the handle cone shape but is slightly sharper: R5.5 at "
+    "the thread exit to R2.5 at the handle tip, whose radius is R3.0. This is "
+    "a deliberate 0.5 mm radial geometric interference for clamping. Cap wall "
+    "is about 1.2 mm above thread grooves and 2.25 mm at the nose. "
     "Thread fit, clamping, strength, supports and retention are unverified. "
     "No G-code or printer profile."
 )
@@ -111,12 +113,19 @@ def validate() -> dict:
     if plate["на_столе_колпачок"].manifold.bounding_box()[0] <= 30:
         raise ValueError("Print parts are too close")
 
-    overlap = mf.Manifold.batch_boolean(
-        [body.manifold, cap.manifold], mf.OpType.Intersect).volume()
-    # The preserved cap cavity is larger than the reduced stem. No collision
-    # is expected; this also means the cone no longer provides the old preload.
-    if abs(overlap) > 1e-6:
-        raise ValueError(f"Unexpected assembly interference: {overlap:.6f} mm^3")
+    overlap_shape = mf.Manifold.batch_boolean(
+        [body.manifold, cap.manifold], mf.OpType.Intersect)
+    # Ignore zero-thickness boolean artefacts on the cap's open rim.
+    overlap_parts = [p for p in overlap_shape.decompose() if p.volume() > 1e-6]
+    overlap = sum(p.volume() for p in overlap_parts)
+    # The thread pair stays clear.  Only the deliberately sharper cap cone
+    # overlaps the handle cone, starting above the Z=83 thread end.
+    overlap_z_min = min(p.bounding_box()[2] for p in overlap_parts)
+    overlap_z_max = max(p.bounding_box()[5] for p in overlap_parts)
+    if not 1.0 < overlap < 100.0 or overlap_z_min <= 83.0:
+        raise ValueError(
+            f"Unexpected thread/cone interference: {overlap:.6f} mm^3, "
+            f"Z={overlap_z_min:.3f}..{overlap_z_max:.3f}")
 
     # Independent section measurements of the actual built mesh.
     base_section = body.manifold.slice(1.0)
@@ -164,6 +173,14 @@ def validate() -> dict:
         raise ValueError(f"Central petal bore is not Ø4: {2 * tip_min_r}")
     if not close(2 * tip_top_max_r, 6.0, 0.15):
         raise ValueError(f"Reduced stem tip is not Ø6: {2 * tip_top_max_r}")
+    cap_tip_inner_r = section_radii(cap.manifold, 93.9)[0]
+    measured_tip_interference = tip_top_max_r - cap_tip_inner_r
+    if not close(cap_tip_inner_r, 2.5, 0.05) or not close(
+            measured_tip_interference, 0.5, 0.05):
+        raise ValueError(
+            f"Cap cone tip is not R2.5 with 0.5 mm radial interference: "
+            f"inner R{cap_tip_inner_r:.4f}, interference "
+            f"{measured_tip_interference:.4f}")
     # The cap outer rim is Ø19; inspect the inner contour separately below.
     cap_inner_radii = []
     for polygon in cap.manifold.slice(78.0).to_polygons():
@@ -196,7 +213,7 @@ def validate() -> dict:
 
     report = {
         "units": "mm",
-        "status": "unprinted prototype; thread looseness and lost cone preload unverified",
+        "status": "unprinted prototype; thread clearance and cone preload unverified",
         "overall_handle_length": float(bb[5] - bb[2]),
         "handle_bbox": [float(v) for v in bb],
         "cap_bbox": [float(v) for v in cb],
@@ -214,8 +231,11 @@ def validate() -> dict:
         "assembly_interference_mm3": float(overlap),
         "thread": "round wire, right hand, Ø13 max, pitch 2 mm, 5 turns, hill 1.3 mm, groove about 0.85 mm",
         "thread_measured_max_diameter_mm": float(2 * measured_thread_max_r),
-        "cap_fit": "internal envelope not reduced; effective about Ø14.6/Ø12.5, 0.82 mm radial clearance",
-        "cap_cone": "preserved; no contact or preload with the reduced Ø6 tip",
+        "cap_fit": "internal thread not reduced; effective about Ø14.6/Ø12.5, 0.82 mm radial clearance",
+        "cap_cone": "sharper than handle cone: R5.5 at thread exit to R2.5 at handle tip; handle tip R3.0",
+        "cap_cone_tip_radius_mm": float(cap_tip_inner_r),
+        "handle_cone_tip_radius_mm": float(tip_top_max_r),
+        "cap_cone_radial_interference_mm": float(measured_tip_interference),
         "collar_entry_clearance_mm": 0.20,
         "print": "two separate solids, upright on Z=0, PETG; no slicer profile",
     }
