@@ -38,36 +38,30 @@ yellow_ring_hole_6 = cylinder radius=1.4 height=4.2 at=[28,-48.49742,12.7] segme
 yellow_ring_final = difference [yellow_ring,yellow_ring_hole_1,yellow_ring_hole_2,yellow_ring_hole_3,yellow_ring_hole_4,yellow_ring_hole_5,yellow_ring_hole_6]
 yellow_relief_gasket = lathe points=[[53.45,9],[54.6,9],[54.6,9.2],[53.45,9.2]] segments=128
 yellow_window_gasket = lathe points=[[53.55,12.8],[54.45,12.8],[54.45,13],[53.55,13]] segments=128
-yellow_cover_screw_1_core = cylinder radius=0.85 height=12.4 at=[56,0,3.8] segments=48
-yellow_cover_screw_1_rib = spring diameter=1.8 wire=0.6 turns=15.5 pitch=0.8 at=[56,0,3.8]
-yellow_cover_screw_1_head = lathe points=[[0,16.2],[2.25,16.2],[2.25,17.4],[1.8,18.12],[0,18.12]] segments=64
+yellow_cover_screw_1_core = cylinder radius=1.15 height=12.4 at=[56,0,3.8] segments=20
+yellow_cover_screw_1_head = lathe points=[[0,16.2],[2.25,16.2],[2.25,17.4],[1.8,18.12],[0,18.12]] segments=32
 yellow_cover_screw_1_head_placed = translate [yellow_cover_screw_1_head] offset=[56,0,0]
-yellow_cover_screw_1 = union [yellow_cover_screw_1_core,yellow_cover_screw_1_rib,yellow_cover_screw_1_head_placed]
-yellow_cover_screw_2_core = cylinder radius=0.85 height=12.4 at=[28,48.49742,3.8] segments=48
-yellow_cover_screw_2_rib = spring diameter=1.8 wire=0.6 turns=15.5 pitch=0.8 at=[28,48.49742,3.8]
-yellow_cover_screw_2_head = lathe points=[[0,16.2],[2.25,16.2],[2.25,17.4],[1.8,18.12],[0,18.12]] segments=64
+yellow_cover_screw_1 = union [yellow_cover_screw_1_core,yellow_cover_screw_1_head_placed]
+yellow_cover_screw_2_core = cylinder radius=1.15 height=12.4 at=[28,48.49742,3.8] segments=20
+yellow_cover_screw_2_head = lathe points=[[0,16.2],[2.25,16.2],[2.25,17.4],[1.8,18.12],[0,18.12]] segments=32
 yellow_cover_screw_2_head_placed = translate [yellow_cover_screw_2_head] offset=[28,48.49742,0]
-yellow_cover_screw_2 = union [yellow_cover_screw_2_core,yellow_cover_screw_2_rib,yellow_cover_screw_2_head_placed]
-yellow_cover_screw_3_core = cylinder radius=0.85 height=12.4 at=[-28,48.49742,3.8] segments=48
-yellow_cover_screw_3_rib = spring diameter=1.8 wire=0.6 turns=15.5 pitch=0.8 at=[-28,48.49742,3.8]
-yellow_cover_screw_3_head = lathe points=[[0,16.2],[2.25,16.2],[2.25,17.4],[1.8,18.12],[0,18.12]] segments=64
+yellow_cover_screw_2 = union [yellow_cover_screw_2_core,yellow_cover_screw_2_head_placed]
+yellow_cover_screw_3_core = cylinder radius=1.15 height=12.4 at=[-28,48.49742,3.8] segments=20
+yellow_cover_screw_3_head = lathe points=[[0,16.2],[2.25,16.2],[2.25,17.4],[1.8,18.12],[0,18.12]] segments=32
 yellow_cover_screw_3_head_placed = translate [yellow_cover_screw_3_head] offset=[-28,48.49742,0]
-yellow_cover_screw_3 = union [yellow_cover_screw_3_core,yellow_cover_screw_3_rib,yellow_cover_screw_3_head_placed]
-yellow_cover_screw_4_core = cylinder radius=0.85 height=12.4 at=[-56,0,3.8] segments=48
-yellow_cover_screw_4_rib = spring diameter=1.8 wire=0.6 turns=15.5 pitch=0.8 at=[-56,0,3.8]
-yellow_cover_screw_4_head = lathe points=[[0,16.2],[2.25,16.2],[2.25,17.4],[1.8,18.12],[0,18.12]] segments=64
+yellow_cover_screw_3 = union [yellow_cover_screw_3_core,yellow_cover_screw_3_head_placed]
+yellow_cover_screw_4_core = cylinder radius=1.15 height=12.4 at=[-56,0,3.8] segments=20
+yellow_cover_screw_4_head = lathe points=[[0,16.2],[2.25,16.2],[2.25,17.4],[1.8,18.12],[0,18.12]] segments=32
 yellow_cover_screw_4_head_placed = translate [yellow_cover_screw_4_head] offset=[-56,0,0]
-yellow_cover_screw_4 = union [yellow_cover_screw_4_core,yellow_cover_screw_4_rib,yellow_cover_screw_4_head_placed]
-yellow_cover_screw_5_core = cylinder radius=0.85 height=12.4 at=[-28,-48.49742,3.8] segments=48
-yellow_cover_screw_5_rib = spring diameter=1.8 wire=0.6 turns=15.5 pitch=0.8 at=[-28,-48.49742,3.8]
-yellow_cover_screw_5_head = lathe points=[[0,16.2],[2.25,16.2],[2.25,17.4],[1.8,18.12],[0,18.12]] segments=64
+yellow_cover_screw_4 = union [yellow_cover_screw_4_core,yellow_cover_screw_4_head_placed]
+yellow_cover_screw_5_core = cylinder radius=1.15 height=12.4 at=[-28,-48.49742,3.8] segments=20
+yellow_cover_screw_5_head = lathe points=[[0,16.2],[2.25,16.2],[2.25,17.4],[1.8,18.12],[0,18.12]] segments=32
 yellow_cover_screw_5_head_placed = translate [yellow_cover_screw_5_head] offset=[-28,-48.49742,0]
-yellow_cover_screw_5 = union [yellow_cover_screw_5_core,yellow_cover_screw_5_rib,yellow_cover_screw_5_head_placed]
-yellow_cover_screw_6_core = cylinder radius=0.85 height=12.4 at=[28,-48.49742,3.8] segments=48
-yellow_cover_screw_6_rib = spring diameter=1.8 wire=0.6 turns=15.5 pitch=0.8 at=[28,-48.49742,3.8]
-yellow_cover_screw_6_head = lathe points=[[0,16.2],[2.25,16.2],[2.25,17.4],[1.8,18.12],[0,18.12]] segments=64
+yellow_cover_screw_5 = union [yellow_cover_screw_5_core,yellow_cover_screw_5_head_placed]
+yellow_cover_screw_6_core = cylinder radius=1.15 height=12.4 at=[28,-48.49742,3.8] segments=20
+yellow_cover_screw_6_head = lathe points=[[0,16.2],[2.25,16.2],[2.25,17.4],[1.8,18.12],[0,18.12]] segments=32
 yellow_cover_screw_6_head_placed = translate [yellow_cover_screw_6_head] offset=[28,-48.49742,0]
-yellow_cover_screw_6 = union [yellow_cover_screw_6_core,yellow_cover_screw_6_rib,yellow_cover_screw_6_head_placed]
+yellow_cover_screw_6 = union [yellow_cover_screw_6_core,yellow_cover_screw_6_head_placed]
 # yellow_partition_5min: replaceable partition; one plate, five straight slots.
 yellow_partition_5min_clip = cylinder radius=52.75 height=7.4 at=[0,0,1.8] segments=128
 yellow_partition_5min_block = box size=[108,partition_t,7.4] at=[0,0,1.8]
@@ -413,36 +407,30 @@ front_shell = difference [front_raw,front_housing_hole_1,front_housing_hole_2,fr
 rear_shell = difference [rear_raw,rear_groove,rear_housing_pilot_1,rear_housing_pilot_2,rear_housing_pilot_3,rear_housing_pilot_4,rear_housing_pilot_5,rear_housing_pilot_6,rear_cover_head_pocket_1,rear_cover_head_pocket_2,rear_cover_head_pocket_3,rear_cover_head_pocket_4,rear_cover_head_pocket_5,rear_cover_head_pocket_6,rear_axle_pilot,rear_left_axle_pilot]
 show front_shell
 show rear_shell
-housing_screw_1_core = cylinder radius=1.05 height=25 at=[54.12659,31.25,-7] segments=48
-housing_screw_1_rib = spring diameter=2.2 wire=0.7 turns=31.2 pitch=0.8 at=[54.12659,31.25,-7]
-housing_screw_1_head = lathe points=[[0,18],[3,18],[3,19.4],[2.4,20.22],[0,20.22]] segments=64
+housing_screw_1_core = cylinder radius=1.35 height=25 at=[54.12659,31.25,-7] segments=20
+housing_screw_1_head = lathe points=[[0,18],[3,18],[3,19.4],[2.4,20.22],[0,20.22]] segments=32
 housing_screw_1_head_placed = translate [housing_screw_1_head] offset=[54.12659,31.25,0]
-housing_screw_1 = union [housing_screw_1_core,housing_screw_1_rib,housing_screw_1_head_placed]
-housing_screw_2_core = cylinder radius=1.05 height=25 at=[0,62.5,-7] segments=48
-housing_screw_2_rib = spring diameter=2.2 wire=0.7 turns=31.2 pitch=0.8 at=[0,62.5,-7]
-housing_screw_2_head = lathe points=[[0,18],[3,18],[3,19.4],[2.4,20.22],[0,20.22]] segments=64
+housing_screw_1 = union [housing_screw_1_core,housing_screw_1_head_placed]
+housing_screw_2_core = cylinder radius=1.35 height=25 at=[0,62.5,-7] segments=20
+housing_screw_2_head = lathe points=[[0,18],[3,18],[3,19.4],[2.4,20.22],[0,20.22]] segments=32
 housing_screw_2_head_placed = translate [housing_screw_2_head] offset=[0,62.5,0]
-housing_screw_2 = union [housing_screw_2_core,housing_screw_2_rib,housing_screw_2_head_placed]
-housing_screw_3_core = cylinder radius=1.05 height=25 at=[-54.12659,31.25,-7] segments=48
-housing_screw_3_rib = spring diameter=2.2 wire=0.7 turns=31.2 pitch=0.8 at=[-54.12659,31.25,-7]
-housing_screw_3_head = lathe points=[[0,18],[3,18],[3,19.4],[2.4,20.22],[0,20.22]] segments=64
+housing_screw_2 = union [housing_screw_2_core,housing_screw_2_head_placed]
+housing_screw_3_core = cylinder radius=1.35 height=25 at=[-54.12659,31.25,-7] segments=20
+housing_screw_3_head = lathe points=[[0,18],[3,18],[3,19.4],[2.4,20.22],[0,20.22]] segments=32
 housing_screw_3_head_placed = translate [housing_screw_3_head] offset=[-54.12659,31.25,0]
-housing_screw_3 = union [housing_screw_3_core,housing_screw_3_rib,housing_screw_3_head_placed]
-housing_screw_4_core = cylinder radius=1.05 height=25 at=[-54.12659,-31.25,-7] segments=48
-housing_screw_4_rib = spring diameter=2.2 wire=0.7 turns=31.2 pitch=0.8 at=[-54.12659,-31.25,-7]
-housing_screw_4_head = lathe points=[[0,18],[3,18],[3,19.4],[2.4,20.22],[0,20.22]] segments=64
+housing_screw_3 = union [housing_screw_3_core,housing_screw_3_head_placed]
+housing_screw_4_core = cylinder radius=1.35 height=25 at=[-54.12659,-31.25,-7] segments=20
+housing_screw_4_head = lathe points=[[0,18],[3,18],[3,19.4],[2.4,20.22],[0,20.22]] segments=32
 housing_screw_4_head_placed = translate [housing_screw_4_head] offset=[-54.12659,-31.25,0]
-housing_screw_4 = union [housing_screw_4_core,housing_screw_4_rib,housing_screw_4_head_placed]
-housing_screw_5_core = cylinder radius=1.05 height=25 at=[-0,-62.5,-7] segments=48
-housing_screw_5_rib = spring diameter=2.2 wire=0.7 turns=31.2 pitch=0.8 at=[-0,-62.5,-7]
-housing_screw_5_head = lathe points=[[0,18],[3,18],[3,19.4],[2.4,20.22],[0,20.22]] segments=64
+housing_screw_4 = union [housing_screw_4_core,housing_screw_4_head_placed]
+housing_screw_5_core = cylinder radius=1.35 height=25 at=[-0,-62.5,-7] segments=20
+housing_screw_5_head = lathe points=[[0,18],[3,18],[3,19.4],[2.4,20.22],[0,20.22]] segments=32
 housing_screw_5_head_placed = translate [housing_screw_5_head] offset=[-0,-62.5,0]
-housing_screw_5 = union [housing_screw_5_core,housing_screw_5_rib,housing_screw_5_head_placed]
-housing_screw_6_core = cylinder radius=1.05 height=25 at=[54.12659,-31.25,-7] segments=48
-housing_screw_6_rib = spring diameter=2.2 wire=0.7 turns=31.2 pitch=0.8 at=[54.12659,-31.25,-7]
-housing_screw_6_head = lathe points=[[0,18],[3,18],[3,19.4],[2.4,20.22],[0,20.22]] segments=64
+housing_screw_5 = union [housing_screw_5_core,housing_screw_5_head_placed]
+housing_screw_6_core = cylinder radius=1.35 height=25 at=[54.12659,-31.25,-7] segments=20
+housing_screw_6_head = lathe points=[[0,18],[3,18],[3,19.4],[2.4,20.22],[0,20.22]] segments=32
 housing_screw_6_head_placed = translate [housing_screw_6_head] offset=[54.12659,-31.25,0]
-housing_screw_6 = union [housing_screw_6_core,housing_screw_6_rib,housing_screw_6_head_placed]
+housing_screw_6 = union [housing_screw_6_core,housing_screw_6_head_placed]
 # --- Cradle: open U-saddles, two screwed retainers, two axle caps ---
 stand_base = box size=[180,8,56] at=[0,-96,-28]
 stand_post_r = box size=[12,92,28] at=[78,-46,-14]
@@ -503,11 +491,10 @@ cap_screw_clear = translate [cap_screw_clear_x] offset=[89.9,0,0]
 axle_cap_r = difference [cap_blank,cap_bore,cap_screw_clear]
 axle_cap_l = mirror [axle_cap_r] plane=x keep=false
 show axle_cap_r
-cap_screw_blank_core = cylinder radius=1.05 height=12 at=[0,0,0] segments=48
-cap_screw_blank_rib = spring diameter=2.4 wire=0.5 turns=15 pitch=0.8 at=[0,0,0]
-cap_screw_blank_head = lathe points=[[0,12],[3,12],[3,13.4],[2.4,14.22],[0,14.22]] segments=64
+cap_screw_blank_core = cylinder radius=1.35 height=12 at=[0,0,0] segments=20
+cap_screw_blank_head = lathe points=[[0,12],[3,12],[3,13.4],[2.4,14.22],[0,14.22]] segments=32
 cap_screw_blank_head_placed = translate [cap_screw_blank_head] offset=[0,0,0]
-cap_screw_blank = union [cap_screw_blank_core,cap_screw_blank_rib,cap_screw_blank_head_placed]
+cap_screw_blank = union [cap_screw_blank_core,cap_screw_blank_head_placed]
 cap_screw_x = rotate [cap_screw_blank] angle=90 axis=y
 cap_screw_r = translate [cap_screw_x] offset=[80,0,0]
 cap_screw_l = mirror [cap_screw_r] plane=x keep=false

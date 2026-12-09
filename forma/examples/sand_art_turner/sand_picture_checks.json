@@ -484,7 +484,7 @@
       56.0,
       168.0
     ],
-    "sum_of_printed_part_volumes_cm3": 457.315,
+    "sum_of_printed_part_volumes_cm3": 457.424,
     "conditional_sand_volume_per_cassette_cm3": 29.62,
     "starting_fill_g_per_cassette": 42,
     "implied_bulk_density_g_cm3": 1.418,
@@ -621,7 +621,7 @@
       },
       {
         "name": "yellow_cover_screw_1",
-        "volume_mm3": 71.251,
+        "volume_mm3": 76.871,
         "bbox_mm": [
           53.75,
           -18.12,
@@ -630,11 +630,11 @@
           -3.8,
           102.25
         ],
-        "triangles": 13886
+        "triangles": 140
       },
       {
         "name": "yellow_cover_screw_2",
-        "volume_mm3": 71.251,
+        "volume_mm3": 76.871,
         "bbox_mm": [
           25.75,
           -18.12,
@@ -643,11 +643,11 @@
           -3.8,
           150.7474
         ],
-        "triangles": 13902
+        "triangles": 140
       },
       {
         "name": "yellow_cover_screw_3",
-        "volume_mm3": 71.251,
+        "volume_mm3": 76.871,
         "bbox_mm": [
           -30.25,
           -18.12,
@@ -656,11 +656,11 @@
           -3.8,
           150.7474
         ],
-        "triangles": 13902
+        "triangles": 140
       },
       {
         "name": "yellow_cover_screw_4",
-        "volume_mm3": 71.251,
+        "volume_mm3": 76.871,
         "bbox_mm": [
           -58.25,
           -18.12,
@@ -669,11 +669,11 @@
           -3.8,
           102.25
         ],
-        "triangles": 13886
+        "triangles": 140
       },
       {
         "name": "yellow_cover_screw_5",
-        "volume_mm3": 71.251,
+        "volume_mm3": 76.871,
         "bbox_mm": [
           -30.25,
           -18.12,
@@ -682,11 +682,11 @@
           -3.8,
           53.7526
         ],
-        "triangles": 13902
+        "triangles": 140
       },
       {
         "name": "yellow_cover_screw_6",
-        "volume_mm3": 71.251,
+        "volume_mm3": 76.871,
         "bbox_mm": [
           25.75,
           -18.12,
@@ -695,7 +695,7 @@
           -3.8,
           53.7526
         ],
-        "triangles": 13902
+        "triangles": 140
       },
       {
         "name": "pink_tray",
@@ -829,7 +829,7 @@
       },
       {
         "name": "pink_cover_screw_1",
-        "volume_mm3": 71.251,
+        "volume_mm3": 76.871,
         "bbox_mm": [
           53.75,
           3.8,
@@ -838,11 +838,11 @@
           18.12,
           102.25
         ],
-        "triangles": 13886
+        "triangles": 140
       },
       {
         "name": "pink_cover_screw_2",
-        "volume_mm3": 71.251,
+        "volume_mm3": 76.871,
         "bbox_mm": [
           25.75,
           3.8,
@@ -851,11 +851,11 @@
           18.12,
           150.7474
         ],
-        "triangles": 13902
+        "triangles": 140
       },
       {
         "name": "pink_cover_screw_3",
-        "volume_mm3": 71.251,
+        "volume_mm3": 76.871,
         "bbox_mm": [
           -30.25,
           3.8,
@@ -864,11 +864,11 @@
           18.12,
           150.7474
         ],
-        "triangles": 13902
+        "triangles": 140
       },
       {
         "name": "pink_cover_screw_4",
-        "volume_mm3": 71.251,
+        "volume_mm3": 76.871,
         "bbox_mm": [
           -58.25,
           3.8,
@@ -877,11 +877,11 @@
           18.12,
           102.25
         ],
-        "triangles": 13886
+        "triangles": 140
       },
       {
         "name": "pink_cover_screw_5",
-        "volume_mm3": 71.251,
+        "volume_mm3": 76.871,
         "bbox_mm": [
           -30.25,
           3.8,
@@ -890,11 +890,11 @@
           18.12,
           53.7526
         ],
-        "triangles": 13902
+        "triangles": 140
       },
       {
         "name": "pink_cover_screw_6",
-        "volume_mm3": 71.251,
+        "volume_mm3": 76.871,
         "bbox_mm": [
           25.75,
           3.8,
@@ -903,7 +903,7 @@
           18.12,
           53.7526
         ],
-        "triangles": 13902
+        "triangles": 140
       },
       {
         "name": "front_shell",
@@ -998,7 +998,7 @@
       },
       {
         "name": "cap_screw_r",
-        "volume_mm3": 116.073,
+        "volume_mm3": 122.561,
         "bbox_mm": [
           80.0,
           -3.0,
@@ -1007,11 +1007,11 @@
           3.0,
           103.0
         ],
-        "triangles": 16602
+        "triangles": 140
       },
       {
         "name": "cap_screw_l",
-        "volume_mm3": 116.073,
+        "volume_mm3": 122.561,
         "bbox_mm": [
           -94.22,
           -3.0,
@@ -1020,11 +1020,11 @@
           3.0,
           103.0
         ],
-        "triangles": 16602
+        "triangles": 140
       },
       {
         "name": "housing_screw_1",
-        "volume_mm3": 194.857,
+        "volume_mm3": 193.638,
         "bbox_mm": [
           51.1266,
           -20.22,
@@ -1033,11 +1033,11 @@
           7.0,
           134.25
         ],
-        "triangles": 28028
+        "triangles": 140
       },
       {
         "name": "housing_screw_2",
-        "volume_mm3": 194.857,
+        "volume_mm3": 193.638,
         "bbox_mm": [
           -3.0,
           -20.22,
@@ -1046,11 +1046,11 @@
           7.0,
           165.5
         ],
-        "triangles": 28002
+        "triangles": 140
       },
       {
         "name": "housing_screw_3",
-        "volume_mm3": 194.857,
+        "volume_mm3": 193.638,
         "bbox_mm": [
           -57.1266,
           -20.22,
@@ -1059,11 +1059,11 @@
           7.0,
           134.25
         ],
-        "triangles": 28028
+        "triangles": 140
       },
       {
         "name": "housing_screw_4",
-        "volume_mm3": 194.857,
+        "volume_mm3": 193.638,
         "bbox_mm": [
           -57.1266,
           -20.22,
@@ -1072,11 +1072,11 @@
           7.0,
           71.75
         ],
-        "triangles": 28028
+        "triangles": 140
       },
       {
         "name": "housing_screw_5",
-        "volume_mm3": 194.857,
+        "volume_mm3": 193.638,
         "bbox_mm": [
           -3.0,
           -20.22,
@@ -1085,11 +1085,11 @@
           7.0,
           40.5
         ],
-        "triangles": 28002
+        "triangles": 140
       },
       {
         "name": "housing_screw_6",
-        "volume_mm3": 194.857,
+        "volume_mm3": 193.638,
         "bbox_mm": [
           51.1266,
           -20.22,
@@ -1098,11 +1098,11 @@
           7.0,
           71.75
         ],
-        "triangles": 28028
+        "triangles": 140
       },
       {
         "name": "clip_screw_r_1",
-        "volume_mm3": 98.211,
+        "volume_mm3": 107.024,
         "bbox_mm": [
           75.75,
           -16.25,
@@ -1111,11 +1111,11 @@
           -11.75,
           114.92
         ],
-        "triangles": 22608
+        "triangles": 140
       },
       {
         "name": "clip_screw_r_2",
-        "volume_mm3": 98.211,
+        "volume_mm3": 107.024,
         "bbox_mm": [
           75.75,
           11.75,
@@ -1124,11 +1124,11 @@
           16.25,
           114.92
         ],
-        "triangles": 22608
+        "triangles": 140
       },
       {
         "name": "clip_screw_l_1",
-        "volume_mm3": 98.211,
+        "volume_mm3": 107.024,
         "bbox_mm": [
           -80.25,
           -16.25,
@@ -1137,11 +1137,11 @@
           -11.75,
           114.92
         ],
-        "triangles": 22608
+        "triangles": 140
       },
       {
         "name": "clip_screw_l_2",
-        "volume_mm3": 98.211,
+        "volume_mm3": 107.024,
         "bbox_mm": [
           -80.25,
           11.75,
@@ -1150,7 +1150,7 @@
           16.25,
           114.92
         ],
-        "triangles": 22608
+        "triangles": 140
       }
     ]
   },

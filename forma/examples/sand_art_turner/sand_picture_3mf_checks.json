@@ -3,8 +3,8 @@
   "scope": "3MF archive, units and independent mesh re-import",
   "files": {
     "sand_picture_print_plate.3mf": {
-      "sha256": "c4940d0db5a142059a1ceb485de58100f97a31a5c14ca0ef2bbe0db60ce2a925",
-      "bytes": 7854884,
+      "sha256": "3c954f4651e428a2d8fc41cf13c36202944952e5c2040da399e6fff046d5b67a",
+      "bytes": 2311090,
       "zip_crc_ok": true,
       "unit": "millimeter",
       "expected_mesh_count": 53,
@@ -26,8 +26,8 @@
       "pass": true
     },
     "sand_picture_assembly.3mf": {
-      "sha256": "494132d133a8269a0a8dd4ecdaa6838316f6f1e31bc95fa2a9d9de57c4f817bf",
-      "bytes": 8613129,
+      "sha256": "c4465586fb318d2f801b4356cdc309e173a34319fc5379ec150f03f678f558f2",
+      "bytes": 342887,
       "zip_crc_ok": true,
       "unit": "millimeter",
       "expected_mesh_count": 51,

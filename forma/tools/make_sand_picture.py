@@ -300,15 +300,53 @@ def printed_screw(name: str, d: float, length: float, head_d: float,
             spring_d, wire, pitch = 2.2, 0.7, 0.8
         else:
             spring_d, wire, pitch = 2.4, 0.5, 0.8
+    # A 0.4 mm FDM nozzle cannot resolve the stock spring primitive's 32
+    # segments per turn by 16 sides.  Twelve path steps per turn and a
+    # hexagonal wire section keep the thread printable while cutting the
+    # complete print scene from roughly 489k to about 150k triangles.
+    turns = length / pitch
+    steps = max(12, int(math.ceil(turns * 12)))
+    radius = spring_d / 2.0
+    path = []
+    for i in range(steps + 1):
+        t = i / steps
+        angle = 2.0 * math.pi * turns * t
+        path.append((x + radius * math.cos(angle),
+                     y + radius * math.sin(angle), z + length * t))
+    path_text = "[" + ",".join(
+        f"[{f(px)},{f(py)},{f(pz)}]" for px, py, pz in path) + "]"
     top = z + length
     return [
-        f"{name}_core = cylinder radius={f(core_r)} height={f(length)} at=[{f(x)},{f(y)},{f(z)}] segments=48",
-        f"{name}_rib = spring diameter={f(spring_d)} wire={f(wire)} turns={f(round(length/pitch, 1))} "
-        f"pitch={f(pitch)} at=[{f(x)},{f(y)},{f(z)}]",
+        f"{name}_core = cylinder radius={f(core_r)} height={f(length)} at=[{f(x)},{f(y)},{f(z)}] segments=32",
+        f"{name}_rib = sweep path={path_text} radius={f(wire/2.0)} sides=6 round_caps=0",
         f"{name}_head = lathe points=[[0,{f(top)}],[{f(head_d/2)},{f(top)}],"
-        f"[{f(head_d/2)},{f(top+shoulder)}],[{f(head_d*0.4)},{f(top+head_h)}],[0,{f(top+head_h)}]] segments=64",
+        f"[{f(head_d/2)},{f(top+shoulder)}],[{f(head_d*0.4)},{f(top+head_h)}],[0,{f(top+head_h)}]] segments=40",
         f"{name}_head_placed = translate [{name}_head] offset=[{f(x)},{f(y)},0]",
         f"{name} = union [{name}_core,{name}_rib,{name}_head_placed]",
+    ]
+
+
+def display_screw(name: str, d: float, length: float, head_d: float,
+                  x: float = 0.0, y: float = 0.0, z: float = 0.0) -> list[str]:
+    """Lightweight assembly-view fastener.
+
+    The complete helical thread is generated only in the printable layout.
+    Keeping a smooth, dimensionally equivalent shaft in assembled views avoids
+    spending most of the viewer's memory and GPU budget on hidden thread faces.
+    """
+    shaft_r = 1.15 if d <= 2.6 else 1.35
+    if d <= 2.6:
+        head_h, shoulder = 1.92, 1.2
+    else:
+        head_h, shoulder = 2.22, 1.4
+    top = z + length
+    return [
+        f"{name}_core = cylinder radius={f(shaft_r)} height={f(length)} "
+        f"at=[{f(x)},{f(y)},{f(z)}] segments=20",
+        f"{name}_head = lathe points=[[0,{f(top)}],[{f(head_d/2)},{f(top)}],"
+        f"[{f(head_d/2)},{f(top+shoulder)}],[{f(head_d*0.4)},{f(top+head_h)}],[0,{f(top+head_h)}]] segments=32",
+        f"{name}_head_placed = translate [{name}_head] offset=[{f(x)},{f(y)},0]",
+        f"{name} = union [{name}_core,{name}_head_placed]",
     ]
 
 
@@ -358,7 +396,7 @@ def tray(prefix: str) -> list[str]:
     for i in range(6):
         ang = math.radians(60 * i)
         x, y = 56 * math.cos(ang), 56 * math.sin(ang)
-        a.extend(printed_screw(f"{prefix}_cover_screw_{i+1}", 2.5, 12.4, 4.5, x, y, 3.8))
+        a.extend(display_screw(f"{prefix}_cover_screw_{i+1}", 2.5, 12.4, 4.5, x, y, 3.8))
     return a
 
 
@@ -471,7 +509,7 @@ def housing() -> list[str]:
     for i in range(6):
         ang = math.radians(60 * i + 30)
         x, y = 62.5 * math.cos(ang), 62.5 * math.sin(ang)
-        a.extend(printed_screw(f"housing_screw_{i+1}", 3, 25, 6, x, y, -7))
+        a.extend(display_screw(f"housing_screw_{i+1}", 3, 25, 6, x, y, -7))
     return a
 
 
@@ -524,7 +562,7 @@ def stand() -> list[str]:
     add("axle_cap_r = difference [cap_blank,cap_bore,cap_screw_clear]")
     add("axle_cap_l = mirror [axle_cap_r] plane=x keep=false")
     add("show axle_cap_r")
-    for line in printed_screw("cap_screw_blank", 3, 12, 6, 0, 0, 0):
+    for line in display_screw("cap_screw_blank", 3, 12, 6, 0, 0, 0):
         add(line)
     add("cap_screw_x = rotate [cap_screw_blank] angle=90 axis=y")
     add("cap_screw_r = translate [cap_screw_x] offset=[80,0,0]")
@@ -671,7 +709,7 @@ def assembly_content() -> str:
         x = 78 if side == "r" else -78
         for i, z in enumerate((14, -14), 1):
             name = f"clip_screw_{side}_{i}"
-            for line in printed_screw(f"{name}_blank", 2.5, 20, 4.5, 0, 0, 0):
+            for line in display_screw(f"{name}_blank", 2.5, 20, 4.5, 0, 0, 0):
                 a(line)
             a(f"{name}_y = rotate [{name}_blank] angle=-90 axis=x")
             a(f"{name}_placed = translate [{name}_y] offset=[{f(x)},-7,{f(z)}]")
@@ -698,7 +736,7 @@ def _emit_service_clip_screws(a, dz: float) -> None:
         x = 78 if side == "r" else -78
         for i, z in enumerate((14, -14), 1):
             name = f"clip_screw_{side}_{i}"
-            for line in printed_screw(f"{name}_blank", 2.5, 20, 4.5, 0, 0, 0):
+            for line in display_screw(f"{name}_blank", 2.5, 20, 4.5, 0, 0, 0):
                 a(line)
             a(f"{name}_y = rotate [{name}_blank] angle=-90 axis=x")
             a(f"{name}_placed = translate [{name}_y] offset=[{f(x)},-7,{f(z)}]")
