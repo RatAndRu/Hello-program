@@ -1,0 +1,41 @@
+{
+  "zip_crc_ok": true,
+  "unit_millimeter": true,
+  "mesh_count": 1,
+  "watertight": true,
+  "is_volume": true,
+  "winding_consistent": true,
+  "bounds_mm": [
+    [
+      -113.0,
+      -53.0,
+      0.0
+    ],
+    [
+      113.0,
+      53.0,
+      8.0
+    ]
+  ],
+  "size_mm": [
+    226.0,
+    106.0,
+    8.0
+  ],
+  "size_matches_226_106_8": true,
+  "volume_mm3": 161448.4582316646,
+  "surface_area_mm2": 54881.54605844618,
+  "triangles": 1972,
+  "vertices": 988,
+  "connected_components": 1,
+  "z_levels_mm": [
+    0.0,
+    3.0,
+    4.0,
+    4.00001,
+    5.0,
+    8.0
+  ],
+  "file_bytes": 20559,
+  "pass": true
+}
