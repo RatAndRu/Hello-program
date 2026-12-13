@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1680" height="1188" viewBox="0 0 1680 1188">
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#175d8c"/></marker>
+<pattern id="hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="10" stroke="#53616e" stroke-width="1.1"/></pattern>
+</defs>
+<rect x="0" y="0" width="1680" height="1188" fill="#ffffff" stroke="none" stroke-width="0" />
+<rect x="28" y="28" width="1624" height="1132" fill="none" stroke="#17212b" stroke-width="3" />
+<rect x="38" y="38" width="1604" height="1112" fill="none" stroke="#53616e" stroke-width="1" />
+<text x="62" y="78" fill="#17212b" font-size="30" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="700"  style="paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round">ПЛАСТИНА С БОРТИКОМ И ЦЕНТРАЛЬНЫМ ВЫСТУПОМ</text>
+<text x="62" y="108" fill="#53616e" font-size="20" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="400"  style="paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round">Чертёж · размеры в миллиметрах · без 3D-модели</text>
+<text x="1618" y="78" fill="#17212b" font-size="24" text-anchor="end" font-family="DejaVu Sans, Arial, sans-serif" font-weight="700"  style="paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round">PL-226-106-01</text>
+<text x="1618" y="108" fill="#53616e" font-size="20" text-anchor="end" font-family="DejaVu Sans, Arial, sans-serif" font-weight="400"  style="paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round">Лист A3 · масштаб 1:1</text>
+<text x="1054.0" y="600" fill="#17212b" font-size="18" text-anchor="end" font-family="DejaVu Sans, Arial, sans-serif" font-weight="700"  style="paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round">ВИД СВЕРХУ · СТОРОНА УГЛУБЛЕНИЯ</text>
+<path d="M 174.0,154.0 H 1030.0 A 24,24 0 0 1 1054.0,178.0 V 554.0 A 24,24 0 0 1 1030.0,578.0 H 174.0 A 24,24 0 0 1 150.0,554.0 V 178.0 A 24,24 0 0 1 174.0,154.0 Z" fill="#faf9f6" stroke="#17212b" stroke-width="2" />
+<path d="M 174.0,154.0 H 1030.0 A 24,24 0 0 1 1054.0,178.0 V 554.0 A 24,24 0 0 1 1030.0,578.0 H 174.0 A 24,24 0 0 1 150.0,554.0 V 178.0 A 24,24 0 0 1 174.0,154.0 Z M 174.0,170.0 H 1030.0 A 8,8 0 0 1 1038.0,178.0 V 554.0 A 8,8 0 0 1 1030.0,562.0 H 174.0 A 8,8 0 0 1 166.0,554.0 V 178.0 A 8,8 0 0 1 174.0,170.0 Z" fill="#eee7dc" stroke="none" stroke-width="0" fill-rule="evenodd"/>
+<path d="M 174.0,170.0 H 1030.0 A 8,8 0 0 1 1038.0,178.0 V 554.0 A 8,8 0 0 1 1030.0,562.0 H 174.0 A 8,8 0 0 1 166.0,554.0 V 178.0 A 8,8 0 0 1 174.0,170.0 Z M 193.0,210.0 H 1011.0 A 3,3 0 0 1 1014.0,213.0 V 519.0 A 3,3 0 0 1 1011.0,522.0 H 193.0 A 3,3 0 0 1 190.0,519.0 V 213.0 A 3,3 0 0 1 193.0,210.0 Z" fill="#dceef5" stroke="none" stroke-width="0" fill-rule="evenodd"/>
+<path d="M 174.0,158.0 H 1030.0 A 20,20 0 0 1 1050.0,178.0 V 554.0 A 20,20 0 0 1 1030.0,574.0 H 174.0 A 20,20 0 0 1 154.0,554.0 V 178.0 A 20,20 0 0 1 174.0,158.0 Z" fill="none" stroke="#53616e" stroke-width="1.2" />
+<path d="M 174.0,170.0 H 1030.0 A 8,8 0 0 1 1038.0,178.0 V 554.0 A 8,8 0 0 1 1030.0,562.0 H 174.0 A 8,8 0 0 1 166.0,554.0 V 178.0 A 8,8 0 0 1 174.0,170.0 Z" fill="none" stroke="#17212b" stroke-width="2" />
+<path d="M 193.0,210.0 H 1011.0 A 3,3 0 0 1 1014.0,213.0 V 519.0 A 3,3 0 0 1 1011.0,522.0 H 193.0 A 3,3 0 0 1 190.0,519.0 V 213.0 A 3,3 0 0 1 193.0,210.0 Z" fill="none" stroke="#53616e" stroke-width="1.4" stroke-dasharray="9 6" />
+<rect x="188.0" y="202.0" width="828.0" height="328.0" fill="#f6dfbd" stroke="#9c5b16" stroke-width="3" />
+<line x1="602.0" y1="130.0" x2="602.0" y2="602.0" stroke="#53616e" stroke-width="1.2" stroke-dasharray="18 7 4 7" />
+<line x1="126.0" y1="366.0" x2="1078.0" y2="366.0" stroke="#53616e" stroke-width="1.2" stroke-dasharray="18 7 4 7" />
+<text x="614.0" y="354.0" fill="#53616e" font-size="16" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="400"  style="paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round">ЦЕНТР</text>
+<line x1="150.0" y1="578.0" x2="150.0" y2="649" stroke="#53616e" stroke-width="1.2" />
+<line x1="1054.0" y1="578.0" x2="1054.0" y2="649" stroke="#53616e" stroke-width="1.2" />
+<line x1="150.0" y1="642" x2="1054.0" y2="642" stroke="#175d8c" stroke-width="1.5" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+<text x="602.0" y="634" fill="#175d8c" font-size="21" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-weight="600"  style="paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round">226</text>
+<line x1="150.0" y1="154.0" x2="85" y2="154.0" stroke="#53616e" stroke-width="1.2" />
+<line x1="150.0" y1="578.0" x2="85" y2="578.0" stroke="#53616e" stroke-width="1.2" />
+<line x1="92" y1="154.0" x2="92" y2="578.0" stroke="#175d8c" stroke-width="1.5" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+<text x="83" y="366.0" fill="#175d8c" font-size="21" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-weight="600" transform="rotate(-90 83 366.0)"  style="paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round">106</text>
+<line x1="188.0" y1="202.0" x2="188.0" y2="125" stroke="#53616e" stroke-width="1.2" />
+<line x1="1016.0" y1="202.0" x2="1016.0" y2="125" stroke="#53616e" stroke-width="1.2" />
+<line x1="188.0" y1="132" x2="1016.0" y2="132" stroke="#175d8c" stroke-width="1.5" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+<text x="602.0" y="124" fill="#175d8c" font-size="21" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-weight="600"  style="paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round">207 · ВЫСТУП</text>
+<line x1="1016.0" y1="202.0" x2="1109" y2="202.0" stroke="#53616e" stroke-width="1.2" />
+<line x1="1016.0" y1="530.0" x2="1109" y2="530.0" stroke="#53616e" stroke-width="1.2" />
+<line x1="1102" y1="202.0" x2="1102" y2="530.0" stroke="#175d8c" stroke-width="1.5" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+<text x="1093" y="366.0" fill="#175d8c" font-size="21" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-weight="600" transform="rotate(-90 1093 366.0)"  style="paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round">82 · ВЫСТУП</text>
+<line x1="150.0" y1="578.0" x2="150.0" y2="615" stroke="#53616e" stroke-width="1.2" />
+<line x1="166.0" y1="578.0" x2="166.0" y2="615" stroke="#53616e" stroke-width="1.2" />
+<line x1="150.0" y1="608" x2="166.0" y2="608" stroke="#175d8c" stroke-width="1.5" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+<text x="158.0" y="600" fill="#175d8c" font-size="21" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-weight="600"  style="paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round">4 · БОРТИК</text>
+<line x1="166.0" y1="578.0" x2="166.0" y2="695" stroke="#53616e" stroke-width="1.2" />
+<line x1="190.0" y1="578.0" x2="190.0" y2="695" stroke="#53616e" stroke-width="1.2" />
+<line x1="166.0" y1="688" x2="190.0" y2="688" stroke="#175d8c" stroke-width="1.5" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+<text x="178.0" y="680" fill="#175d8c" font-size="21" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-weight="600"  style="paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round">6 · УГЛУБЛЕНИЕ</text>
+<line x1="150.0" y1="154.0" x2="55" y2="154.0" stroke="#53616e" stroke-width="1.2" />
+<line x1="150.0" y1="170.0" x2="55" y2="170.0" stroke="#53616e" stroke-width="1.2" />
+<line x1="62" y1="154.0" x2="62" y2="170.0" stroke="#175d8c" stroke-width="1.5" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+<text x="53" y="162.0" fill="#175d8c" font-size="21" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-weight="600" transform="rotate(-90 53 162.0)"  style="paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round">4</text>
+<line x1="1054.0" y1="170.0" x2="1147" y2="170.0" stroke="#53616e" stroke-width="1.2" />
+<line x1="1054.0" y1="210.0" x2="1147" y2="210.0" stroke="#53616e" stroke-width="1.2" />
+<line x1="1140" y1="170.0" x2="1140" y2="210.0" stroke="#175d8c" stroke-width="1.5" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+<text x="1131" y="190.0" fill="#175d8c" font-size="21" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-weight="600" transform="rotate(-90 1131 190.0)"  style="paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round">10 · УГЛУБЛЕНИЕ</text>
+<line x1="1033" y1="166" x2="1007" y2="178" stroke="#9c5b16" stroke-width="1.5" marker-start="url(#arrow)"/>
+<line x1="1007" y1="178" x2="1008" y2="192" stroke="#9c5b16" stroke-width="1.5" />
+<text x="1000" y="198" fill="#9c5b16" font-size="17" text-anchor="end" font-family="DejaVu Sans, Arial, sans-serif" font-weight="500"  style="paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round">R6 · ФАССКА 1×45°</text>
+<text x="150" y="714" fill="#17212b" font-size="22" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="700"  style="paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round">РАЗРЕЗ A–A · ПО ДЛИНЕ · ТОЛЩИНЫ В ТОМ ЖЕ МАСШТАБЕ</text>
+<path d="M 150.00,830.00 L 150.00,814.00 L 154.00,810.00 L 166.00,810.00 L 166.00,818.00 L 188.00,818.00 L 188.00,798.00 L 1016.00,798.00 L 1016.00,818.00 L 1038.00,818.00 L 1038.00,810.00 L 1050.00,810.00 L 1054.00,814.00 L 1054.00,830.00 Z" fill="url(#hatch)" stroke="#17212b" stroke-width="2.4" />
+<line x1="130.0" y1="830.0" x2="1074.0" y2="830.0" stroke="#17212b" stroke-width="2" />
+<line x1="150.0" y1="810.0" x2="85" y2="810.0" stroke="#53616e" stroke-width="1.2" />
+<line x1="150.0" y1="830.0" x2="85" y2="830.0" stroke="#53616e" stroke-width="1.2" />
+<line x1="92" y1="810.0" x2="92" y2="830.0" stroke="#175d8c" stroke-width="1.5" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+<text x="83" y="820.0" fill="#175d8c" font-size="21" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-weight="600" transform="rotate(-90 83 820.0)"  style="paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round">5</text>
+<line x1="166.0" y1="818.0" x2="51" y2="818.0" stroke="#53616e" stroke-width="1.2" />
+<line x1="166.0" y1="830.0" x2="51" y2="830.0" stroke="#53616e" stroke-width="1.2" />
+<line x1="58" y1="818.0" x2="58" y2="830.0" stroke="#175d8c" stroke-width="1.5" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+<text x="49" y="824.0" fill="#175d8c" font-size="21" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-weight="600" transform="rotate(-90 49 824.0)"  style="paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round">3</text>
+<line x1="1016.0" y1="798.0" x2="1097" y2="798.0" stroke="#53616e" stroke-width="1.2" />
+<line x1="1016.0" y1="830.0" x2="1097" y2="830.0" stroke="#53616e" stroke-width="1.2" />
+<line x1="1090" y1="798.0" x2="1090" y2="830.0" stroke="#175d8c" stroke-width="1.5" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+<text x="1081" y="814.0" fill="#175d8c" font-size="21" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-weight="600" transform="rotate(-90 1081 814.0)"  style="paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round">8 · ВЫСТУП</text>
+<text x="1054.0" y="864.0" fill="#53616e" font-size="18" text-anchor="end" font-family="DejaVu Sans, Arial, sans-serif" font-weight="400"  style="paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round">226 · ГАБАРИТ</text>
+<text x="174.0" y="809.0" fill="#53616e" font-size="16" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="400"  style="paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round">ДНО УГЛУБЛЕНИЯ</text>
+<text x="1016.0" y="788.0" fill="#9c5b16" font-size="16" text-anchor="end" font-family="DejaVu Sans, Arial, sans-serif" font-weight="400"  style="paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round">ВЕРХ ВЫСТУПА</text>
+<text x="156.0" y="780.0" fill="#53616e" font-size="16" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="400"  style="paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round">БОРТИК ШИРИНОЙ 4</text>
+<text x="1190.0" y="714" fill="#17212b" font-size="22" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="700"  style="paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round">РАЗРЕЗ B–B · ПО ШИРИНЕ</text>
+<path d="M 1190.00,830.00 L 1190.00,814.00 L 1194.00,810.00 L 1246.00,810.00 L 1246.00,818.00 L 1238.00,818.00 L 1238.00,798.00 L 1566.00,798.00 L 1566.00,818.00 L 1558.00,818.00 L 1558.00,810.00 L 1610.00,810.00 L 1614.00,814.00 L 1614.00,830.00 Z" fill="url(#hatch)" stroke="#17212b" stroke-width="2.4" />
+<line x1="1175.0" y1="830.0" x2="1629.0" y2="830.0" stroke="#17212b" stroke-width="2" />
+<line x1="1190.0" y1="830.0" x2="1190.0" y2="877" stroke="#53616e" stroke-width="1.2" />
+<line x1="1614.0" y1="830.0" x2="1614.0" y2="877" stroke="#53616e" stroke-width="1.2" />
+<line x1="1190.0" y1="870" x2="1614.0" y2="870" stroke="#175d8c" stroke-width="1.5" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+<text x="1402.0" y="862" fill="#175d8c" font-size="21" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-weight="600"  style="paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round">106</text>
+<line x1="1190.0" y1="798.0" x2="1141.0" y2="798.0" stroke="#53616e" stroke-width="1.2" />
+<line x1="1190.0" y1="830.0" x2="1141.0" y2="830.0" stroke="#53616e" stroke-width="1.2" />
+<line x1="1148.0" y1="798.0" x2="1148.0" y2="830.0" stroke="#175d8c" stroke-width="1.5" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+<text x="1139.0" y="814.0" fill="#175d8c" font-size="21" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-weight="600" transform="rotate(-90 1139.0 814.0)"  style="paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round">8</text>
+<text x="1402.0" y="788.0" fill="#9c5b16" font-size="17" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-weight="400"  style="paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round">ВЫСТУП 82</text>
+<text x="1402.0" y="888.0" fill="#53616e" font-size="16" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-weight="400"  style="paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round">УГЛУБЛЕНИЕ 10 ОТ БОРТИКА С КАЖДОЙ СТОРОНЫ</text>
+<line x1="55" y1="920" x2="1070" y2="920" stroke="#53616e" stroke-width="1.2" />
+<text x="62" y="952" fill="#17212b" font-size="21" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="700"  style="paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round">ПРИМЕЧАНИЯ</text>
+<text x="66" y="978" fill="#17212b" font-size="17" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="400"  style="paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round">1. Габарит пластины: 226 × 106 мм. Все размеры — в миллиметрах.</text>
+<text x="66" y="1006" fill="#9c5b16" font-size="17" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="400"  style="paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round">2. Допущение: наружные углы R6; фаска 1×45° по верхней наружной кромке.</text>
+<text x="66" y="1034" fill="#9c5b16" font-size="17" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="400"  style="paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round">3. Допущение: выступ 207 × 82 мм — со стороны углубления, по центру.</text>
+<text x="66" y="1062" fill="#9c5b16" font-size="17" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="400"  style="paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round">4. Допущение: 8 мм — общая толщина выступа от нижней базы, то есть на 5 мм выше дна углубления.</text>
+<text x="66" y="1090" fill="#9c5b16" font-size="17" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="400"  style="paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round">5. Выступ заходит на дно углубления: 0,5 мм на сторону по длине и 2 мм на сторону по ширине.</text>
+<text x="66" y="1118" fill="#17212b" font-size="17" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="400"  style="paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round">6. Неуказанные допуски и материал — по согласованию.</text>
+<rect x="1100" y="920" width="540" height="228" fill="none" stroke="#17212b" stroke-width="2" />
+<line x1="1100" y1="984" x2="1640" y2="984" stroke="#17212b" stroke-width="1.5" />
+<line x1="1100" y1="1048" x2="1640" y2="1048" stroke="#17212b" stroke-width="1.5" />
+<line x1="1430" y1="1048" x2="1430" y2="1148" stroke="#17212b" stroke-width="1.5" />
+<text x="1118" y="959" fill="#17212b" font-size="24" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="700"  style="paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round">ПЛАСТИНА 226 × 106</text>
+<text x="1118" y="1013" fill="#53616e" font-size="20" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="400"  style="paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round">Материал: не задан</text>
+<text x="1118" y="1038" fill="#53616e" font-size="18" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="400"  style="paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round">Масса: не рассчитывалась</text>
+<text x="1118" y="1079" fill="#53616e" font-size="17" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="400"  style="paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round">Разработал</text>
+<text x="1118" y="1114" fill="#17212b" font-size="20" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="400"  style="paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round">Arena · Agent Mode</text>
+<text x="1448" y="1079" fill="#53616e" font-size="17" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="400"  style="paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round">Лист</text>
+<text x="1448" y="1117" fill="#17212b" font-size="24" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="700"  style="paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round">1 / 1</text>
+<text x="1118" y="1140" fill="#53616e" font-size="16" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="400"  style="paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round">Формат A3 · 420 × 297 мм</text>
+</svg>
