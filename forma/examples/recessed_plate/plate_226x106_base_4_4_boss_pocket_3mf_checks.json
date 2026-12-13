@@ -1,0 +1,58 @@
+{
+  "zip_crc_ok": true,
+  "unit_millimeter": true,
+  "mesh_count": 1,
+  "watertight": true,
+  "is_volume": true,
+  "winding_consistent": true,
+  "bounds_mm": [
+    [
+      -113.0,
+      -53.0,
+      0.0
+    ],
+    [
+      113.0,
+      53.0,
+      8.0
+    ]
+  ],
+  "size_mm": [
+    226.0,
+    106.0,
+    8.0
+  ],
+  "size_matches_226_106_8": true,
+  "volume_mm3": 128232.94087089853,
+  "surface_area_mm2": 53964.99599077486,
+  "triangles": 1204,
+  "vertices": 604,
+  "connected_components": 1,
+  "z_levels_mm": [
+    0.0,
+    3.4,
+    3.40001,
+    4.4,
+    5.0,
+    8.0
+  ],
+  "file_bytes": 13391,
+  "pass": true,
+  "variant": "base_4_4_with_boss_pocket",
+  "base_thickness_mm": 4.4,
+  "base_thickness_before_mm": 5.0,
+  "boss_size_mm": [
+    207.0,
+    82.0
+  ],
+  "inner_rim_width_mm": 8.0,
+  "pocket_size_mm": [
+    191.0,
+    66.0
+  ],
+  "pocket_depth_mm": 3.0,
+  "pocket_floor_above_bottom_mm": 5.0,
+  "pocket_floor_above_base_top_mm": 0.5999999999999996,
+  "boss_top_above_bottom_mm": 8.0,
+  "boss_height_above_base_mm": 3.5999999999999996
+}
