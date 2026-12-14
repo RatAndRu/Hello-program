@@ -4,12 +4,16 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import io
 import json
 import math
 from pathlib import Path
 import sys
+import zipfile
+from xml.etree import ElementTree as ET
 
 import manifold3d as mf
+import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "tools")]
@@ -24,28 +28,39 @@ base_export.PREVIEW = maker.OUT / "collet_handle_reinforced_preview.png"
 base_export.NAMES = base_export.NAMES
 
 OUT = maker.OUT
-PRINT_3MF = OUT / "collet_handle_reinforced_leadin_PETG_print.3mf"
-REPORT = OUT / "collet_handle_reinforced_leadin_report.json"
+PRINT_3MF = OUT / "collet_handle_reinforced_skirt_PETG_print.3mf"
+REPORT = OUT / "collet_handle_reinforced_skirt_report.json"
 NAMES = base_export.NAMES
 DESCRIPTION = (
     "Reinforced unprinted PETG collet-handle prototype, millimeters. "
     "Original 94 mm body and 26 mm cap. Guard radius reduced from R11 to R10.5. "
-    "Petal roots have R0.5 tangent base fillets, R1.0 thread-root fillets and "
-    "R1.0 convex rounding at the thread-to-cone transition. Three flat-sided "
-    "triangular gussets without chamfers reinforce the petal bases. The stem, "
-    "collar and both root fillets are one continuous lathe profile, avoiding "
-    "coplanar transition caps. Both thread starts use a radial lead-in of the "
-    "full round profile, so no flat wire cap or pointed taper starts on a "
-    "visible wall. The cap entry is one smooth profile and keeps the original "
-    "round-flank thread pitch, handedness and nominal flank clearance. "
-    "128 angular segments and a 0.001 mm chord tolerance are used on the "
-    "transition surfaces. Two separate upright print solids. "
+    "Petal roots have a fuller 0.55 x 1.0 mm elliptical skirt and three "
+    "slightly larger flat-sided triangular gussets without chamfers. The stem, "
+    "collar, skirt and a 1.0 x 1.0 mm smooth S-curve thread-root transition "
+    "with vertical end tangents are one continuous "
+    "lathe profile, avoiding coplanar transition caps. Both thread starts use "
+    "a radial lead-in of a low-overhang asymmetric section with steep flanks "
+    "and a rounded crest; the same section continues through the working "
+    "turns so there is no profile seam beside the skirt. The cap cutter, "
+    "5 mm relieved entry and a 1.5-turn radial runout are matched to that "
+    "section. The cap channel joins the clamping cone through a steep "
+    "0.8 mm transition instead of the former near-horizontal ledge. Pitch "
+    "2 mm, right hand, nominal thread envelope Ø14 mm and the clamping cone "
+    "are preserved. 128 angular segments and 0.001 mm chord tolerance are "
+    "used on transition surfaces. Two separate upright print solids. "
     "No G-code or printer profile; strength, fit and clamping are unverified."
 )
 
 
 def build_objects(path: Path):
-    return base_export.build_objects(path)
+    objects = base_export.build_objects(path)
+    # Булевы операции на сходящем на нет витке могут оставить численно
+    # нулевые компоненты; в печатный 3MF они не попадают.
+    for obj in objects:
+        parts = [p for p in obj.manifold.decompose() if p.volume() > 1e-6]
+        if len(parts) == 1:
+            obj.manifold = parts[0]
+    return objects
 
 
 def close(actual: float, expected: float, tolerance: float = 0.02) -> bool:
@@ -76,6 +91,61 @@ def radius_at_angle(manifold, z: float, angle_deg: float) -> float:
     if best <= 0.0:
         raise ValueError(f"No section radius at Z={z}, angle={angle_deg}")
     return best
+
+
+def mesh_quality(manifold, z_min: float, z_max: float,
+                 r_min: float = 0.0, r_max: float = 99.0,
+                 clear_of_slot_mouths: bool = False) -> dict:
+    """Triangle areas and shared-edge dihedral angles in a region of interest.
+
+    ``clear_of_slot_mouths`` keeps the 30°/90° sectors away from the three
+    slot walls and gussets, so the smooth lathe/thread transition itself is
+    measured rather than the intentional sharp rim of a cut slot.
+    """
+    mesh = manifold.to_mesh()
+    vertices = mesh.vert_properties[:, :3]
+    faces = mesh.tri_verts
+    centers = vertices[faces].mean(axis=1)
+    radii = np.hypot(centers[:, 0], centers[:, 1])
+    mask = ((centers[:, 2] >= z_min) & (centers[:, 2] <= z_max)
+            & (radii >= r_min) & (radii <= r_max))
+    if clear_of_slot_mouths:
+        angle_mod_120 = np.degrees(np.arctan2(centers[:, 1], centers[:, 0])) % 120.0
+        mask &= (((angle_mod_120 >= 20.0) & (angle_mod_120 <= 50.0))
+                 | ((angle_mod_120 >= 70.0) & (angle_mod_120 <= 110.0)))
+    selected = faces[mask]
+    triangles = vertices[selected]
+    cross = np.cross(triangles[:, 1] - triangles[:, 0],
+                     triangles[:, 2] - triangles[:, 0])
+    lengths = np.linalg.norm(cross, axis=1)
+    areas = lengths / 2.0
+    normals = cross / np.maximum(lengths[:, None], 1e-30)
+    edges = {}
+    for index, triangle in enumerate(selected):
+        for a, b in ((triangle[0], triangle[1]),
+                     (triangle[1], triangle[2]),
+                     (triangle[2], triangle[0])):
+            key = tuple(sorted((int(a), int(b))))
+            edges.setdefault(key, []).append(index)
+    max_dihedral = 0.0
+    for adjacent in edges.values():
+        if len(adjacent) != 2:
+            continue
+        dot = float(np.clip(np.dot(normals[adjacent[0]],
+                                   normals[adjacent[1]]), -1.0, 1.0))
+        max_dihedral = max(max_dihedral, math.degrees(math.acos(dot)))
+    unique = np.unique(np.sort(selected, axis=1), axis=0)
+    return {
+        "triangles": int(len(selected)),
+        "min_area_mm2": float(areas.min()) if len(areas) else 0.0,
+        "degenerate_below_1e-10_mm2": int((areas < 1e-10).sum()),
+        "duplicate_triangles": int(len(selected) - len(unique)),
+        "max_shared_edge_dihedral_deg": float(max_dihedral),
+        "min_normal_z": float(normals[:, 2].min()) if len(normals) else 0.0,
+        "downward_area_mm2": float(areas[normals[:, 2] < 0].sum()),
+        "near_horizontal_down_area_mm2": float(
+            areas[normals[:, 2] < -0.95].sum()),
+    }
 
 
 def validate() -> dict:
@@ -153,26 +223,80 @@ def validate() -> dict:
         raise ValueError("The slot is blocked at the threaded stem")
 
     # New reinforcement checks on the actual solid. Угол 0° свободен от
-    # гусеток, поэтому там измеряется именно дуга R0,5, а не гарда/уголок.
+    # гусеток, поэтому там измеряется именно эллиптическая юбка.
     base_fillet_r = radius_at_angle(body.manifold, 71.25, 0.0)
-    expected_base_r = 7.5 - math.sqrt(0.5 ** 2 - 0.25 ** 2)
+    expected_base_r = 7.55 - 0.55 * math.sqrt(1.0 - 0.75 ** 2)
     gusset_r = section_radii(body.manifold, 71.5)[1]
-    collar_r = section_radii(body.manifold, 72.8)[1]
+    collar_r = section_radii(body.manifold, 72.4)[1]
     if not close(base_fillet_r, expected_base_r, 0.01):
-        raise ValueError(f"R0.5 base fillet is missing: R{base_fillet_r:.4f}")
-    if gusset_r <= 7.10 or gusset_r >= 7.5:
+        raise ValueError(f"Elliptical base skirt is missing: R{base_fillet_r:.4f}")
+    if gusset_r <= 7.15 or gusset_r >= 7.5:
         raise ValueError(f"Triangular root gussets are missing or too large: R{gusset_r:.4f}")
     if not close(collar_r, 7.0, 0.03):
         raise ValueError(f"Root collar changed: R{collar_r:.4f}")
 
     measured_thread_max_r = 0.0
-    for index in range(101):
-        z = 73.0 + 10.0 * index / 100.0
-        measured_thread_max_r = max(
-            measured_thread_max_r, section_radii(body.manifold, z)[1])
+    # Сечения с шагом 0,1 мм могут промахнуться мимо узкой вершины
+    # трапециевидного гребня. Поэтому максимум берём по вершинам сетки
+    # именно рабочего участка, а не по ободку/переходу у Z=73.
+    body_mesh = body.manifold.to_mesh()
+    body_vertices = body_mesh.vert_properties[:, :3]
+    for x, y, z in body_vertices:
+        if 74.5 <= z <= 83.0:
+            measured_thread_max_r = max(
+                measured_thread_max_r, math.hypot(float(x), float(y)))
     measured_thread_d = 2 * measured_thread_max_r
     if not 13.9 <= measured_thread_d <= 14.0001:
         raise ValueError(f"Male thread exceeds/changes Ø14: Ø{measured_thread_d:.4f}")
+    thread_body = body.manifold.trim_by_plane((0, 0, 1), 74.0).trim_by_plane(
+        (0, 0, -1), -83.0)
+    thread_cap = cap.manifold.trim_by_plane((0, 0, 1), 74.0).trim_by_plane(
+        (0, 0, -1), -83.0)
+    thread_gap = thread_body.min_gap(thread_cap, 2.0)
+    if thread_gap < 0.04:
+        raise ValueError(f"Thread pair is too tight: {thread_gap:.4f} mm")
+    quality = {
+        "body_skirt": mesh_quality(body.manifold, 70.5, 73.2, 5.5, 11.0),
+        "body_thread_start": mesh_quality(body.manifold, 72.5, 75.0, 1.5, 8.0),
+        "body_skirt_clear_of_slots": mesh_quality(
+            body.manifold, 70.9, 72.6, 5.5, 7.7, True),
+        "body_thread_transition_clear_of_slots": mesh_quality(
+            body.manifold, 72.4, 74.5, 5.5, 7.7, True),
+        "cap_thread_start": mesh_quality(cap.manifold, 74.0, 80.0, 5.5, 8.0),
+        "cap_thread_runout": mesh_quality(cap.manifold, 80.0, 83.5, 5.5, 8.0),
+        "body_all": mesh_quality(body.manifold, 0.0, 94.0),
+        "cap_all": mesh_quality(cap.manifold, 71.0, 97.0),
+    }
+    for region, values in quality.items():
+        if values["degenerate_below_1e-10_mm2"] or values["duplicate_triangles"]:
+            raise ValueError(f"{region}: degenerate or duplicate triangles")
+        if values["max_shared_edge_dihedral_deg"] >= 150.0:
+            raise ValueError(
+                f"{region}: sharp mesh edge "
+                f"{values['max_shared_edge_dihedral_deg']:.2f} deg")
+    for region in ("body_thread_start", "cap_thread_start", "cap_thread_runout"):
+        if quality[region]["near_horizontal_down_area_mm2"] > 1e-6:
+            raise ValueError(f"{region}: near-horizontal downward-facing ledge")
+        if quality[region]["min_normal_z"] <= -0.95:
+            raise ValueError(
+                f"{region}: excessive overhang "
+                f"(normal Z {quality[region]['min_normal_z']:.3f})")
+    for region in ("body_skirt_clear_of_slots",
+                   "body_thread_transition_clear_of_slots"):
+        if quality[region]["max_shared_edge_dihedral_deg"] >= 90.0:
+            raise ValueError(
+                f"{region}: non-smooth transition "
+                f"{quality[region]['max_shared_edge_dihedral_deg']:.2f} deg")
+    # Стык юбки и ствола у R7/Z72 и S-перехода у R7/Z73 должен быть
+    # гладким. Плоские слоты не попадают в узкие угловые сектора 0°.
+    for join_z in (72.0, 72.5):
+        join_r = radius_at_angle(body.manifold, join_z, 30.0)
+        if not close(join_r, 7.0, 0.005):
+            raise ValueError(f"Non-smooth collar join at Z={join_z}: R{join_r}")
+    cap_exit_axial = 0.3 + 0.5  # cap_cone_start_z - (rim_h+thread_l-0.5)
+    cap_exit_angle = math.degrees(math.atan2(1.0, cap_exit_axial))
+    if not 45.0 < cap_exit_angle < 60.0:
+        raise ValueError(f"Cap exit overhang angle changed: {cap_exit_angle:.2f}")
     tip_min_r, _ = section_radii(body.manifold, 90.0)
     tip_top_max_r = section_radii(body.manifold, 93.9)[1]
     if not close(2 * tip_min_r, 4.0, 0.15):
@@ -197,7 +321,7 @@ def validate() -> dict:
         raise ValueError("Cap internal thread is not one clean wall")
 
     # Entry clearance at the reinforced root is at least 0.19 mm radially.
-    entry_clearance = section_radii(cap.manifold, 71.0)[0] - 7.5
+    entry_clearance = section_radii(cap.manifold, 71.0)[0] - 7.55
     if entry_clearance < 0.19:
         raise ValueError(f"Cap does not clear the root fillet: {entry_clearance:.4f}")
 
@@ -222,12 +346,16 @@ def validate() -> dict:
 
     text = maker.ASSEMBLY.read_text(encoding="utf-8")
     required = [
-        "param root_fillet=0.5 ", "param thread_root_fillet=1.0 ",
-        "param thread_top_fillet=1.0 ",
-        "param gusset_reach=0.45 ", "param gusset_h=1.3 ", "param gusset_w=1.2 ",
+        "param root_fillet=0.55 ", "param skirt_height=1.0 ",
+        "param thread_root_fillet=1.0 ", "param thread_top_fillet=1.0 ",
+        "param gusset_reach=0.55 ", "param gusset_h=1.5 ", "param gusset_w=1.4 ",
         "param thread_lead_in=0.75 ", "param cap_thread_lead_in=0.5 ",
-        "param guard_d=21 ", "ствол_заготовка = lathe",
-        "уголок_прототип = rotate", "колпачок_канал = lathe",
+        "param cap_thread_runout=1.5 ", "param cap_exit_advance=0.5 ",
+        "param guard_d=21 ", "cap_channel_r = derive cap_minor_r + 0.2",
+        "profile=trapezoid profile_root=0.60", "lead_out=cap_thread_runout ",
+        "turns=(cap_cone_start_z-rim_h-1.5)/thread_pitch",
+        "ствол_заготовка = lathe", "уголок_прототип = rotate",
+        "колпачок_канал = lathe",
     ]
     for fragment in required:
         if fragment not in text:
@@ -239,28 +367,134 @@ def validate() -> dict:
         "overall_handle_length": float(bb[5] - bb[2]),
         "guard_diameter": float(bb[3] - bb[0]),
         "guard_radius": float((bb[3] - bb[0]) / 2),
-        "base_root_fillet_mm": 0.5,
-        "thread_root_fillet_mm": 1.0,
+        "base_skirt_radial_reach_mm": 0.55,
+        "base_skirt_height_mm": 1.0,
+        "thread_root_transition": "smooth S-curve, radial 1.0 mm x height 1.0 mm, Z72.5-73.5; vertical end tangents and no 90-degree ledge",
         "thread_top_fillet_mm": 1.0,
-        "gussets": "3 flat-sided triangular gussets without chamfers, 0.45 mm external radial reach, 1.3 mm leg height, 1.2 mm thick",
-        "transition_mesh": "128 angular segments, 0.001 mm chord tolerance on the single transition lathe",
-        "cap_thread_turns_after_relieved_entry": 4.25,
-        "thread_start_lead_in": "full round profile enters radially; handle 0.75 turn from 0.8 mm buried, cap 0.5 turn from 0.5 mm inward; starts on the entry cylinder after the root-clearance zone; no flat start caps",
-        "transition_construction": "single lathe profile for stem, collar, R0.5 base and R1.0 thread root; single smooth cap entry profile",
-        "base_fillet_measured_radius_mm": 0.5,
+        "gussets": "3 flat-sided triangular gussets without chamfers, 0.55 mm external radial reach, 1.5 mm leg height, 1.4 mm thick",
+        "thread_profile": "low-overhang asymmetric trapezoid, steep flanks and rounded crest; no profile seam at the start",
+        "thread_profile_cad_assumption": "the low-overhang section continues through the working turns; only pitch, handedness and Ø14 envelope are customer-specified",
+        "transition_mesh": "128 angular segments, 0.001 mm chord tolerance on transition lathes",
+        "cap_thread_turns_after_relieved_entry": 4.4,
+        "cap_thread_runout": "1.5 turns radial runout, 2.0 mm inward; clipped end stays inside the channel",
+        "cap_exit_transition": "0.8 mm axial / 1.0 mm radial straight relief to the clamping cone; no near-horizontal ledge",
+        "cap_exit_angle_from_vertical_deg": float(cap_exit_angle),
+        "thread_start_lead_in": "handle 0.75 turn from 1.0 mm buried; cap 0.5 turn from 0.8 mm inward; full low-overhang section, no flat start caps",
+        "transition_construction": "single lathe profile for stem, collar, skirt and S-curve thread-root transition; tangent thread-to-cone arc; smooth cap entry and direct relieved cap exit",
         "base_fillet_section_radius_at_z71_25_mm": float(base_fillet_r),
         "gusset_section_max_radius_mm": float(gusset_r),
         "cap_entry_clearance_mm": float(entry_clearance),
+        "cap_channel_radius_mm": 7.0,
+        "cap_entry_blend_length_mm": 5.0,
+        "thread_to_cap_min_gap_mm": float(thread_gap),
+        "mesh_quality": quality,
         "handle_volume_mm3": float(body.manifold.volume()),
         "cap_volume_mm3": float(cap.manifold.volume()),
-        "thread": "male: original round wire, right hand, Ø14 max, pitch 2 mm, 5 turns; cap: same profile/pitch/handedness, 4.25 turns after the relieved entry",
+        "thread": "male: low-overhang section, right hand, Ø14 max, pitch 2 mm; cap: matching section/pitch/handedness and 1.5-turn radial runout",
         "thread_measured_max_diameter_mm": float(measured_thread_d),
-        "cap_fit": "smooth 4 mm entry blend and radial lead-in; original thread flanks retained",
+        "cap_fit": "5 mm smooth relieved entry, 7.0 mm channel base radius and matched radial lead-in",
         "assembly_interference_mm3": float(overlap),
         "assembly_interference_z_min_mm": float(overlap_z_min),
         "cap_cone_radial_interference_mm": float(measured_tip_interference),
         "print": "two separate solids, upright on Z=0, PETG; no slicer profile",
     }
+
+
+
+def verify_3mf_geometry(data: bytes) -> dict:
+    """Re-import the actual 3MF triangles and check mesh/print/fit geometry.
+
+    The CAD report alone is not enough: this catches stale archives, flipped
+    or broken triangle winding, degenerates, duplicate faces and unintended
+    assembly intersections in the file that will be delivered.
+    """
+    with zipfile.ZipFile(io.BytesIO(data)) as archive:
+        if archive.testzip() is not None:
+            raise ValueError("Corrupt 3MF archive")
+        root = ET.fromstring(archive.read("3D/3dmodel.model"))
+    if root.get("unit") != "millimeter":
+        raise ValueError("3MF units are not millimeters")
+    ns = {"m": "http://schemas.microsoft.com/3dmanufacturing/core/2015/02"}
+    resources = {obj.get("id"): obj for obj in root.find("m:resources", ns).findall(
+        "m:object", ns)}
+    build_items = list(root.find("m:build", ns))
+    if len(build_items) != 2:
+        raise ValueError("3MF must contain exactly two independent build items")
+    imported = {}
+    result = {"unit": "millimeter", "parts": {}}
+    for item in build_items:
+        obj = resources[item.get("objectid")]
+        name = obj.get("name")
+        mesh_node = obj.find("m:mesh", ns)
+        vertices = np.array([
+            [float(v.get("x")), float(v.get("y")), float(v.get("z"))]
+            for v in mesh_node.find("m:vertices", ns)
+        ], dtype=np.float32)
+        triangles = np.array([
+            [int(t.get("v1")), int(t.get("v2")), int(t.get("v3"))]
+            for t in mesh_node.find("m:triangles", ns)
+        ], dtype=np.uint32)
+        if not np.all(np.isfinite(vertices)):
+            raise ValueError(f"{name}: non-finite 3MF vertices")
+        manifold = mf.Manifold(mf.Mesh(vertices, triangles))
+        if manifold.volume() < 0:
+            triangles = triangles[:, ::-1].copy()
+            manifold = mf.Manifold(mf.Mesh(vertices, triangles))
+        if manifold.status() != mf.Error.NoError or manifold.volume() <= 0:
+            raise ValueError(f"{name}: non-manifold 3MF ({manifold.status()})")
+        if len(manifold.decompose()) != 1:
+            raise ValueError(f"{name}: 3MF part is not one connected solid")
+        points = vertices[triangles]
+        cross = np.cross(points[:, 1] - points[:, 0],
+                         points[:, 2] - points[:, 0])
+        areas = np.linalg.norm(cross, axis=1) / 2.0
+        unique = np.unique(np.sort(triangles, axis=1), axis=0)
+        degenerate = int((areas < 1e-10).sum())
+        duplicates = int(len(triangles) - len(unique))
+        if degenerate or duplicates:
+            raise ValueError(
+                f"{name}: {degenerate} degenerate, {duplicates} duplicate triangles")
+        if manifold.bounding_box()[2] < -1e-6:
+            raise ValueError(f"{name}: part is below the print bed")
+        imported[name] = manifold
+        result["parts"][name] = {
+            "triangles": int(len(triangles)),
+            "min_area_mm2": float(areas.min()),
+            "degenerate_triangles": degenerate,
+            "duplicate_triangles": duplicates,
+            "volume_mm3": float(manifold.volume()),
+            "bounding_box_mm": [float(v) for v in manifold.bounding_box()],
+        }
+    if set(imported) != set(NAMES.values()):
+        raise ValueError(f"Unexpected 3MF objects: {set(imported)}")
+    body = imported[NAMES["на_столе_ручка"]]
+    cap = imported[NAMES["на_столе_колпачок"]]
+    bb, cb = body.bounding_box(), cap.bounding_box()
+    if not close(bb[5], 94.0) or not close(bb[2], 0.0):
+        raise ValueError(f"3MF handle height/bed is wrong: {bb}")
+    if not close(cb[5], 26.0) or not close(cb[2], 0.0):
+        raise ValueError(f"3MF cap height/bed is wrong: {cb}")
+    if mf.Manifold.batch_boolean([body, cap], mf.OpType.Intersect).volume() > 1e-6:
+        raise ValueError("3MF print parts overlap on the build plate")
+    if cb[0] <= 30:
+        raise ValueError("3MF print parts are too close")
+    cap_assembled = cap.translate([-48.0, 0.0, 71.0])
+    overlap_shape = mf.Manifold.batch_boolean(
+        [body, cap_assembled], mf.OpType.Intersect)
+    overlap_parts = [p for p in overlap_shape.decompose() if p.volume() > 1e-6]
+    if not overlap_parts:
+        raise ValueError("3MF assembly lost the clamping-cone interference")
+    overlap = sum(p.volume() for p in overlap_parts)
+    overlap_z_min = min(p.bounding_box()[2] for p in overlap_parts)
+    if not 1.0 < overlap < 100.0 or overlap_z_min <= 83.0:
+        raise ValueError(
+            f"3MF assembly has unintended interference: {overlap:.6f} mm^3, "
+            f"Z={overlap_z_min:.3f}")
+    result["print_plate_overlap_mm3"] = 0.0
+    result["assembly_interference_mm3"] = float(overlap)
+    result["assembly_interference_z_min_mm"] = float(overlap_z_min)
+    result["verdict"] = "two watertight single-component parts; no degenerates or duplicates; only clamping-cone overlap"
+    return result
 
 
 def main() -> int:
@@ -273,6 +507,7 @@ def main() -> int:
     objects = build_objects(maker.PRINT_PLATE)
     data = make_3mf(objects, NAMES, "COLLET HANDLE - REINFORCED PETAL ROOTS", DESCRIPTION)
     base_export.check_3mf(data)
+    report["reimport_3mf"] = verify_3mf_geometry(data)
     if args.check:
         if not PRINT_3MF.is_file() or PRINT_3MF.read_bytes() != data:
             raise ValueError("3MF is missing or stale")

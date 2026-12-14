@@ -125,6 +125,92 @@ def ensure_volume(m: mf.Manifold, what: str) -> mf.Manifold:
     return m
 
 
+def _tube_profile(path: np.ndarray, section: np.ndarray) -> mf.Manifold:
+    """Труба произвольного сечения вдоль пространственной ломаной.
+
+    ``section`` задаётся в локальных координатах (радиальная, осевая)
+    относительно точки пути. Для резьбы это позволяет сделать нижний
+    фланг крутым, без кругового нависания, а верхний — пологим.
+    """
+    pts = np.asarray(path, dtype=np.float64)
+    profile = np.asarray(section, dtype=np.float64)
+    if len(pts) < 2 or len(profile) < 3:
+        raise GeometryError("Для трубы с профилем нужны путь и сечение.")
+    tangents = []
+    for i in range(len(pts)):
+        if i == 0:
+            tangent = pts[1] - pts[0]
+        elif i == len(pts) - 1:
+            tangent = pts[-1] - pts[-2]
+        else:
+            tangent = pts[i + 1] - pts[i - 1]
+        norm = np.linalg.norm(tangent)
+        tangents.append(tangent / max(norm, 1e-12))
+    ref = np.array([0.0, 1.0, 0.0])
+    if abs(float(np.dot(tangents[0], ref))) > 0.95:
+        ref = np.array([1.0, 0.0, 0.0])
+    rings = []
+    prev_n = None
+    for point, tangent in zip(pts, tangents):
+        # У винтовой линии сечение должно оставаться в радиально-осевой
+        # плоскости. Параллельный перенос после радиального lead-in
+        # поворачивал бы трапецию вокруг касательной и уменьшал наружный
+        # диаметр первых витков. Проецируем радиальное направление на
+        # нормаль к пути; для обычных путей сохраняем прежний перенос.
+        radial_xy = np.array([point[0], point[1], 0.0])
+        radial_norm = float(np.linalg.norm(radial_xy))
+        nvec = None
+        if radial_norm > 1e-7:
+            candidate = radial_xy / radial_norm
+            candidate = candidate - float(np.dot(candidate, tangent)) * tangent
+            candidate_norm = float(np.linalg.norm(candidate))
+            if candidate_norm > 1e-7:
+                nvec = -candidate / candidate_norm  # плюс профиля — к оси
+        if nvec is None:
+            if prev_n is None:
+                nvec = np.cross(tangent, ref)
+            else:
+                nvec = prev_n - float(np.dot(prev_n, tangent)) * tangent
+            norm = np.linalg.norm(nvec)
+            if norm < 1e-9:
+                nvec = np.cross(tangent, ref)
+                norm = np.linalg.norm(nvec)
+            nvec = nvec / max(norm, 1e-12)
+        bvec = np.cross(tangent, nvec)
+        # Для правой/левой винтовой линии cross(tangent, nvec) может
+        # смотреть вниз. Локальная «осевая» координата профиля должна
+        # совпадать с направлением пути, иначе крутой нижний фланг
+        # окажется сверху, а нависающий — снизу.
+        path_axis = pts[-1] - pts[0]
+        if float(np.dot(bvec, path_axis)) < 0.0:
+            bvec = -bvec
+        ring = [point + radial * nvec + axial * bvec
+                for radial, axial in profile]
+        rings.append(ring)
+        prev_n = nvec
+    count = len(profile)
+    verts = [tuple(v) for ring in rings for v in ring]
+    faces = []
+    for i in range(len(rings) - 1):
+        b0, b1 = i * count, (i + 1) * count
+        for j in range(count):
+            j2 = (j + 1) % count
+            faces.append((b0 + j, b0 + j2, b1 + j2))
+            faces.append((b0 + j, b1 + j2, b1 + j))
+    c0 = len(verts)
+    verts.append(tuple(pts[0]))
+    c1 = len(verts)
+    verts.append(tuple(pts[-1]))
+    last = (len(rings) - 1) * count
+    for j in range(count):
+        j2 = (j + 1) % count
+        faces.append((c0, j2, j))
+        faces.append((c1, last + j, last + j2))
+    return manifold_from_arrays(np.asarray(verts, dtype=np.float64),
+                                np.asarray(faces, dtype=np.int64),
+                                "труба с профилем")
+
+
 def _tube(path: np.ndarray, radius: float, segments: int = 16) -> mf.Manifold:
     """Труба круглого сечения вдоль ломаной — ручка кружки, витки пружины."""
     pts = np.asarray(path, dtype=np.float64)
@@ -652,7 +738,11 @@ def plate(a, name):
             "turns": "число витков (8)", "pitch": "шаг витков, мм (6)",
             "lead_in": "плавный радиальный ввод первого витка, витков (0)",
             "lead_in_offset": "радиальное смещение начала lead_in, мм (0)",
+            "lead_out": "плавный радиальный вывод последнего витка, витков (0)",
+            "lead_out_offset": "радиальное смещение конца lead_out, мм (0)",
             "phase": "сдвиг фазы винтовой линии, витков (0)",
+            "profile": "сечение проволоки: round или trapezoid (round)",
+            "profile_root": "радиальная координата корня трапеции, долей радиуса (0.55)",
             "right": "правая навивка (да)", "at": "положение [x,y,z]",
             "center": "центрировать по высоте"})
 def spring(a, name):
@@ -671,9 +761,11 @@ def spring(a, name):
     sign = 1.0 if a.boolean("right", True) else -1.0
     lead_in = float(a.num("lead_in", 0.0, minv=0.0))
     lead_in_offset = float(a.num("lead_in_offset", 0.0))
+    lead_out = float(a.num("lead_out", 0.0, minv=0.0))
+    lead_out_offset = float(a.num("lead_out_offset", 0.0))
     phase = float(a.num("phase", 0.0))
-    if lead_in > turns + 1e-9:
-        raise GeometryError("spring: lead_in больше числа витков.")
+    if lead_in > turns + 1e-9 or lead_out > turns + 1e-9:
+        raise GeometryError("spring: lead_in/lead_out больше числа витков.")
     steps = max(24, int(turns * 32))
     radius = diameter / 2.0
     path = []
@@ -693,7 +785,42 @@ def spring(a, name):
             r = radius + lead_in_offset * (1.0 - blend[i])
             path[i, 0] *= r / radius
             path[i, 1] *= r / radius
-    solid = _tube(path, wire / 2.0, segments=16)
+    if lead_out > 0.0 and abs(lead_out_offset) > 1e-12:
+        along = np.linspace(0.0, turns, len(path))
+        u = np.clip((turns - along) / lead_out, 0.0, 1.0)
+        blend = u * u * (3.0 - 2.0 * u)
+        for i in range(len(path)):
+            r = radius + lead_out_offset * (1.0 - blend[i])
+            path[i, 0] *= r / radius
+            path[i, 1] *= r / radius
+    profile = (a.text("profile", "round") or "round").strip().lower()
+    profile_root = float(a.num("profile_root", 0.55, minv=-0.5, maxv=1.5))
+    if profile in {"trapezoid", "трапеция", "buttress", "упорная"}:
+        if hole > 1e-6:
+            raise GeometryError("spring: трапециевидный профиль пока только сплошной.")
+        # Сечение в локальной системе винтовой линии: положительная
+        # радиальная координата направлена к оси, поэтому наружная резьба
+        # и резец внутренней резьбы получают одинаковый профиль.
+        # Нижний фланг крутой и не образует кругового нависания.
+        section = (wire / 2.0) * np.array([
+            [profile_root, -1.10],
+            [-0.35, -0.42],
+            [-0.85, -0.14],
+            [-0.96, -0.08],
+            [-1.00, 0.00],
+            [-0.96, 0.08],
+            [-0.85, 0.14],
+            [-0.35, 0.42],
+            [profile_root, 1.00],
+        ], dtype=np.float64)
+        # Радиальное отражение профиля меняет его обход; сохраняем
+        # положительную ориентацию, ожидаемую триангулятором.
+        section = section[::-1].copy()
+        solid = _tube_profile(path, section)
+    elif profile in {"round", "круг", "круглая", "circular"}:
+        solid = _tube(path, wire / 2.0, segments=16)
+    else:
+        raise GeometryError("spring: profile должен быть round или trapezoid.")
     if hole > 1e-6:
         inner_path = path.copy()
         first = path[1] - path[0]
