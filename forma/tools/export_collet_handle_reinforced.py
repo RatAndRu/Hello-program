@@ -24,17 +24,20 @@ base_export.PREVIEW = maker.OUT / "collet_handle_reinforced_preview.png"
 base_export.NAMES = base_export.NAMES
 
 OUT = maker.OUT
-PRINT_3MF = OUT / "collet_handle_reinforced_PETG_print.3mf"
-REPORT = OUT / "collet_handle_reinforced_report.json"
+PRINT_3MF = OUT / "collet_handle_reinforced_smooth_PETG_print.3mf"
+REPORT = OUT / "collet_handle_reinforced_smooth_report.json"
 NAMES = base_export.NAMES
 DESCRIPTION = (
     "Reinforced unprinted PETG collet-handle prototype, millimeters. "
     "Original 94 mm body and 26 mm cap. Guard radius reduced from R11 to R10.5. "
     "Petal roots have R0.5 tangent base fillets, R1.0 thread-root fillets and "
-    "R1.0 convex rounding at the thread-to-cone transition. Three rounded "
-    "gussets reinforce the petal bases. The cap entry is relieved for these "
+    "R1.0 convex rounding at the thread-to-cone transition. Three flat-sided "
+    "triangular gussets without chamfers reinforce the petal bases. The cap "
+    "entry is relieved for these "
     "root radii; its round-flank thread keeps the original pitch, handedness, "
-    "profile and nominal flank clearance. Two separate upright print solids. "
+    "profile and nominal flank clearance. Transition lathes use 128 angular "
+    "segments and a 0.001 mm chord tolerance to avoid faceting. Two separate "
+    "upright print solids. "
     "No G-code or printer profile; strength, fit and clamping are unverified."
 )
 
@@ -127,12 +130,12 @@ def validate() -> dict:
 
     # New reinforcement checks on the actual solid.
     base_fillet_r = section_radii(body.manifold, 71.0)[1]
-    gusset_r = section_radii(body.manifold, 72.0)[1]
+    gusset_r = section_radii(body.manifold, 71.5)[1]
     collar_r = section_radii(body.manifold, 72.8)[1]
     if not close(base_fillet_r, 7.5, 0.03):
         raise ValueError(f"R0.5 base fillet is missing: R{base_fillet_r:.4f}")
     if gusset_r <= 7.10 or gusset_r >= 7.5:
-        raise ValueError(f"Rounded root gussets are missing or too large: R{gusset_r:.4f}")
+        raise ValueError(f"Triangular root gussets are missing or too large: R{gusset_r:.4f}")
     if not close(collar_r, 7.0, 0.03):
         raise ValueError(f"Root collar changed: R{collar_r:.4f}")
 
@@ -194,9 +197,10 @@ def validate() -> dict:
     text = maker.ASSEMBLY.read_text(encoding="utf-8")
     required = [
         "param root_fillet=0.5 ", "param thread_root_fillet=1.0 ",
-        "param thread_top_fillet=1.0 ", "param gusset_r=0.6 ",
+        "param thread_top_fillet=1.0 ",
+        "param gusset_reach=0.45 ", "param gusset_h=1.3 ", "param gusset_w=1.2 ",
         "param guard_d=21 ", "переход_основания = lathe",
-        "переход_резьбы = lathe", "уголок_прототип = hull",
+        "переход_резьбы = lathe", "уголок_прототип = rotate",
         "колпачок_входной_резец = lathe",
     ]
     for fragment in required:
@@ -212,7 +216,8 @@ def validate() -> dict:
         "base_root_fillet_mm": 0.5,
         "thread_root_fillet_mm": 1.0,
         "thread_top_fillet_mm": 1.0,
-        "gussets": "3 rounded hull-of-spheres gussets at petal centres",
+        "gussets": "3 flat-sided triangular gussets without chamfers, 0.45 mm external radial reach, 1.3 mm leg height, 1.2 mm thick",
+        "transition_mesh": "128 angular segments, 0.001 mm chord tolerance on adjacent lathes",
         "base_fillet_measured_radius_mm": float(base_fillet_r),
         "gusset_section_max_radius_mm": float(gusset_r),
         "cap_entry_clearance_mm": float(entry_clearance),

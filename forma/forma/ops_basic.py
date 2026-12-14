@@ -624,6 +624,7 @@ def _cavity_choice(raw: str) -> str:
             "cavity_depth": "глубина от открытой стороны, мм (height−wall); "
                             "не пробивает противоположное дно",
             "segments": "число сегментов (по умолчанию — по детализации)",
+            "tolerance": "хордовый допуск окружности, мм (по умолчанию 0,06)",
             "detail": "детализация 0…5 (3): больше — глаже и тяжелее",
             "round": "скругление верхней и нижней кромки, мм",
             "center": "центрировать по высоте", "at": "положение [x,y,z]"},
@@ -635,8 +636,12 @@ def cylinder(a, name):
     scale = _top_scale(a)
     offset = _top_offset(a)
     custom = a.has("top_scale") or float(np.linalg.norm(offset)) > 1e-12
+    chord_tolerance = (a.num("tolerance", None, minv=1e-3)
+                       if a.has("tolerance") else None)
     segments = _segments(a, a.int("segments", None, minv=8, maxv=1024),
-                         max(radius, r2 * float(scale.max())))
+                         max(radius, r2 * float(scale.max())),
+                         tolerance=(FINENESS_MM if chord_tolerance is None
+                                    else float(chord_tolerance)))
     r = _round_value(a)
     if not custom:
         if r > 1e-6:

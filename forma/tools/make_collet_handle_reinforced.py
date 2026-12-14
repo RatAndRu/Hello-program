@@ -2,10 +2,10 @@
 """Reinforced collet-handle variant with rounded petal roots.
 
 The original 94 mm handle is preserved, with four customer-directed changes:
-R0.5 base transitions, R1.0 thread-root transitions, three rounded root
-gussets, and a guard radius reduced from R11 to R10.5.  The cap entry and
-thread lead-in are relieved to clear the new root radii while preserving the
-original round-flank thread and 0.82 mm nominal flank clearance.
+R0.5 base transitions, R1.0 thread-root transitions, three flat-sided
+triangular root gussets without chamfers, and a guard radius reduced from
+R11 to R10.5. The cap entry and thread lead-in clear the new root radii;
+the original round-flank thread and 0.82 mm nominal flank clearance remain.
 """
 from __future__ import annotations
 
@@ -55,7 +55,9 @@ def common_geometry() -> str:
         'param root_fillet=0.5 min=0.3 max=0.8 step=0.1 label="Радиус перехода у основания лепестков" unit="мм"\n'
         'param thread_root_fillet=1.0 min=0.6 max=1.4 step=0.1 label="Радиус перехода у резьбы" unit="мм"\n'
         'param thread_top_fillet=1.0 min=0.4 max=1.4 step=0.1 label="Радиус верхнего перехода резьбы" unit="мм"\n'
-        'param gusset_r=0.6 min=0.4 max=0.8 step=0.05 label="Радиус скруглённых уголков жёсткости" unit="мм"',
+        'param gusset_reach=0.45 min=0.3 max=0.7 step=0.05 label="Горизонтальный вылет треугольных уголков" unit="мм"\n'
+        'param gusset_h=1.3 min=0.8 max=1.8 step=0.1 label="Высота треугольных уголков" unit="мм"\n'
+        'param gusset_w=1.2 min=0.8 max=1.8 step=0.1 label="Толщина треугольных уголков" unit="мм"',
     )
     # More entry clearance for the new root radii.  The old 0.20 mm remains
     # the base running clearance; 0.5 mm is added only at the entry.
@@ -67,8 +69,8 @@ def common_geometry() -> str:
     # R0.5 tangent arc from the guard plane (Z=71) to the R7 collar.
     base_arc = ["[rim_r+root_fillet*1.000000000,z_stem]"]
     # Start at the bottom of the arc, then follow it to the vertical collar.
-    for i in range(1, 9):
-        angle = math.radians(-90.0 - 90.0 * i / 8)
+    for i in range(1, 33):
+        angle = math.radians(-90.0 - 90.0 * i / 32)
         cr = 1.0 + math.cos(angle)
         cz = 1.0 + math.sin(angle)
         base_arc.append(f"[rim_r+root_fillet*{cr:.9f},z_stem+root_fillet*{cz:.9f}]")
@@ -77,8 +79,8 @@ def common_geometry() -> str:
 
     # R1.0 tangent arc from the collar top to the R6 thread root.
     thread_arc = ["[thread_root_r+thread_root_fillet*1.000000000,z_thread_start]"]
-    for i in range(1, 9):
-        angle = math.radians(-90.0 - 90.0 * i / 8)
+    for i in range(1, 33):
+        angle = math.radians(-90.0 - 90.0 * i / 32)
         cr = 1.0 + math.cos(angle)
         cz = 1.0 + math.sin(angle)
         thread_arc.append(
@@ -91,8 +93,8 @@ def common_geometry() -> str:
     # The arc is tangent to both the R6 cylinder and the original cone line.
     cone_angle = math.atan2(2.5, 11.0)
     top_arc = []
-    for i in range(9):
-        angle = cone_angle * i / 8
+    for i in range(17):
+        angle = cone_angle * i / 16
         cr = 1.0 - math.cos(angle)
         cz = math.sin(angle) - math.sin(cone_angle) / 2.0
         top_arc.append(
@@ -104,16 +106,19 @@ def common_geometry() -> str:
     additions = f'''
 # Радиусные переходы лепестков: касательные дуги вместо прямых углов 90°.
 # У основания R0,5 соединяет плоскость гарды с ободком R7.
-переход_основания = lathe points=[[0,z_stem],{base_arc_text}] segments=96
+переход_основания = lathe points=[[0,z_stem],{base_arc_text}] segments=128
 # У начала резьбы R1 соединяет торец ободка с сердечником резьбы R6.
-переход_резьбы = lathe points=[[0,z_thread_start],{thread_arc_text}] segments=96
+переход_резьбы = lathe points=[[0,z_thread_start],{thread_arc_text}] segments=128
 
-# Три небольших скруглённых уголка жёсткости в середине лепестков.
-# Каждый собран выпуклой оболочкой шаров: острых рёбер и углов 90° нет.
-уголок_низ = sphere radius=gusset_r at=[(rim_r-0.1)*0.5,(rim_r-0.1)*0.8660254,z_stem+0.4] segments=32
-уголок_середина = sphere radius=gusset_r*0.9 at=[(rim_r-0.5)*0.5,(rim_r-0.5)*0.8660254,z_stem+1.2] segments=32
-уголок_верх = sphere radius=gusset_r*0.75 at=[(rim_r-1.2)*0.5,(rim_r-1.2)*0.8660254,z_stem+1.8] segments=32
-уголок_прототип = hull objects=[уголок_низ,уголок_середина,уголок_верх]
+# Три треугольных уголка жёсткости без фасок и скруглений.
+# В радиальном сечении это прямоугольный треугольник: вертикальная сторона
+# утоплена в ободке, горизонтальная лежит на гарде, гипотенуза прямая.
+# Призма имеет плоские боковые грани, поэтому на поверхности нет
+# фасеточных «шариковых» артефактов прежнего варианта.
+уголок_профиль = extrude profile=[[rim_r-0.4,z_stem],[rim_r+gusset_reach,z_stem],[rim_r-0.4,z_stem+gusset_h]] height=gusset_w
+уголок_поворот = rotate [уголок_профиль] angle=90 axis=x
+уголок_центр = translate [уголок_поворот] offset=[0,gusset_w/2,0]
+уголок_прототип = rotate [уголок_центр] angle=60 axis=z
 уголок_2 = rotate [уголок_прототип] angle=120 axis=z
 уголок_3 = rotate [уголок_прототип] angle=240 axis=z
 '''
@@ -151,10 +156,29 @@ def common_geometry() -> str:
         "[cap_cone_tip_r,cap_cone_tip_z],[cap_nose_hole_r,26],[0,26.3]] segments=96\n"
         "колпачок_входной_резец = lathe points=[[0,-0.3],[cap_entry_r,-0.3],"
         "[cap_entry_r,rim_h+1.0],[cap_minor_r,rim_h+1.5],[0,rim_h+1.5]] "
-        "segments=96 fillet=0.3 fillet_steps=6\n"
+        "segments=128 fillet=0.3 fillet_steps=10\n"
         "колпачок_канал = union [колпачок_канал_база,колпачок_входной_резец]"
     )
     replace(old_channel, new_channel)
+
+    # Гладкие переходы: штатный допуск 0,06 мм даёт заметную огранку
+    # (около 28 граней на R7). Для новой рукоятки задаём локально 0,001 мм;
+    # исторические сцены этот генератор не изменяет.
+    fine = {
+        "гарда_заготовка", "ствол_заготовка", "ободок",
+        "переход_основания", "переход_резьбы",
+        "резьба_ствол_ограничитель", "колпачок_заготовка",
+        "колпачок_канал_база", "колпачок_входной_резец",
+    }
+    lines = []
+    for line in text.splitlines():
+        stripped = line.lstrip()
+        if any(stripped.startswith(name + " = ") for name in fine):
+            line = line.replace("segments=96", "segments=128")
+            if "tolerance=" not in line:
+                line += " tolerance=0.001"
+        lines.append(line)
+    text = "\n".join(lines) + ("\n" if text.endswith("\n") else "")
     return text
 
 
