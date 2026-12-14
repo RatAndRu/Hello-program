@@ -1,0 +1,189 @@
+#!/usr/bin/env python3
+"""Reinforced collet-handle variant with rounded petal roots.
+
+The original 94 mm handle is preserved, with four customer-directed changes:
+R0.5 base transitions, R1.0 thread-root transitions, three rounded root
+gussets, and a guard radius reduced from R11 to R10.5.  The cap entry and
+thread lead-in are relieved to clear the new root radii while preserving the
+original round-flank thread and 0.82 mm nominal flank clearance.
+"""
+from __future__ import annotations
+
+import math
+from pathlib import Path
+
+import make_collet_handle as base
+
+OUT = base.OUT.parent / "collet_handle_reinforced"
+ASSEMBLY = OUT / "collet_handle_reinforced.forma"
+PRINT_PLATE = OUT / "collet_handle_reinforced_print_plate.forma"
+
+
+def f(value: float) -> str:
+    return f"{value:.6f}".rstrip("0").rstrip(".")
+
+
+def arc_expr(radius_expr: str, z_expr: str, radius: float,
+             start_deg: float, end_deg: float, steps: int = 8) -> list[str]:
+    """Circular arc in the r/z profile, expressed in Forma parameters."""
+    points = []
+    for i in range(steps + 1):
+        angle = math.radians(start_deg + (end_deg - start_deg) * i / steps)
+        cr = 1.0 + math.cos(angle)
+        cz = 1.0 + math.sin(angle)
+        points.append(f"[{radius_expr}*{cr:.9f},{z_expr}*{cz:.9f}]")
+    # radius_expr/z_expr already contain the fillet radius factor.
+    return points
+
+
+def common_geometry() -> str:
+    text = base.common_geometry()
+
+    def replace(old: str, new: str) -> None:
+        nonlocal text
+        if old not in text:
+            raise ValueError(f"Expected source fragment not found: {old[:100]}")
+        text = text.replace(old, new, 1)
+
+    replace(
+        'param guard_d=22 min=20 max=24 step=0.5 label="Диаметр гарды" unit="мм"',
+        'param guard_d=21 min=20 max=24 step=0.5 label="Диаметр гарды (радиус −0,5 мм)" unit="мм"',
+    )
+    replace(
+        'param thread_runout=1.0 min=0.5 max=2.0 step=0.1 label="Длина плавного схода последнего витка" unit="мм"',
+        'param thread_runout=1.0 min=0.5 max=2.0 step=0.1 label="Длина плавного схода последнего витка" unit="мм"\n'
+        'param root_fillet=0.5 min=0.3 max=0.8 step=0.1 label="Радиус перехода у основания лепестков" unit="мм"\n'
+        'param thread_root_fillet=1.0 min=0.6 max=1.4 step=0.1 label="Радиус перехода у резьбы" unit="мм"\n'
+        'param thread_top_fillet=1.0 min=0.4 max=1.4 step=0.1 label="Радиус верхнего перехода резьбы" unit="мм"\n'
+        'param gusset_r=0.6 min=0.4 max=0.8 step=0.05 label="Радиус скруглённых уголков жёсткости" unit="мм"',
+    )
+    # More entry clearance for the new root radii.  The old 0.20 mm remains
+    # the base running clearance; 0.5 mm is added only at the entry.
+    replace(
+        'cap_entry_r = derive rim_r + thread_gap',
+        'cap_entry_r = derive rim_r + thread_gap + 0.5',
+    )
+
+    # R0.5 tangent arc from the guard plane (Z=71) to the R7 collar.
+    base_arc = ["[rim_r+root_fillet*1.000000000,z_stem]"]
+    # Start at the bottom of the arc, then follow it to the vertical collar.
+    for i in range(1, 9):
+        angle = math.radians(-90.0 - 90.0 * i / 8)
+        cr = 1.0 + math.cos(angle)
+        cz = 1.0 + math.sin(angle)
+        base_arc.append(f"[rim_r+root_fillet*{cr:.9f},z_stem+root_fillet*{cz:.9f}]")
+    base_arc.append("[0,z_stem+root_fillet]")
+    base_arc_text = ",".join(base_arc)
+
+    # R1.0 tangent arc from the collar top to the R6 thread root.
+    thread_arc = ["[thread_root_r+thread_root_fillet*1.000000000,z_thread_start]"]
+    for i in range(1, 9):
+        angle = math.radians(-90.0 - 90.0 * i / 8)
+        cr = 1.0 + math.cos(angle)
+        cz = 1.0 + math.sin(angle)
+        thread_arc.append(
+            f"[thread_root_r+thread_root_fillet*{cr:.9f},"
+            f"z_thread_start+thread_root_fillet*{cz:.9f}]")
+    thread_arc.append("[0,z_thread_start+thread_root_fillet]")
+    thread_arc_text = ",".join(thread_arc)
+
+    # Convex R1.0 rounding where the thread root becomes the clamping cone.
+    # The arc is tangent to both the R6 cylinder and the original cone line.
+    cone_angle = math.atan2(2.5, 11.0)
+    top_arc = []
+    for i in range(9):
+        angle = cone_angle * i / 8
+        cr = 1.0 - math.cos(angle)
+        cz = math.sin(angle) - math.sin(cone_angle) / 2.0
+        top_arc.append(
+            f"[thread_root_r-thread_top_fillet*{cr:.9f},"
+            f"z_thread_end+thread_top_fillet*{cz:.9f}]")
+    top_arc_text = ",".join(top_arc)
+
+    needle = "резьба_ствол = intersect [резьба_ствол_виток_сырец,резьба_ствол_ограничитель]\n"
+    additions = f'''
+# Радиусные переходы лепестков: касательные дуги вместо прямых углов 90°.
+# У основания R0,5 соединяет плоскость гарды с ободком R7.
+переход_основания = lathe points=[[0,z_stem],{base_arc_text}] segments=96
+# У начала резьбы R1 соединяет торец ободка с сердечником резьбы R6.
+переход_резьбы = lathe points=[[0,z_thread_start],{thread_arc_text}] segments=96
+
+# Три небольших скруглённых уголка жёсткости в середине лепестков.
+# Каждый собран выпуклой оболочкой шаров: острых рёбер и углов 90° нет.
+уголок_низ = sphere radius=gusset_r at=[(rim_r-0.1)*0.5,(rim_r-0.1)*0.8660254,z_stem+0.4] segments=32
+уголок_середина = sphere radius=gusset_r*0.9 at=[(rim_r-0.5)*0.5,(rim_r-0.5)*0.8660254,z_stem+1.2] segments=32
+уголок_верх = sphere radius=gusset_r*0.75 at=[(rim_r-1.2)*0.5,(rim_r-1.2)*0.8660254,z_stem+1.8] segments=32
+уголок_прототип = hull objects=[уголок_низ,уголок_середина,уголок_верх]
+уголок_2 = rotate [уголок_прототип] angle=120 axis=z
+уголок_3 = rotate [уголок_прототип] angle=240 axis=z
+'''
+    replace(needle, needle + additions)
+    old_stem = (
+        "ствол_заготовка = lathe points=[[0,z_guard+4.5],[4.3,z_guard+4.5],"
+        "[stem_r,z_stem],[stem_r,z_thread_start],[thread_root_r,z_thread_start],"
+        "[thread_root_r,z_thread_end],[tip_r,z_tip],[0,z_tip]] segments=96"
+    )
+    new_stem = (
+        "ствол_заготовка = lathe points=[[0,z_guard+4.5],[4.3,z_guard+4.5],"
+        "[stem_r,z_stem],[stem_r,z_thread_start],[thread_root_r,z_thread_start],"
+        + top_arc_text
+        + ",[tip_r,z_tip],[0,z_tip]] segments=96"
+    )
+    replace(old_stem, new_stem)
+    replace(
+        "ручка_сырец = union [рукоятка_заготовка,гарда_заготовка,ствол_заготовка,ободок,резьба_ствол]",
+        "ручка_сырец = union [рукоятка_заготовка,гарда_заготовка,ствол_заготовка,ободок,"
+        "переход_основания,переход_резьбы,уголок_прототип,уголок_2,уголок_3,резьба_ствол]",
+    )
+
+    # Cap: keep the original thread form but make the entry follow the new
+    # R0.5/R1.0 male root transitions.  The relieved lead-in is 1.5 mm long.
+    old_channel = (
+        "колпачок_канал = lathe points=[[0,-0.3],[cap_entry_r,-0.3],[cap_entry_r,rim_h],"
+        "[cap_minor_r,rim_h],[cap_minor_r,rim_h+thread_l-0.2],"
+        "[cap_major_r+0.1,cap_cone_start_z-0.3],[cap_cone_start_r,cap_cone_start_z],"
+        "[cap_cone_tip_r,cap_cone_tip_z],[cap_nose_hole_r,26],[0,26.3]] segments=96"
+    )
+    new_channel = (
+        "колпачок_канал_база = lathe points=[[0,-0.3],[cap_entry_r,-0.3],[cap_entry_r,rim_h],"
+        "[cap_minor_r,rim_h],[cap_minor_r,rim_h+thread_l-0.2],"
+        "[cap_major_r+0.1,cap_cone_start_z-0.3],[cap_cone_start_r,cap_cone_start_z],"
+        "[cap_cone_tip_r,cap_cone_tip_z],[cap_nose_hole_r,26],[0,26.3]] segments=96\n"
+        "колпачок_входной_резец = lathe points=[[0,-0.3],[cap_entry_r,-0.3],"
+        "[cap_entry_r,rim_h+1.0],[cap_minor_r,rim_h+1.5],[0,rim_h+1.5]] "
+        "segments=96 fillet=0.3 fillet_steps=6\n"
+        "колпачок_канал = union [колпачок_канал_база,колпачок_входной_резец]"
+    )
+    replace(old_channel, new_channel)
+    return text
+
+
+def assembly_content() -> str:
+    return common_geometry() + '''
+# Сборка в рабочем положении. Усиленные радиусные переходы лепестков
+# остаются внутри входа колпачка; резьбовая пара сохраняет прежний профиль.
+колпачок_сборка = translate [колпачок] offset=[0,0,z_stem]
+'''
+
+
+def plate_content() -> str:
+    return common_geometry() + '''
+# Печатная раскладка: рукоятка на заднем торце, колпачок на открытом торце.
+на_столе_колпачок = translate [колпачок] offset=[48,0,0]
+на_столе_ручка = translate [ручка] offset=[0,0,0]
+'''
+
+
+def outputs() -> dict[Path, str]:
+    return {ASSEMBLY: assembly_content(), PRINT_PLATE: plate_content()}
+
+
+def main() -> None:
+    OUT.mkdir(parents=True, exist_ok=True)
+    for path, text in outputs().items():
+        path.write_text(text, encoding="utf-8")
+        print("Wrote", path)
+
+
+if __name__ == "__main__":
+    main()

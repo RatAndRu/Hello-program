@@ -1,0 +1,23 @@
+{
+  "units": "mm",
+  "status": "unprinted reinforced prototype; strength, fit and clamping unverified",
+  "overall_handle_length": 94.0,
+  "guard_diameter": 21.0,
+  "guard_radius": 10.5,
+  "base_root_fillet_mm": 0.5,
+  "thread_root_fillet_mm": 1.0,
+  "thread_top_fillet_mm": 1.0,
+  "gussets": "3 rounded hull-of-spheres gussets at petal centres",
+  "base_fillet_measured_radius_mm": 7.500000134579825,
+  "gusset_section_max_radius_mm": 7.226031396403054,
+  "cap_entry_clearance_mm": 0.19999984710071228,
+  "handle_volume_mm3": 10556.471948930484,
+  "cap_volume_mm3": 2519.7197665700064,
+  "thread": "original round wire, right hand, Ø14 max, pitch 2 mm, 5 turns",
+  "thread_measured_max_diameter_mm": 14.000000266162388,
+  "cap_fit": "entry relieved for root fillets; original thread flanks retained",
+  "assembly_interference_mm3": 46.69517500191406,
+  "assembly_interference_z_min_mm": 83.88748992169094,
+  "cap_cone_radial_interference_mm": 0.4960730574775325,
+  "print": "two separate solids, upright on Z=0, PETG; no slicer profile"
+}
