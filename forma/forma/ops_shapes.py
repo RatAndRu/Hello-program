@@ -650,6 +650,9 @@ def plate(a, name):
     params={"diameter": "средний диаметр витка, мм (22)", "wire": "наружный диаметр проволоки, мм (3)",
             "hole": "диаметр канала внутри проволоки, мм; 0 — сплошная (0)",
             "turns": "число витков (8)", "pitch": "шаг витков, мм (6)",
+            "lead_in": "плавный радиальный ввод первого витка, витков (0)",
+            "lead_in_offset": "радиальное смещение начала lead_in, мм (0)",
+            "phase": "сдвиг фазы винтовой линии, витков (0)",
             "right": "правая навивка (да)", "at": "положение [x,y,z]",
             "center": "центрировать по высоте"})
 def spring(a, name):
@@ -666,14 +669,30 @@ def spring(a, name):
         raise GeometryError(f"Шаг {pitch:g} мм меньше толщины проволоки {wire:g} мм — витки слипнутся.",
                             hint="pitch ≈ 1.5…3 × wire.")
     sign = 1.0 if a.boolean("right", True) else -1.0
+    lead_in = float(a.num("lead_in", 0.0, minv=0.0))
+    lead_in_offset = float(a.num("lead_in_offset", 0.0))
+    phase = float(a.num("phase", 0.0))
+    if lead_in > turns + 1e-9:
+        raise GeometryError("spring: lead_in больше числа витков.")
     steps = max(24, int(turns * 32))
     radius = diameter / 2.0
     path = []
     for i in range(steps + 1):
         t = i / steps
-        theta = sign * 2.0 * math.pi * turns * t
+        theta = sign * 2.0 * math.pi * (turns * t + phase)
         path.append((radius * math.cos(theta), radius * math.sin(theta), t * turns * pitch))
     path = np.asarray(path, dtype=np.float64)
+    if lead_in > 0.0 and abs(lead_in_offset) > 1e-12:
+        # Полный круглый профиль вводится радиально. Для наружной резьбы
+        # начало утоплено в сердечник, для внутренней отведено к оси:
+        # плоский торец пружины остаётся в теле/пустоте, а не на стенке.
+        along = np.linspace(0.0, turns, len(path))
+        u = np.clip(along / lead_in, 0.0, 1.0)
+        blend = u * u * (3.0 - 2.0 * u)
+        for i in range(len(path)):
+            r = radius + lead_in_offset * (1.0 - blend[i])
+            path[i, 0] *= r / radius
+            path[i, 1] *= r / radius
     solid = _tube(path, wire / 2.0, segments=16)
     if hole > 1e-6:
         inner_path = path.copy()

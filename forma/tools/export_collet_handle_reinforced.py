@@ -24,20 +24,22 @@ base_export.PREVIEW = maker.OUT / "collet_handle_reinforced_preview.png"
 base_export.NAMES = base_export.NAMES
 
 OUT = maker.OUT
-PRINT_3MF = OUT / "collet_handle_reinforced_smooth_PETG_print.3mf"
-REPORT = OUT / "collet_handle_reinforced_smooth_report.json"
+PRINT_3MF = OUT / "collet_handle_reinforced_leadin_PETG_print.3mf"
+REPORT = OUT / "collet_handle_reinforced_leadin_report.json"
 NAMES = base_export.NAMES
 DESCRIPTION = (
     "Reinforced unprinted PETG collet-handle prototype, millimeters. "
     "Original 94 mm body and 26 mm cap. Guard radius reduced from R11 to R10.5. "
     "Petal roots have R0.5 tangent base fillets, R1.0 thread-root fillets and "
     "R1.0 convex rounding at the thread-to-cone transition. Three flat-sided "
-    "triangular gussets without chamfers reinforce the petal bases. The cap "
-    "entry is relieved for these "
-    "root radii; its round-flank thread keeps the original pitch, handedness, "
-    "profile and nominal flank clearance. Transition lathes use 128 angular "
-    "segments and a 0.001 mm chord tolerance to avoid faceting. Two separate "
-    "upright print solids. "
+    "triangular gussets without chamfers reinforce the petal bases. The stem, "
+    "collar and both root fillets are one continuous lathe profile, avoiding "
+    "coplanar transition caps. Both thread starts use a radial lead-in of the "
+    "full round profile, so no flat wire cap or pointed taper starts on a "
+    "visible wall. The cap entry is one smooth profile and keeps the original "
+    "round-flank thread pitch, handedness and nominal flank clearance. "
+    "128 angular segments and a 0.001 mm chord tolerance are used on the "
+    "transition surfaces. Two separate upright print solids. "
     "No G-code or printer profile; strength, fit and clamping are unverified."
 )
 
@@ -52,6 +54,28 @@ def close(actual: float, expected: float, tolerance: float = 0.02) -> bool:
 
 def section_radii(manifold, z: float) -> tuple[float, float]:
     return base_export.section_radii(manifold, z)
+
+
+def radius_at_angle(manifold, z: float, angle_deg: float) -> float:
+    """Наружный радиус сечения в заданном направлении, без гусеток."""
+    direction = (math.cos(math.radians(angle_deg)),
+                 math.sin(math.radians(angle_deg)))
+    best = 0.0
+    for polygon in manifold.slice(z).to_polygons():
+        points = list(polygon)
+        for index, a in enumerate(points):
+            b = points[(index + 1) % len(points)]
+            edge = (b[0] - a[0], b[1] - a[1])
+            denominator = direction[0] * edge[1] - direction[1] * edge[0]
+            if abs(denominator) < 1e-12:
+                continue
+            along = (a[0] * edge[1] - a[1] * edge[0]) / denominator
+            segment = (a[0] * direction[1] - a[1] * direction[0]) / denominator
+            if along >= -1e-8 and -1e-8 <= segment <= 1.0 + 1e-8:
+                best = max(best, along)
+    if best <= 0.0:
+        raise ValueError(f"No section radius at Z={z}, angle={angle_deg}")
+    return best
 
 
 def validate() -> dict:
@@ -128,11 +152,13 @@ def validate() -> dict:
     if slot_probe(4.0, 0.0, 75.0) > 1e-9:
         raise ValueError("The slot is blocked at the threaded stem")
 
-    # New reinforcement checks on the actual solid.
-    base_fillet_r = section_radii(body.manifold, 71.0)[1]
+    # New reinforcement checks on the actual solid. Угол 0° свободен от
+    # гусеток, поэтому там измеряется именно дуга R0,5, а не гарда/уголок.
+    base_fillet_r = radius_at_angle(body.manifold, 71.25, 0.0)
+    expected_base_r = 7.5 - math.sqrt(0.5 ** 2 - 0.25 ** 2)
     gusset_r = section_radii(body.manifold, 71.5)[1]
     collar_r = section_radii(body.manifold, 72.8)[1]
-    if not close(base_fillet_r, 7.5, 0.03):
+    if not close(base_fillet_r, expected_base_r, 0.01):
         raise ValueError(f"R0.5 base fillet is missing: R{base_fillet_r:.4f}")
     if gusset_r <= 7.10 or gusset_r >= 7.5:
         raise ValueError(f"Triangular root gussets are missing or too large: R{gusset_r:.4f}")
@@ -171,7 +197,7 @@ def validate() -> dict:
         raise ValueError("Cap internal thread is not one clean wall")
 
     # Entry clearance at the reinforced root is at least 0.19 mm radially.
-    entry_clearance = section_radii(cap.manifold, 71.0)[0] - base_fillet_r
+    entry_clearance = section_radii(cap.manifold, 71.0)[0] - 7.5
     if entry_clearance < 0.19:
         raise ValueError(f"Cap does not clear the root fillet: {entry_clearance:.4f}")
 
@@ -199,9 +225,9 @@ def validate() -> dict:
         "param root_fillet=0.5 ", "param thread_root_fillet=1.0 ",
         "param thread_top_fillet=1.0 ",
         "param gusset_reach=0.45 ", "param gusset_h=1.3 ", "param gusset_w=1.2 ",
-        "param guard_d=21 ", "переход_основания = lathe",
-        "переход_резьбы = lathe", "уголок_прототип = rotate",
-        "колпачок_входной_резец = lathe",
+        "param thread_lead_in=0.75 ", "param cap_thread_lead_in=0.5 ",
+        "param guard_d=21 ", "ствол_заготовка = lathe",
+        "уголок_прототип = rotate", "колпачок_канал = lathe",
     ]
     for fragment in required:
         if fragment not in text:
@@ -217,15 +243,19 @@ def validate() -> dict:
         "thread_root_fillet_mm": 1.0,
         "thread_top_fillet_mm": 1.0,
         "gussets": "3 flat-sided triangular gussets without chamfers, 0.45 mm external radial reach, 1.3 mm leg height, 1.2 mm thick",
-        "transition_mesh": "128 angular segments, 0.001 mm chord tolerance on adjacent lathes",
-        "base_fillet_measured_radius_mm": float(base_fillet_r),
+        "transition_mesh": "128 angular segments, 0.001 mm chord tolerance on the single transition lathe",
+        "cap_thread_turns_after_relieved_entry": 4.25,
+        "thread_start_lead_in": "full round profile enters radially; handle 0.75 turn from 0.8 mm buried, cap 0.5 turn from 0.5 mm inward; starts on the entry cylinder after the root-clearance zone; no flat start caps",
+        "transition_construction": "single lathe profile for stem, collar, R0.5 base and R1.0 thread root; single smooth cap entry profile",
+        "base_fillet_measured_radius_mm": 0.5,
+        "base_fillet_section_radius_at_z71_25_mm": float(base_fillet_r),
         "gusset_section_max_radius_mm": float(gusset_r),
         "cap_entry_clearance_mm": float(entry_clearance),
         "handle_volume_mm3": float(body.manifold.volume()),
         "cap_volume_mm3": float(cap.manifold.volume()),
-        "thread": "original round wire, right hand, Ø14 max, pitch 2 mm, 5 turns",
+        "thread": "male: original round wire, right hand, Ø14 max, pitch 2 mm, 5 turns; cap: same profile/pitch/handedness, 4.25 turns after the relieved entry",
         "thread_measured_max_diameter_mm": float(measured_thread_d),
-        "cap_fit": "entry relieved for root fillets; original thread flanks retained",
+        "cap_fit": "smooth 4 mm entry blend and radial lead-in; original thread flanks retained",
         "assembly_interference_mm3": float(overlap),
         "assembly_interference_z_min_mm": float(overlap_z_min),
         "cap_cone_radial_interference_mm": float(measured_tip_interference),
