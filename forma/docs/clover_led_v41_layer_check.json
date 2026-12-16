@@ -1,0 +1,24 @@
+{
+  "center": {
+    "layer_mm": 0.2,
+    "xy_expansion_mm": 0.2,
+    "window_y": [
+      19,
+      27
+    ],
+    "max_area_outside_previous_layer_expanded_0_2_mm2": 17.34053042636475,
+    "assembly_z_at_max": -1.7000000000000046,
+    "note": "Geometry section diagnostic, not slicer G-code; includes all material inside window."
+  },
+  "side": {
+    "layer_mm": 0.2,
+    "xy_expansion_mm": 0.2,
+    "window_y": [
+      -27,
+      -19
+    ],
+    "max_area_outside_previous_layer_expanded_0_2_mm2": 17.39589494320019,
+    "assembly_z_at_max": -1.9000000000000048,
+    "note": "Geometry section diagnostic, not slicer G-code; includes all material inside window."
+  }
+}
