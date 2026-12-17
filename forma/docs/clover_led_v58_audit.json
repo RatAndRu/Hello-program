@@ -1,0 +1,123 @@
+{
+  "note": "Actual mesh audit, not a physical PETG/slicer certification. Hollow supports are OUTSIDE the pocket; middle remains empty.",
+  "variants": {
+    "center": {
+      "body_components": 1,
+      "mesh_status": "No error",
+      "pockets": [
+        {
+          "angle": 0,
+          "interior_obstruction_mm2": {
+            "0.1": 0.0,
+            "0.5": 0.0,
+            "1.5": 0.0,
+            "2.75": 0.0,
+            "2.9": 0.0,
+            "3.1": 0.0,
+            "3.4": 0.0
+          },
+          "first_material_at_pocket_center_Z": 3.5
+        },
+        {
+          "angle": -90,
+          "interior_obstruction_mm2": {
+            "0.1": 0.0,
+            "0.5": 0.0,
+            "1.5": 0.0,
+            "2.75": 0.0,
+            "2.9": 0.0,
+            "3.1": 0.0,
+            "3.4": 0.0
+          },
+          "first_material_at_pocket_center_Z": 3.5
+        },
+        {
+          "angle": 180,
+          "interior_obstruction_mm2": {
+            "0.1": 0.0,
+            "0.5": 0.0,
+            "1.5": 0.0,
+            "2.75": 0.0,
+            "2.9": 0.0,
+            "3.1": 0.0,
+            "3.4": 0.0
+          },
+          "first_material_at_pocket_center_Z": 3.5
+        },
+        {
+          "angle": 90,
+          "interior_obstruction_mm2": {
+            "0.1": 0.0,
+            "0.5": 0.0,
+            "1.5": 0.0,
+            "2.75": 0.0,
+            "2.9": 0.0,
+            "3.1": 0.0,
+            "3.4": 0.0
+          },
+          "first_material_at_pocket_center_Z": 3.5
+        }
+      ],
+      "sha256": "fb7a7bce9df4e0c16b38352db75334dc19e523d39b929b7a9bcb2cb80766191f"
+    },
+    "side": {
+      "body_components": 1,
+      "mesh_status": "No error",
+      "pockets": [
+        {
+          "angle": 0,
+          "interior_obstruction_mm2": {
+            "0.1": 0.0,
+            "0.5": 0.0,
+            "1.5": 0.0,
+            "2.75": 0.0,
+            "2.9": 0.0,
+            "3.1": 0.0,
+            "3.4": 0.0
+          },
+          "first_material_at_pocket_center_Z": 3.5
+        },
+        {
+          "angle": -90,
+          "interior_obstruction_mm2": {
+            "0.1": 0.0,
+            "0.5": 0.0,
+            "1.5": 0.0,
+            "2.75": 0.0,
+            "2.9": 0.0,
+            "3.1": 0.0,
+            "3.4": 0.0
+          },
+          "first_material_at_pocket_center_Z": 3.5
+        },
+        {
+          "angle": 180,
+          "interior_obstruction_mm2": {
+            "0.1": 0.0,
+            "0.5": 0.0,
+            "1.5": 0.0,
+            "2.75": 0.0,
+            "2.9": 0.0,
+            "3.1": 0.0,
+            "3.4": 0.0
+          },
+          "first_material_at_pocket_center_Z": 3.5
+        },
+        {
+          "angle": 90,
+          "interior_obstruction_mm2": {
+            "0.1": 0.0,
+            "0.5": 0.0,
+            "1.5": 0.0,
+            "2.75": 0.0,
+            "2.9": 0.0,
+            "3.1": 0.0,
+            "3.4": 0.0
+          },
+          "first_material_at_pocket_center_Z": 3.5
+        }
+      ],
+      "sha256": "7ac4d028c793bb879663ae785f2d42cc4c28325e1d34ec3095cbbbd1017fe4a8"
+    }
+  }
+}
