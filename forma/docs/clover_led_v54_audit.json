@@ -1,0 +1,87 @@
+{
+  "note": "Geometric validation only. No physical PETG or slicer certification.",
+  "variants": {
+    "center": {
+      "support_contacts": [
+        {
+          "heart_index": 0,
+          "components": 1,
+          "body_contact_mm3": 0.035007700721281045,
+          "non_tooth_contact_mm3": 0.0
+        },
+        {
+          "heart_index": 1,
+          "components": 1,
+          "body_contact_mm3": 0.03357273400331392,
+          "non_tooth_contact_mm3": 0.0
+        },
+        {
+          "heart_index": 2,
+          "components": 1,
+          "body_contact_mm3": 0.025599859947461053,
+          "non_tooth_contact_mm3": 0.0
+        },
+        {
+          "heart_index": 3,
+          "components": 1,
+          "body_contact_mm3": 0.03547297289137447,
+          "non_tooth_contact_mm3": 0.0
+        }
+      ],
+      "export_body_components": 1,
+      "groove_floor_missing_area_mm2": {
+        "3.1": 0.0,
+        "3.199": 0.0,
+        "3.297": 0.0,
+        "3.396": 0.0,
+        "3.494": 0.0,
+        "3.593": 0.0,
+        "3.691": 0.0,
+        "3.79": 0.0
+      },
+      "groove_obstruction_area_mm2": 0.0,
+      "3mf_sha256": "d1bc04b5af40e010890a787f3a8a4d88779e8e351ca5887c7c9fb0877daf900b"
+    },
+    "side": {
+      "support_contacts": [
+        {
+          "heart_index": 0,
+          "components": 1,
+          "body_contact_mm3": 0.035261942843700045,
+          "non_tooth_contact_mm3": 0.0
+        },
+        {
+          "heart_index": 1,
+          "components": 1,
+          "body_contact_mm3": 0.03357273400331216,
+          "non_tooth_contact_mm3": 0.0
+        },
+        {
+          "heart_index": 2,
+          "components": 1,
+          "body_contact_mm3": 0.021037876916076958,
+          "non_tooth_contact_mm3": 0.0
+        },
+        {
+          "heart_index": 3,
+          "components": 1,
+          "body_contact_mm3": 0.03547297289137339,
+          "non_tooth_contact_mm3": 0.0
+        }
+      ],
+      "export_body_components": 1,
+      "groove_floor_missing_area_mm2": {
+        "2.9": 0.0,
+        "2.999": 0.0,
+        "3.097": 0.0,
+        "3.196": 0.0,
+        "3.294": 0.0,
+        "3.393": 0.0,
+        "3.491": 0.0,
+        "3.59": 0.0
+      },
+      "groove_obstruction_area_mm2": 0.0,
+      "3mf_sha256": "b062a8f6a743e67cedd03ab0deccd9de3dc31a96c7a5a659dd80e62ea5cb3041"
+    }
+  }
+}

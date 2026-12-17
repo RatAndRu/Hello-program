@@ -69,7 +69,8 @@ def choose_tips(area,count):
     return [sites[i] for i in picked]
 
 
-def supports(objects,tag):
+def supports(objects,tag,column_sites=None):
+    if column_sites is None:column_sites=[(-4.3,15.2),(4.3,15.2),(0,11.0)]
     body=objects['на_столе_body_face_on_bed'].manifold
     native=objects['корпус_клевера'].manifold.rotate([180,0,0])
     shift=np.array(body.bounding_box())[:3]-np.array(native.bounding_box())[:3]
@@ -103,8 +104,8 @@ def supports(objects,tag):
                               f'{n} = intersect [{n}_сырой,{n}_маска]'])
             else:lines.extend(definition(n))
             parts.append(solid);partnames.append(n)
-        # Three feet form a stable triangle. All feet are integral to their columns.
-        for j,(x,y) in enumerate([(-4.3,15.2),(4.3,15.2),(0,11.0)]):
+        # All feet are integral to their columns; V54 supplies four sites.
+        for j,(x,y) in enumerate(column_sites):
             pos=np.array(world(m.Manifold.cube([.02,.02,.02]).translate([x-.01,y-.01,0])).bounding_box()).reshape(2,3).mean(axis=0)[:2]
             base=m.CrossSection.circle(2.1,48).translate(pos)^inner
             if base.area()<7:raise ValueError((name,j,'foot too small',base.area()))
