@@ -1,0 +1,145 @@
+{
+  "status": "unprinted three-petal gyroid prototype; physical strength, flex, fatigue, cap fit and print quality unverified",
+  "source_base": "bumpswap with swapped R1.4/R1.2 limiters and snug cap",
+  "construction": "three separate blind internal petal cavities; each contains a real modelled gyroid sheet fused by six radial bridges; not a central enlarged bore and not external grooves",
+  "petal_cavity_count": 3,
+  "petal_cavity_bottom_z_mm": [
+    71.80000305175781,
+    71.80000305175781,
+    71.80000305175781
+  ],
+  "petal_cavity_top_z_mm": [
+    90.5048599243164,
+    90.5048599243164,
+    90.5048599243164
+  ],
+  "petal_cavity_volume_each_mm3": [
+    60.05590613386247,
+    60.055906133862464,
+    60.05590613386247
+  ],
+  "petal_cavity_total_mm3": 180.1677184015874,
+  "petal_cavity_pairwise_intersection_mm3": 0.0,
+  "petal_cavity_exterior_breakthrough_mm3": 0.0,
+  "inner_shell_mm": 1.0,
+  "outer_shell_mm": 0.8,
+  "root_skin_mm": 0.8,
+  "side_shell_nominal_min_mm": 0.9180775719741758,
+  "solid_tip_from_z_mm": 90.5048599243164,
+  "gyroid_period_mm": 4.0,
+  "gyroid_sheet_thickness_mm": 0.45,
+  "gyroid_clearance_mm": 0.15,
+  "gyroid_volume_each_mm3": [
+    12.558415995814896,
+    12.558415995814897,
+    12.558415995814897
+  ],
+  "gyroid_total_mm3": 37.67524798744469,
+  "fusion_bridges_per_petal": 6,
+  "fusion_bridge_radius_mm": 0.35,
+  "internal_fill_volume_mm3": 42.0557604576552,
+  "internal_fill_fraction_of_cavity": 0.2334256149257239,
+  "body_volume_mm3": 10157.684926674145,
+  "volume_removed_vs_bumpswap_mm3": 138.1116770843655,
+  "external_material_added_vs_bumpswap_mm3": 0.0,
+  "cap_volume_mm3": 2560.9116697382074,
+  "petal_limiter_lower_radius_mm": 1.4,
+  "petal_limiter_upper_radius_mm": 1.2,
+  "thread_to_cap_min_gap_mm": 0.020753619592746585,
+  "petal_tip_measured_diameter_at_z93_9_mm": 7.0454605779149,
+  "cap_cone_measured_diameter_at_z93_9_mm": 5.956876798547192,
+  "assembly_interference_mm3": 53.77447811722119,
+  "assembly_interference_z_min_mm": 84.47534650588341,
+  "mesh_quality": {
+    "body_all": {
+      "triangles": 162674,
+      "min_area_mm2": 1.3504540596898096e-08,
+      "degenerate_below_1e-10_mm2": 0,
+      "duplicate_triangles": 0,
+      "max_shared_edge_dihedral_deg": 153.9377626632807,
+      "min_normal_z": -1.0,
+      "downward_area_mm2": 3429.37841796875,
+      "near_horizontal_down_area_mm2": 391.13128662109375
+    },
+    "gyroid_petals": {
+      "triangles": 116418,
+      "min_area_mm2": 1.3504540596898096e-08,
+      "degenerate_below_1e-10_mm2": 0,
+      "duplicate_triangles": 0,
+      "max_shared_edge_dihedral_deg": 153.9377626632807,
+      "min_normal_z": -1.0,
+      "downward_area_mm2": 413.9632873535156,
+      "near_horizontal_down_area_mm2": 8.744148254394531
+    },
+    "solid_root_zone": {
+      "triangles": 352,
+      "min_area_mm2": 7.011324214545311e-06,
+      "degenerate_below_1e-10_mm2": 0,
+      "duplicate_triangles": 0,
+      "max_shared_edge_dihedral_deg": 71.24999401436393,
+      "min_normal_z": -4.5757446059724316e-05,
+      "downward_area_mm2": 5.478065013885498,
+      "near_horizontal_down_area_mm2": 0.0
+    },
+    "cap_all": {
+      "triangles": 9652,
+      "min_area_mm2": 2.997295567297442e-08,
+      "degenerate_below_1e-10_mm2": 0,
+      "duplicate_triangles": 0,
+      "max_shared_edge_dihedral_deg": 149.01511514173296,
+      "min_normal_z": -1.0,
+      "downward_area_mm2": 792.26416015625,
+      "near_horizontal_down_area_mm2": 60.939720153808594
+    }
+  },
+  "cad_assumption_note": "wall, cavity, gyroid and bridge dimensions are CAD assumptions, not customer-specified values; geometric infill is not FEA and does not prove strength or fatigue life",
+  "print": "two separate solids upright on Z=0, PETG; gyroid is real CAD geometry; no slicer profile or G-code",
+  "exact_topology": {
+    "exact_edges_all_two_incident_faces": true,
+    "min_area_mm2": 1.3504540596898096e-08,
+    "degenerate_triangles": 0,
+    "duplicate_triangles": 0,
+    "vertex_count": 81273,
+    "triangle_count": 162674,
+    "reimport_volume_mm3": 10157.684926674145
+  },
+  "reimport_3mf": {
+    "unit": "millimeter",
+    "parts": {
+      "01_COLLET_HANDLE_94MM_BODY_ON_BED": {
+        "triangles": 162674,
+        "min_area_mm2": 1.3504540596898096e-08,
+        "degenerate_triangles": 0,
+        "duplicate_triangles": 0,
+        "volume_mm3": 10157.684926674145,
+        "bounding_box_mm": [
+          -10.5,
+          -9.173651695251465,
+          0.0,
+          10.5,
+          9.173651695251465,
+          94.0
+        ]
+      },
+      "02_COLLET_CAP_26MM_WIDE_END_ON_BED": {
+        "triangles": 9652,
+        "min_area_mm2": 2.7462684570878082e-08,
+        "degenerate_triangles": 0,
+        "duplicate_triangles": 0,
+        "volume_mm3": 2560.911820838614,
+        "bounding_box_mm": [
+          38.5,
+          -9.5,
+          0.0,
+          57.5,
+          9.5,
+          26.0
+        ]
+      }
+    },
+    "print_plate_overlap_mm3": 0.0,
+    "assembly_interference_mm3": 53.774464502774336,
+    "assembly_interference_z_min_mm": 84.47527609675474,
+    "verdict": "two watertight single-component parts; no degenerates or duplicates; only clamping-cone overlap"
+  }
+}
