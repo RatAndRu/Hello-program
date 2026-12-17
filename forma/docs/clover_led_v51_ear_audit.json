@@ -1,0 +1,77 @@
+{
+  "note": "3MF mesh geometry audit, not physical strength or support-free certification. Y-wall measures are ray segments, not global minimum wall distances.",
+  "results": [
+    {
+      "version": 50,
+      "tag": "center",
+      "probe_count": 1620,
+      "min_first_wall_Y_mm": 0.005083948769570412,
+      "probes_below_0_8_mm": 254,
+      "weakest_probe": [
+        0.005083948769570412,
+        1.6299999999999997,
+        2.2800000000000002
+      ],
+      "ear_root_X_asymmetry_mm3": 0.006254195011891223,
+      "diagnostic_stl": "v50_center.stl",
+      "stl_sha256": "36385f871a09e3a05896eb61ac03102ac38aa4c05e3550601bfa143b1c1c671a"
+    },
+    {
+      "version": 50,
+      "tag": "side",
+      "probe_count": 1620,
+      "min_first_wall_Y_mm": 0.005083974893750565,
+      "probes_below_0_8_mm": 248,
+      "weakest_probe": [
+        0.005083974893750565,
+        -1.6300000000000001,
+        2.18
+      ],
+      "ear_root_X_asymmetry_mm3": 0.005935407761233672,
+      "diagnostic_stl": "v50_side.stl",
+      "stl_sha256": "0a33944692111ffd94edfb88443db60877597d071f7cbad19d7b112c1f699c6d"
+    },
+    {
+      "version": 51,
+      "tag": "center",
+      "probe_count": 1620,
+      "min_first_wall_Y_mm": 0.9034231142677598,
+      "probes_below_0_8_mm": 0,
+      "weakest_probe": [
+        0.9034231142677598,
+        -0.7835,
+        2.5470000000000006
+      ],
+      "ear_root_X_asymmetry_mm3": 1.6978965744375983e-07,
+      "backing_strip_missing_mm3": {
+        "0.2": 0.0,
+        "0.4": 0.0,
+        "0.6": 0.0,
+        "0.8": 0.0
+      },
+      "diagnostic_stl": "v51_center.stl",
+      "stl_sha256": "0d8a7eff7dd997b7e3ea0e5dcd8f6e337e6a69e0e0fe79984af19a3cb9490d1d"
+    },
+    {
+      "version": 51,
+      "tag": "side",
+      "probe_count": 1620,
+      "min_first_wall_Y_mm": 0.9034219291154386,
+      "probes_below_0_8_mm": 0,
+      "weakest_probe": [
+        0.9034219291154386,
+        0.7834999999999998,
+        2.4470000000000005
+      ],
+      "ear_root_X_asymmetry_mm3": 1.1105588688593203e-06,
+      "backing_strip_missing_mm3": {
+        "0.2": 0.0,
+        "0.4": 0.0,
+        "0.6": 0.0,
+        "0.8": 0.0
+      },
+      "diagnostic_stl": "v51_side.stl",
+      "stl_sha256": "db94484954506c70362212930c39ab37493460eb0d87cf9c8a9fb9b011fbecd8"
+    }
+  ]
+}
