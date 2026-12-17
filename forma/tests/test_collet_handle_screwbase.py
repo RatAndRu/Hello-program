@@ -194,7 +194,7 @@ class ScrewBaseColletHandleTest(unittest.TestCase):
         self.assertAlmostEqual(
             self.report["gyroid_sheet_thickness_mm"], 0.45)
 
-    def test_above_base_geometry_roots_and_limiters_are_unchanged(self):
+    def test_above_base_geometry_and_roots_are_preserved_limiters_enlarged(self):
         self.assertLess(
             self.report[
                 "geometry_above_z16_symmetric_difference_mm3"], 1e-4)
@@ -211,9 +211,24 @@ class ScrewBaseColletHandleTest(unittest.TestCase):
                                  mf.OpType.Subtract))
             self.assertLess(delta, 1e-4)
         self.assertAlmostEqual(
-            self.report["petal_limiter_lower_radius_mm"], 1.4)
+            self.report["petal_limiter_lower_radius_mm"], 1.58)
         self.assertAlmostEqual(
-            self.report["petal_limiter_upper_radius_mm"], 1.2)
+            self.report["petal_limiter_upper_radius_mm"], 1.55)
+        revision = self.report["limiter_revision"]
+        self.assertAlmostEqual(
+            revision["lower_measured_opposite_wall_gap_mm"],
+            0.02, delta=1e-6)
+        self.assertAlmostEqual(
+            revision["upper_measured_opposite_wall_gap_mm"],
+            0.05, delta=1e-6)
+        self.assertAlmostEqual(
+            revision["added_material_vs_previous_mm3"],
+            17.151299, delta=1e-5)
+        self.assertAlmostEqual(
+            revision["removed_material_vs_previous_mm3"], 0.0)
+        self.assertAlmostEqual(
+            revision["change_outside_six_limiter_zones_mm3"], 0.0)
+        self.assertEqual(revision["localized_added_piece_count"], 6)
         self.assertAlmostEqual(
             self.report["root_skin_mm"], 0.8)
         self.assertAlmostEqual(

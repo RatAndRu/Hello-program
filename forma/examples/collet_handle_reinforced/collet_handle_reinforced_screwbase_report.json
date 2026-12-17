@@ -1,6 +1,6 @@
 {
   "status": "unprinted removable-screw-base gyroid prototype; physical strength, flex, fatigue, thread fit/retention, sealing and cleaning unverified",
-  "source_base": "gyroidpetal commit 25c2df9; three independent petal cavities and real gyroid preserved",
+  "source_base": "gyroidpetal commit 25c2df9; three independent petal cavities and real gyroid preserved; limiters revised to near-touching R1.58/R1.55",
   "construction": "former rear sole becomes a separate cap of unchanged measured outside envelope; two-turn right-hand thread and a clear cleaning passage into the hollow grip",
   "removable_base": {
     "split_z_mm": 3.0,
@@ -95,7 +95,7 @@
   ],
   "gyroid_total_mm3": 37.67524798744469,
   "fusion_bridges_per_petal": 6,
-  "body_volume_mm3": 9709.382625723327,
+  "body_volume_mm3": 9726.533954393537,
   "base_cap_volume_mm3": 565.5566389855746,
   "upper_cap_volume_mm3": 2560.9116697382074,
   "external_material_added_vs_gyroidpetal_mm3": 2.2121503634959922e-06,
@@ -103,19 +103,33 @@
   "upper_cap_thread_min_gap_mm": 0.020753619592746585,
   "upper_cap_assembly_interference_mm3": 53.77447811722119,
   "upper_cap_assembly_interference_z_min_mm": 84.47534650588341,
-  "petal_limiter_lower_radius_mm": 1.4,
-  "petal_limiter_upper_radius_mm": 1.2,
+  "petal_limiter_lower_radius_mm": 1.58,
+  "petal_limiter_upper_radius_mm": 1.55,
+  "limiter_revision": {
+    "previous_lower_radius_mm": 1.4,
+    "previous_upper_radius_mm": 1.2,
+    "lower_radius_mm": 1.58,
+    "upper_radius_mm": 1.55,
+    "lower_measured_opposite_wall_gap_mm": 0.020000000000000018,
+    "upper_measured_opposite_wall_gap_mm": 0.050000000000000044,
+    "added_material_vs_previous_mm3": 17.151298846132413,
+    "removed_material_vs_previous_mm3": 0.0,
+    "localized_added_piece_count": 6,
+    "change_outside_six_limiter_zones_mm3": 0.0,
+    "previous_body_volume_mm3": 10157.685059592219,
+    "interpretation": "static CAD near-contact only; the second upper limiter remains slightly smaller; printed clearance and flex behavior require a physical test"
+  },
   "petal_tip_measured_diameter_at_z93_9_mm": 7.0454605779149,
   "upper_cap_cone_measured_diameter_at_z93_9_mm": 5.956876798547192,
   "mesh_quality": {
     "body_all": {
-      "triangles": 163928,
+      "triangles": 163948,
       "min_area_mm2": 1.3504540596898096e-08,
       "degenerate_below_1e-10_mm2": 0,
       "duplicate_triangles": 0,
       "max_shared_edge_dihedral_deg": 153.9377626632807,
       "min_normal_z": -1.0,
-      "downward_area_mm2": 3348.56982421875,
+      "downward_area_mm2": 3355.43505859375,
       "near_horizontal_down_area_mm2": 332.64825439453125
     },
     "body_base_thread": {
@@ -149,23 +163,23 @@
       "near_horizontal_down_area_mm2": 3.1020164489746094
     },
     "gyroid_petals": {
-      "triangles": 116400,
+      "triangles": 116363,
       "min_area_mm2": 1.3504540596898096e-08,
       "degenerate_below_1e-10_mm2": 0,
       "duplicate_triangles": 0,
       "max_shared_edge_dihedral_deg": 153.9377626632807,
       "min_normal_z": -1.0,
-      "downward_area_mm2": 413.9898681640625,
+      "downward_area_mm2": 416.2297058105469,
       "near_horizontal_down_area_mm2": 8.744148254394531
     },
     "solid_root_zone": {
-      "triangles": 352,
+      "triangles": 355,
       "min_area_mm2": 7.011324214545311e-06,
       "degenerate_below_1e-10_mm2": 0,
       "duplicate_triangles": 0,
       "max_shared_edge_dihedral_deg": 71.24999401436393,
       "min_normal_z": -4.575338971335441e-05,
-      "downward_area_mm2": 5.478065013885498,
+      "downward_area_mm2": 6.121339321136475,
       "near_horizontal_down_area_mm2": 0.0
     },
     "upper_cap_all": {
@@ -185,7 +199,8 @@
     "base_cap_thread": "0.70 mm round wire on a vertical boss; 0.50-turn buried lead-in and 0.25-turn lead-out; small lower-flank overhangs remain and require a print/test coupon",
     "body_base_thread": "1.40 mm round groove with a 1.40 mm-high conical entry relief; local conservative rim wall is 1.087 mm; open-end-down printing avoids a closed support trap, but entry-edge quality is unverified",
     "gyroid": "0.45 mm sheet is real CAD, not sparse slicer infill; it is below a typical 0.6 mm extrusion width and needs a validated thin-wall/single-wall profile",
-    "supports": "no support geometry or G-code; PETG thread, entry and gyroid printability are not established by watertight CAD alone"
+    "supports": "no support geometry or G-code; PETG thread, entry and gyroid printability are not established by watertight CAD alone",
+    "limiters": "R1.58/R1.55 mm static gaps are 0.02/0.05 mm, below a typical 0.4 mm extrusion width; near-contact can bridge or fuse in PETG and needs a test coupon"
   },
   "exact_topology": {
     "body": {
@@ -193,9 +208,9 @@
       "min_area_mm2": 1.3504540596898096e-08,
       "degenerate_triangles": 0,
       "duplicate_triangles": 0,
-      "vertex_count": 81898,
-      "triangle_count": 163928,
-      "reimport_volume_mm3": 9709.382626344965
+      "vertex_count": 81908,
+      "triangle_count": 163948,
+      "reimport_volume_mm3": 9726.533955015177
     },
     "base_cap": {
       "exact_edges_all_two_incident_faces": true,
@@ -220,12 +235,12 @@
     "unit": "millimeter",
     "parts": {
       "01_COLLET_HANDLE_91MM_OPEN_END_ON_BED": {
-        "triangles": 163928,
+        "triangles": 163948,
         "min_area_mm2": 1.3504540596898096e-08,
         "degenerate_triangles": 0,
         "duplicate_triangles": 0,
         "exact_edges_all_two_incident_faces": true,
-        "volume_mm3": 9709.382626344965,
+        "volume_mm3": 9726.533955015177,
         "bounding_box_mm": [
           -10.5,
           -9.173651695251465,

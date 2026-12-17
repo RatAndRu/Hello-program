@@ -1,6 +1,6 @@
 {
   "status": "unprinted three-petal gyroid prototype; physical strength, flex, fatigue, cap fit and print quality unverified",
-  "source_base": "bumpswap with swapped R1.4/R1.2 limiters and snug cap",
+  "source_base": "gyroidpetal revision with near-touching R1.58/R1.55 limiters; previous R1.40/R1.20 pair replaced on request",
   "construction": "three separate blind internal petal cavities; each contains a real modelled gyroid sheet fused by six radial bridges; not a central enlarged bore and not external grooves",
   "petal_cavity_count": 3,
   "petal_cavity_bottom_z_mm": [
@@ -37,14 +37,28 @@
   "gyroid_total_mm3": 37.67524798744469,
   "fusion_bridges_per_petal": 6,
   "fusion_bridge_radius_mm": 0.35,
-  "internal_fill_volume_mm3": 42.0557604576552,
-  "internal_fill_fraction_of_cavity": 0.2334256149257239,
-  "body_volume_mm3": 10157.684926674145,
-  "volume_removed_vs_bumpswap_mm3": 138.1116770843655,
+  "internal_fill_volume_mm3": 42.055790281736336,
+  "internal_fill_fraction_of_cavity": 0.2334257804608231,
+  "body_volume_mm3": 10174.836255344357,
+  "volume_removed_vs_bumpswap_mm3": 138.11164726028437,
   "external_material_added_vs_bumpswap_mm3": 0.0,
   "cap_volume_mm3": 2560.9116697382074,
-  "petal_limiter_lower_radius_mm": 1.4,
-  "petal_limiter_upper_radius_mm": 1.2,
+  "petal_limiter_lower_radius_mm": 1.58,
+  "petal_limiter_upper_radius_mm": 1.55,
+  "limiter_revision": {
+    "previous_lower_radius_mm": 1.4,
+    "previous_upper_radius_mm": 1.2,
+    "lower_radius_mm": 1.58,
+    "upper_radius_mm": 1.55,
+    "lower_measured_opposite_wall_gap_mm": 0.020000000000000018,
+    "upper_measured_opposite_wall_gap_mm": 0.050000000000000044,
+    "added_material_vs_previous_mm3": 17.151298846132413,
+    "removed_material_vs_previous_mm3": 0.0,
+    "localized_added_piece_count": 6,
+    "change_outside_six_limiter_zones_mm3": 0.0,
+    "previous_body_volume_mm3": 10157.685059592219,
+    "interpretation": "static CAD near-contact only; the second upper limiter remains slightly smaller; printed clearance and flex behavior require a physical test"
+  },
   "thread_to_cap_min_gap_mm": 0.020753619592746585,
   "petal_tip_measured_diameter_at_z93_9_mm": 7.0454605779149,
   "cap_cone_measured_diameter_at_z93_9_mm": 5.956876798547192,
@@ -52,33 +66,33 @@
   "assembly_interference_z_min_mm": 84.47534650588341,
   "mesh_quality": {
     "body_all": {
-      "triangles": 162674,
+      "triangles": 162694,
       "min_area_mm2": 1.3504540596898096e-08,
       "degenerate_below_1e-10_mm2": 0,
       "duplicate_triangles": 0,
       "max_shared_edge_dihedral_deg": 153.9377626632807,
       "min_normal_z": -1.0,
-      "downward_area_mm2": 3429.37841796875,
+      "downward_area_mm2": 3436.2431640625,
       "near_horizontal_down_area_mm2": 391.13128662109375
     },
     "gyroid_petals": {
-      "triangles": 116418,
+      "triangles": 116381,
       "min_area_mm2": 1.3504540596898096e-08,
       "degenerate_below_1e-10_mm2": 0,
       "duplicate_triangles": 0,
       "max_shared_edge_dihedral_deg": 153.9377626632807,
       "min_normal_z": -1.0,
-      "downward_area_mm2": 413.9632873535156,
+      "downward_area_mm2": 416.203125,
       "near_horizontal_down_area_mm2": 8.744148254394531
     },
     "solid_root_zone": {
-      "triangles": 352,
+      "triangles": 355,
       "min_area_mm2": 7.011324214545311e-06,
       "degenerate_below_1e-10_mm2": 0,
       "duplicate_triangles": 0,
       "max_shared_edge_dihedral_deg": 71.24999401436393,
       "min_normal_z": -4.5757446059724316e-05,
-      "downward_area_mm2": 5.478065013885498,
+      "downward_area_mm2": 6.121339797973633,
       "near_horizontal_down_area_mm2": 0.0
     },
     "cap_all": {
@@ -99,19 +113,19 @@
     "min_area_mm2": 1.3504540596898096e-08,
     "degenerate_triangles": 0,
     "duplicate_triangles": 0,
-    "vertex_count": 81273,
-    "triangle_count": 162674,
-    "reimport_volume_mm3": 10157.684926674145
+    "vertex_count": 81283,
+    "triangle_count": 162694,
+    "reimport_volume_mm3": 10174.836255344357
   },
   "reimport_3mf": {
     "unit": "millimeter",
     "parts": {
       "01_COLLET_HANDLE_94MM_BODY_ON_BED": {
-        "triangles": 162674,
+        "triangles": 162694,
         "min_area_mm2": 1.3504540596898096e-08,
         "degenerate_triangles": 0,
         "duplicate_triangles": 0,
-        "volume_mm3": 10157.684926674145,
+        "volume_mm3": 10174.836255344357,
         "bounding_box_mm": [
           -10.5,
           -9.173651695251465,

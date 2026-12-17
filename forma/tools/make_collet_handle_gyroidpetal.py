@@ -2,11 +2,13 @@
 """Three separate hollow petals with internal gyroid filling.
 
 This is intentionally different from the previous central-cavity variant.
-The bumpswap exterior is preserved, while each of the three petals receives
-its own enclosed cavity.  Each cavity starts close to the petal root and
-continues through most of the petal length.  A real gyroid sheet is modelled
-inside each cavity and fused to the surrounding shell; it is not merely a
-slicer preview or an instruction to enable sparse infill.
+The exterior is preserved except for the requested limiter revision: the
+lower R1.58 and slightly smaller upper R1.55 hemispheres almost touch the
+opposite slot wall (0.02/0.05 mm static gaps).  Each of the three petals
+receives its own enclosed cavity.  Each cavity starts close to the petal
+root and continues through most of the petal length.  A real gyroid sheet
+is modelled inside each cavity and fused to the surrounding shell; it is
+not merely a slicer preview or an instruction to enable sparse infill.
 
 The customer did not specify wall or infill dimensions.  The explicit CAD
 assumptions are a 1.00 mm inner shell and 0.80 mm outer/side/root shell, a
@@ -59,9 +61,14 @@ BRIDGE_RADIUS = 0.35
 BRIDGE_Z = (72.5, 76.0, 80.0, 84.0, 87.5, 90.0)
 PETAL_COUNT = 3
 
-# Preserved dimensions used by validation/tests.
-BUMP_LOWER_R = bumpswap.BUMP_LOWER_R
-BUMP_UPPER_R = bumpswap.BUMP_UPPER_R
+# Revised petal limiters: both are enlarged until they almost touch the
+# opposite slot wall.  The upper limiter remains slightly smaller.
+# Centres stay on the +Y wall (Y=0.8); the opposite wall is at Y=-0.8,
+# hence nominal static gaps are 1.6-R = 0.02 and 0.05 mm respectively.
+BUMP_LOWER_R = 1.58
+BUMP_UPPER_R = 1.55
+PREVIOUS_BUMP_LOWER_R = 1.40
+PREVIOUS_BUMP_UPPER_R = 1.20
 CAP_THREAD_BASE_D = bumpswap.CAP_THREAD_BASE_D
 CAP_CONE_PINCH = bumpswap.CAP_CONE_PINCH
 CAP_CONE_TIP_D = bumpswap.CAP_CONE_TIP_D
@@ -187,6 +194,35 @@ def _component_filter(manifold, minimum=0.01):
     return [p for p in manifold.decompose() if p.volume() > minimum]
 
 
+def _with_limiter_radii(text, lower, upper):
+    """Apply this revision's two near-touching limiter radii to a scene."""
+    text = bumpswap._parameter(
+        text, "bump_lower_r", lower, 0.7, 1.60, 0.01,
+        "Нижняя полусфера-ограничитель, почти касается соседнего лепестка")
+    text = bumpswap._parameter(
+        text, "bump_upper_r", upper, 0.4, 1.80, 0.01,
+        "Верхняя полусфера-ограничитель, чуть меньше")
+    old_comment = (
+        "# В каждой из трёх щелей: нижняя R1,4 на Z74,5 и верхняя R1,2 на Z78,5.\n"
+        "# Полусферы переставлены по запросу: большая снизу, меньшая сверху.\n"
+        "# Центры на стенке Y=0,8; статические зазоры до противоположной стенки\n"
+        "# 0,2 и 0,4 мм. Это геометрические упоры, а не подтверждение ресурса.")
+    new_comment = (
+        f"# В каждой из трёх щелей: нижняя R{lower:.2f} на Z74,5 и верхняя "
+        f"R{upper:.2f} на Z78,5.\n"
+        "# По запросу обе почти касаются соседнего лепестка; вторая остаётся\n"
+        "# чуть меньше. Центры на стенке Y=0,8; статические зазоры до\n"
+        f"# противоположной стенки {1.6-lower:.2f} и {1.6-upper:.2f} мм.\n"
+        "# Это геометрические упоры, а не подтверждение ресурса.")
+    if old_comment in text:
+        text = text.replace(old_comment, new_comment)
+    if f"param bump_lower_r={lower:g} " not in text:
+        raise ValueError("Revised lower limiter was not applied")
+    if f"param bump_upper_r={upper:g} " not in text:
+        raise ValueError("Revised upper limiter was not applied")
+    return text
+
+
 def make_petals():
     """Return one cavity, one gyroid lattice and fusion bridges per petal."""
     cavities = []
@@ -218,11 +254,12 @@ def make_petals():
     return cavities, lattices, bridge_sets
 
 
-def make_body():
-    result = build(bumpswap.assembly_content(), base_dir=bumpswap.OUT,
-                   analyze_model=False)
+def make_body(bump_lower_r=BUMP_LOWER_R, bump_upper_r=BUMP_UPPER_R):
+    text = _with_limiter_radii(
+        bumpswap.assembly_content(), bump_lower_r, bump_upper_r)
+    result = build(text, base_dir=bumpswap.OUT, analyze_model=False)
     if not result.ok:
-        raise ValueError(f"Bumpswap base failed: {result.error}")
+        raise ValueError(f"Limiter base failed: {result.error}")
     base = next(o for o in result.visible_solids() if o.name == "ручка")
     cavities, lattices, bridge_sets = make_petals()
     cavity_union = mf.Manifold.batch_boolean(cavities, mf.OpType.Add)
@@ -256,9 +293,11 @@ def common_geometry() -> str:
     # The visible body comes from the exact generated gyroid mesh.  The
     # original body is still evaluated to construct the unchanged cap, then
     # hidden so it cannot overlap the imported petal body.
-    return bumpswap.common_geometry() + f'''
+    return _with_limiter_radii(
+        bumpswap.common_geometry(), BUMP_LOWER_R, BUMP_UPPER_R) + f'''
 # Три отдельные внутренние полости лепестков с настоящим гироидом.
-# Наружная геометрия bumpswap, резьба, корни и полусферы сохранены.
+# Резьба, корни и остальные внешние элементы сохранены; увеличены только
+# две полусферы-ограничителя в каждой щели.
 hide ручка
 ручка_героид = import file={BODY_STL.name} unit=mm
 '''

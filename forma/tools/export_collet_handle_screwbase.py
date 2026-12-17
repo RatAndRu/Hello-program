@@ -47,13 +47,16 @@ DESCRIPTION = (
     "petal cavities with real modelled gyroid sheets are preserved from "
     "gyroidpetal. The former rear sole is now a removable cap with exactly "
     "the same measured outside envelope. A two-turn right-hand thread, "
-    "2.0 mm pitch, engages the opened handle. CAD assumptions, not customer "
-    "dimensions: R3.8 mm cap core, R4.0 mm clear access, R4.6 to R4.0 mm "
-    "conical entry relief, 0.70 mm cap-thread wire, 1.40 mm body-groove "
-    "wire and 0.50/0.25-turn lead-in/out. Unscrewing exposes a clear Ø8 mm "
-    "passage into the hollow grip. Only objects that fit that passage can "
-    "be removed. No seal, locking feature, strength, fatigue life, fit or "
-    "cleaning performance is claimed without physical tests. Three separate "
+    "2.0 mm pitch, engages the opened handle. The two limiter pairs are "
+    "enlarged on request: lower R1.58 and slightly smaller upper R1.55, "
+    "with measured 0.02/0.05 mm static gaps to the opposite petal wall. "
+    "CAD assumptions, not customer dimensions: R3.8 mm cap core, R4.0 mm "
+    "clear access, R4.6 to R4.0 mm conical entry relief, 0.70 mm cap-thread "
+    "wire, 1.40 mm body-groove wire and 0.50/0.25-turn lead-in/out. "
+    "Unscrewing exposes a clear Ø8 mm passage into the hollow grip. Only "
+    "objects that fit that passage can be removed. No seal, locking feature, "
+    "strength, fatigue life, fit, printed limiter clearance or cleaning "
+    "performance is claimed without physical tests. Three separate "
     "solids: open handle end on bed, upper cap wide end on bed, screw-base "
     "cap boss up. No G-code or slicer profile."
 )
@@ -313,6 +316,7 @@ def validate() -> dict:
             raise ValueError("Every print part must stand on Z=0")
 
     base, shell, direct, cavities, lattices, bridge_sets = gyroid.make_body()
+    limiter_revision = gyroid_export.limiter_revision_check(direct)
     if len(cavities) != 3 or len(lattices) != 3 or len(bridge_sets) != 3:
         raise ValueError("Three independent petal cavities/lattices are required")
 
@@ -505,7 +509,7 @@ def validate() -> dict:
 
     return {
         "status": "unprinted removable-screw-base gyroid prototype; physical strength, flex, fatigue, thread fit/retention, sealing and cleaning unverified",
-        "source_base": "gyroidpetal commit 25c2df9; three independent petal cavities and real gyroid preserved",
+        "source_base": "gyroidpetal commit 25c2df9; three independent petal cavities and real gyroid preserved; limiters revised to near-touching R1.58/R1.55",
         "construction": "former rear sole becomes a separate cap of unchanged measured outside envelope; two-turn right-hand thread and a clear cleaning passage into the hollow grip",
         "removable_base": {
             "split_z_mm": float(maker.SPLIT_Z),
@@ -600,6 +604,7 @@ def validate() -> dict:
         "upper_cap_assembly_interference_z_min_mm": float(upper_overlap_z),
         "petal_limiter_lower_radius_mm": float(maker.gyroid.BUMP_LOWER_R),
         "petal_limiter_upper_radius_mm": float(maker.gyroid.BUMP_UPPER_R),
+        "limiter_revision": limiter_revision,
         "petal_tip_measured_diameter_at_z93_9_mm": float(petal_tip_d),
         "upper_cap_cone_measured_diameter_at_z93_9_mm": float(cap_cone_d),
         "mesh_quality": quality,
@@ -610,6 +615,7 @@ def validate() -> dict:
             "body_base_thread": "1.40 mm round groove with a 1.40 mm-high conical entry relief; local conservative rim wall is 1.087 mm; open-end-down printing avoids a closed support trap, but entry-edge quality is unverified",
             "gyroid": "0.45 mm sheet is real CAD, not sparse slicer infill; it is below a typical 0.6 mm extrusion width and needs a validated thin-wall/single-wall profile",
             "supports": "no support geometry or G-code; PETG thread, entry and gyroid printability are not established by watertight CAD alone",
+            "limiters": "R1.58/R1.55 mm static gaps are 0.02/0.05 mm, below a typical 0.4 mm extrusion width; near-contact can bridge or fuse in PETG and needs a test coupon",
         },
         "exact_topology": {
             "body": exact_topology_check(body),

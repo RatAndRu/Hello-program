@@ -36,10 +36,12 @@ DESCRIPTION = (
     "sheet, not slicer-generated infill. CAD assumptions, not customer "
     "dimensions: 1.00 mm inner shell, 0.80 mm outer/side/root shell, 4.00 mm "
     "gyroid period, 0.45 mm gyroid sheet, 0.15 mm sheet clearance and six "
-    "radial fusion bridges per petal. The bumpswap exterior, thread, cap, "
-    "swapped limiters and reinforced roots are preserved. The body is exactly "
-    "inside the original bumpswap envelope. Strength, flexibility, fatigue, "
-    "cap fit and print quality remain unverified without physical tests."
+    "radial fusion bridges per petal. The thread, cap, reinforced roots and "
+    "all exterior geometry other than the two requested limiter pairs are "
+    "preserved. The lower R1.58 and slightly smaller upper R1.55 limiters "
+    "leave measured 0.02/0.05 mm static gaps to the opposite petal wall. "
+    "Strength, flexibility, fatigue, cap fit, printed clearance and print "
+    "quality remain unverified without physical tests."
 )
 
 # Reuse the low-level mesh/3MF routines, but bind source checks to this model.
@@ -156,6 +158,65 @@ def exact_topology_check(manifold) -> dict:
     }
 
 
+def limiter_revision_check(direct_body) -> dict:
+    """Prove that only the six limiter bumps differ from the prior model."""
+    previous_body = maker.make_body(
+        maker.PREVIOUS_BUMP_LOWER_R,
+        maker.PREVIOUS_BUMP_UPPER_R)[2]
+    added = mf.Manifold.batch_boolean(
+        [direct_body, previous_body], mf.OpType.Subtract)
+    removed = mf.Manifold.batch_boolean(
+        [previous_body, direct_body], mf.OpType.Subtract)
+    zones = []
+    for angle in (0.0, 120.0, 240.0):
+        zones.append(mf.Manifold.cylinder(
+            9.0, 1.65, 1.65, 96).translate(
+                [4.4, 0.8, 72.0]).rotate([0, 0, angle]))
+    zone_union = mf.Manifold.batch_boolean(zones, mf.OpType.Add)
+    outside_zones = mf.Manifold.batch_boolean(
+        [added, zone_union], mf.OpType.Subtract)
+    if removed.volume() > 1e-4 or outside_zones.volume() > 1e-5:
+        raise ValueError(
+            "Limiter revision changed geometry outside the six bump zones")
+    if len(added.decompose()) != 6 or not 10.0 < added.volume() < 30.0:
+        raise ValueError("Limiter revision did not add six localized bumps")
+
+    gaps = {}
+    for key, radius, z in (
+        ("lower", maker.BUMP_LOWER_R, 74.5),
+        ("upper", maker.BUMP_UPPER_R, 78.5),
+    ):
+        clip = mf.Manifold.cube([8.0, 4.0, 4.0], False).translate(
+            [0.4, -2.0, z - 2.0])
+        local = mf.Manifold.batch_boolean(
+            [added, clip], mf.OpType.Intersect)
+        wall = mf.Manifold.cube([3.0, 0.2, 4.0], False).translate(
+            [2.9, -1.0, z - 2.0])
+        if mf.Manifold.batch_boolean(
+                [local, wall], mf.OpType.Intersect).volume() > 1e-8:
+            raise ValueError(f"{key} limiter crosses the opposite petal wall")
+        gap = local.min_gap(wall, 1.0)
+        nominal = 1.6 - radius
+        if not 0.005 < gap < 0.1 or abs(gap - nominal) > 1e-5:
+            raise ValueError(
+                f"{key} limiter is not almost touching: gap {gap}")
+        gaps[key] = float(gap)
+    return {
+        "previous_lower_radius_mm": float(maker.PREVIOUS_BUMP_LOWER_R),
+        "previous_upper_radius_mm": float(maker.PREVIOUS_BUMP_UPPER_R),
+        "lower_radius_mm": float(maker.BUMP_LOWER_R),
+        "upper_radius_mm": float(maker.BUMP_UPPER_R),
+        "lower_measured_opposite_wall_gap_mm": gaps["lower"],
+        "upper_measured_opposite_wall_gap_mm": gaps["upper"],
+        "added_material_vs_previous_mm3": float(added.volume()),
+        "removed_material_vs_previous_mm3": float(removed.volume()),
+        "localized_added_piece_count": len(added.decompose()),
+        "change_outside_six_limiter_zones_mm3": float(outside_zones.volume()),
+        "previous_body_volume_mm3": float(previous_body.volume()),
+        "interpretation": "static CAD near-contact only; the second upper limiter remains slightly smaller; printed clearance and flex behavior require a physical test",
+    }
+
+
 def validate() -> dict:
     for path, expected in maker.outputs().items():
         if not path.is_file() or path.read_text(encoding="utf-8") != expected:
@@ -173,6 +234,7 @@ def validate() -> dict:
     cap = assembly["колпачок_сборка"].manifold
 
     base, shell, direct_body, cavities, lattices, bridge_sets = maker.make_body()
+    limiter_revision = limiter_revision_check(direct_body)
     if abs(direct_body.volume() - body.volume()) > 0.02:
         raise ValueError("Imported body STL is stale")
     if len(cavities) != 3 or len(lattices) != 3:
@@ -288,7 +350,7 @@ def validate() -> dict:
 
     return {
         "status": "unprinted three-petal gyroid prototype; physical strength, flex, fatigue, cap fit and print quality unverified",
-        "source_base": "bumpswap with swapped R1.4/R1.2 limiters and snug cap",
+        "source_base": "gyroidpetal revision with near-touching R1.58/R1.55 limiters; previous R1.40/R1.20 pair replaced on request",
         "construction": "three separate blind internal petal cavities; each contains a real modelled gyroid sheet fused by six radial bridges; not a central enlarged bore and not external grooves",
         "petal_cavity_count": 3,
         "petal_cavity_bottom_z_mm": [float(z) for z in cavity_bottoms],
@@ -321,6 +383,7 @@ def validate() -> dict:
         "cap_volume_mm3": float(cap.volume()),
         "petal_limiter_lower_radius_mm": float(maker.BUMP_LOWER_R),
         "petal_limiter_upper_radius_mm": float(maker.BUMP_UPPER_R),
+        "limiter_revision": limiter_revision,
         "thread_to_cap_min_gap_mm": float(thread_gap),
         "petal_tip_measured_diameter_at_z93_9_mm": float(petal_tip_d),
         "cap_cone_measured_diameter_at_z93_9_mm": float(cap_cone_d),

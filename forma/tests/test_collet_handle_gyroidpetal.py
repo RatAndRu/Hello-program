@@ -97,7 +97,7 @@ class GyroidPetalColletHandleTest(unittest.TestCase):
             self.assertGreater(probe(cavity, x, y, 80.0), 0.0)
             self.assertLess(probe(cavity, 0.0, 0.0, 80.0), 1e-9)
 
-    def test_exterior_is_exactly_the_preserved_bumpswap(self):
+    def test_exterior_preserves_all_but_requested_limiters(self):
         self.assertLess(
             boolean_volume([self.body, self.base], mf.OpType.Subtract),
             1e-5)
@@ -105,9 +105,24 @@ class GyroidPetalColletHandleTest(unittest.TestCase):
             self.report["external_material_added_vs_bumpswap_mm3"], 0.0)
         self.assertAlmostEqual(self.body.bounding_box()[5], 94.0)
         self.assertAlmostEqual(
-            self.report["petal_limiter_lower_radius_mm"], 1.4)
+            self.report["petal_limiter_lower_radius_mm"], 1.58)
         self.assertAlmostEqual(
-            self.report["petal_limiter_upper_radius_mm"], 1.2)
+            self.report["petal_limiter_upper_radius_mm"], 1.55)
+        revision = self.report["limiter_revision"]
+        self.assertAlmostEqual(
+            revision["lower_measured_opposite_wall_gap_mm"],
+            0.02, delta=1e-6)
+        self.assertAlmostEqual(
+            revision["upper_measured_opposite_wall_gap_mm"],
+            0.05, delta=1e-6)
+        self.assertAlmostEqual(
+            revision["added_material_vs_previous_mm3"],
+            17.151299, delta=1e-5)
+        self.assertAlmostEqual(
+            revision["removed_material_vs_previous_mm3"], 0.0)
+        self.assertAlmostEqual(
+            revision["change_outside_six_limiter_zones_mm3"], 0.0)
+        self.assertEqual(revision["localized_added_piece_count"], 6)
         self.assertAlmostEqual(self.cap.volume(), 2560.9116697382074,
                                delta=1e-5)
 
@@ -163,10 +178,10 @@ class GyroidPetalColletHandleTest(unittest.TestCase):
             37.675248, delta=0.01)
         self.assertAlmostEqual(
             self.report["volume_removed_vs_bumpswap_mm3"],
-            138.111677, delta=0.01)
+            138.111647, delta=0.01)
         self.assertAlmostEqual(
             self.report["body_volume_mm3"],
-            10157.684927, delta=0.01)
+            10174.836255, delta=0.01)
         self.assertGreater(
             self.report["internal_fill_volume_mm3"],
             self.report["gyroid_total_mm3"])
