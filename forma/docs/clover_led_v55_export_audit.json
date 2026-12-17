@@ -1,0 +1,12 @@
+{
+  "center": {
+    "mesh_status": "No error",
+    "body_components": 1,
+    "sha256": "0aed8a5f4d9652211f243346261c79daab741f26810d4ec3df1c29d79d5c0b8a"
+  },
+  "side": {
+    "mesh_status": "No error",
+    "body_components": 1,
+    "sha256": "5d196d9151dd2a072802965c13be8dbd2d5617d873125bc2d12e55366d68837b"
+  }
+}
