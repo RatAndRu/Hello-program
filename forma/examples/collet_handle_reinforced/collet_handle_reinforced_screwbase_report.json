@@ -1,0 +1,277 @@
+{
+  "status": "unprinted removable-screw-base gyroid prototype; physical strength, flex, fatigue, thread fit/retention, sealing and cleaning unverified",
+  "source_base": "gyroidpetal commit 25c2df9; three independent petal cavities and real gyroid preserved",
+  "construction": "former rear sole becomes a separate cap of unchanged measured outside envelope; two-turn right-hand thread and a clear cleaning passage into the hollow grip",
+  "removable_base": {
+    "split_z_mm": 3.0,
+    "cap_head_matches_former_sole_exactly": true,
+    "cap_head_symmetric_difference_mm3": 0.0,
+    "former_sole_xy_span_mm": [
+      12.19535020155659,
+      12.300000190734863
+    ],
+    "former_sole_max_diameter_mm": 12.300000190734863,
+    "cap_head_xy_span_mm": [
+      12.195350646972656,
+      12.300000190734863
+    ],
+    "cap_max_diameter_mm": 12.300000190734863,
+    "boss_and_thread_max_diameter_mm": 8.298460960388184,
+    "cap_head_volume_mm3": 340.74806843655364,
+    "cap_total_volume_mm3": 565.5566389855746,
+    "cap_overall_height_mm": 7.8,
+    "thread": {
+      "hand": "right",
+      "pitch_mm": 2.0,
+      "turns": 2.0,
+      "centerline_diameter_mm": 7.6,
+      "cap_wire_mm": 0.7,
+      "body_groove_wire_mm": 1.4,
+      "lead_in_turns": 0.5,
+      "lead_out_turns": 0.25,
+      "cap_core_radius_mm": 3.8,
+      "cap_core_to_access_radial_clearance_mm": 0.20000000000000018,
+      "cap_crest_radius_mm": 4.149230480194092,
+      "body_groove_max_radius_mm": 4.496303869543459,
+      "crest_radial_clearance_mm": 0.34707338934936693,
+      "min_gap_mm": 0.15459317848727153,
+      "working_gap_mm": 0.19993976373924044
+    },
+    "entry_relief": {
+      "profile": "conical",
+      "bottom_radius_mm": 4.6,
+      "top_radius_mm": 4.0,
+      "bottom_z_mm": 2.8,
+      "top_z_mm": 4.2
+    },
+    "cleaning_access": {
+      "minimum_clear_diameter_mm": 8.0,
+      "clear_cylinder_from_z_mm": 2.8,
+      "clear_cylinder_to_z_mm": 20.0,
+      "larger_probe_diameter_mm": 8.1,
+      "larger_probe_blocked": true,
+      "conservative_min_rim_wall_mm": 1.0867364331008904
+    },
+    "unscrewing_check": {
+      "sampled_poses": 41,
+      "axial_travel_mm": 5.0,
+      "rotation_deg": -900.0,
+      "max_intersection_mm3": 0.0,
+      "min_clearance_after_0_2_mm_start_mm": 0.15790656552560906,
+      "final_axial_separation_mm": 0.20000000000000018,
+      "interpretation": "sampled rigid CAD motion only; no torque, friction, wear, locking or ease-of-use claim"
+    }
+  },
+  "petal_cavity_count": 3,
+  "petal_cavity_bottom_z_mm": [
+    71.80000305175781,
+    71.80000305175781,
+    71.80000305175781
+  ],
+  "petal_cavity_top_z_mm": [
+    90.5048599243164,
+    90.5048599243164,
+    90.5048599243164
+  ],
+  "petal_cavity_volume_each_mm3": [
+    60.05590613386247,
+    60.055906133862464,
+    60.05590613386247
+  ],
+  "petal_cavity_total_mm3": 180.1677184015874,
+  "petal_cavity_pairwise_intersection_mm3": 0.0,
+  "petal_cavity_to_central_bore_intersection_mm3": 0.0,
+  "inner_shell_mm": 1.0,
+  "outer_shell_mm": 0.8,
+  "root_skin_mm": 0.8,
+  "side_shell_nominal_min_mm": 0.9180775719741758,
+  "solid_tip_from_z_mm": 90.5048599243164,
+  "gyroid_period_mm": 4.0,
+  "gyroid_sheet_thickness_mm": 0.45,
+  "gyroid_volume_each_mm3": [
+    12.558415995814896,
+    12.558415995814897,
+    12.558415995814897
+  ],
+  "gyroid_total_mm3": 37.67524798744469,
+  "fusion_bridges_per_petal": 6,
+  "body_volume_mm3": 9709.382625723327,
+  "base_cap_volume_mm3": 565.5566389855746,
+  "upper_cap_volume_mm3": 2560.9116697382074,
+  "external_material_added_vs_gyroidpetal_mm3": 2.2121503634959922e-06,
+  "geometry_above_z16_symmetric_difference_mm3": 7.055497135089228e-06,
+  "upper_cap_thread_min_gap_mm": 0.020753619592746585,
+  "upper_cap_assembly_interference_mm3": 53.77447811722119,
+  "upper_cap_assembly_interference_z_min_mm": 84.47534650588341,
+  "petal_limiter_lower_radius_mm": 1.4,
+  "petal_limiter_upper_radius_mm": 1.2,
+  "petal_tip_measured_diameter_at_z93_9_mm": 7.0454605779149,
+  "upper_cap_cone_measured_diameter_at_z93_9_mm": 5.956876798547192,
+  "mesh_quality": {
+    "body_all": {
+      "triangles": 163928,
+      "min_area_mm2": 1.3504540596898096e-08,
+      "degenerate_below_1e-10_mm2": 0,
+      "duplicate_triangles": 0,
+      "max_shared_edge_dihedral_deg": 153.9377626632807,
+      "min_normal_z": -1.0,
+      "downward_area_mm2": 3348.56982421875,
+      "near_horizontal_down_area_mm2": 332.64825439453125
+    },
+    "body_base_thread": {
+      "triangles": 2270,
+      "min_area_mm2": 6.021928129484877e-07,
+      "degenerate_below_1e-10_mm2": 0,
+      "duplicate_triangles": 0,
+      "max_shared_edge_dihedral_deg": 103.37668981159003,
+      "min_normal_z": -1.0,
+      "downward_area_mm2": 72.63704681396484,
+      "near_horizontal_down_area_mm2": 3.21655535697937
+    },
+    "base_cap_all": {
+      "triangles": 4176,
+      "min_area_mm2": 2.093564077654264e-08,
+      "degenerate_below_1e-10_mm2": 0,
+      "duplicate_triangles": 0,
+      "max_shared_edge_dihedral_deg": 122.05088342893866,
+      "min_normal_z": -1.0,
+      "downward_area_mm2": 244.6134796142578,
+      "near_horizontal_down_area_mm2": 116.01776123046875
+    },
+    "base_cap_thread": {
+      "triangles": 2847,
+      "min_area_mm2": 2.093564077654264e-08,
+      "degenerate_below_1e-10_mm2": 0,
+      "duplicate_triangles": 0,
+      "max_shared_edge_dihedral_deg": 122.05088342893866,
+      "min_normal_z": -0.9965618252754211,
+      "downward_area_mm2": 28.982730865478516,
+      "near_horizontal_down_area_mm2": 3.1020164489746094
+    },
+    "gyroid_petals": {
+      "triangles": 116400,
+      "min_area_mm2": 1.3504540596898096e-08,
+      "degenerate_below_1e-10_mm2": 0,
+      "duplicate_triangles": 0,
+      "max_shared_edge_dihedral_deg": 153.9377626632807,
+      "min_normal_z": -1.0,
+      "downward_area_mm2": 413.9898681640625,
+      "near_horizontal_down_area_mm2": 8.744148254394531
+    },
+    "solid_root_zone": {
+      "triangles": 352,
+      "min_area_mm2": 7.011324214545311e-06,
+      "degenerate_below_1e-10_mm2": 0,
+      "duplicate_triangles": 0,
+      "max_shared_edge_dihedral_deg": 71.24999401436393,
+      "min_normal_z": -4.575338971335441e-05,
+      "downward_area_mm2": 5.478065013885498,
+      "near_horizontal_down_area_mm2": 0.0
+    },
+    "upper_cap_all": {
+      "triangles": 9652,
+      "min_area_mm2": 2.997295567297442e-08,
+      "degenerate_below_1e-10_mm2": 0,
+      "duplicate_triangles": 0,
+      "max_shared_edge_dihedral_deg": 149.01511514173296,
+      "min_normal_z": -1.0,
+      "downward_area_mm2": 792.26416015625,
+      "near_horizontal_down_area_mm2": 60.939720153808594
+    }
+  },
+  "cad_assumption_note": "base thread, entry relief, access and all earlier wall/gyroid dimensions are CAD assumptions, not customer-specified values; no FEA or physical fit/strength/cleaning test",
+  "print": "three separate solids upright on Z=0, PETG; real gyroid and base threads in CAD; no slicer profile or G-code",
+  "printability_assessment": {
+    "base_cap_thread": "0.70 mm round wire on a vertical boss; 0.50-turn buried lead-in and 0.25-turn lead-out; small lower-flank overhangs remain and require a print/test coupon",
+    "body_base_thread": "1.40 mm round groove with a 1.40 mm-high conical entry relief; local conservative rim wall is 1.087 mm; open-end-down printing avoids a closed support trap, but entry-edge quality is unverified",
+    "gyroid": "0.45 mm sheet is real CAD, not sparse slicer infill; it is below a typical 0.6 mm extrusion width and needs a validated thin-wall/single-wall profile",
+    "supports": "no support geometry or G-code; PETG thread, entry and gyroid printability are not established by watertight CAD alone"
+  },
+  "exact_topology": {
+    "body": {
+      "exact_edges_all_two_incident_faces": true,
+      "min_area_mm2": 1.3504540596898096e-08,
+      "degenerate_triangles": 0,
+      "duplicate_triangles": 0,
+      "vertex_count": 81898,
+      "triangle_count": 163928,
+      "reimport_volume_mm3": 9709.382626344965
+    },
+    "base_cap": {
+      "exact_edges_all_two_incident_faces": true,
+      "min_area_mm2": 2.093564077654264e-08,
+      "degenerate_triangles": 0,
+      "duplicate_triangles": 0,
+      "vertex_count": 2090,
+      "triangle_count": 4176,
+      "reimport_volume_mm3": 565.5566491580894
+    },
+    "upper_cap": {
+      "exact_edges_all_two_incident_faces": true,
+      "min_area_mm2": 2.997295567297442e-08,
+      "degenerate_triangles": 0,
+      "duplicate_triangles": 0,
+      "vertex_count": 4826,
+      "triangle_count": 9652,
+      "reimport_volume_mm3": 2560.911820838614
+    }
+  },
+  "reimport_3mf": {
+    "unit": "millimeter",
+    "parts": {
+      "01_COLLET_HANDLE_91MM_OPEN_END_ON_BED": {
+        "triangles": 163928,
+        "min_area_mm2": 1.3504540596898096e-08,
+        "degenerate_triangles": 0,
+        "duplicate_triangles": 0,
+        "exact_edges_all_two_incident_faces": true,
+        "volume_mm3": 9709.382626344965,
+        "bounding_box_mm": [
+          -10.5,
+          -9.173651695251465,
+          0.0,
+          10.5,
+          9.173651695251465,
+          91.0
+        ]
+      },
+      "02_COLLET_CAP_26MM_WIDE_END_ON_BED": {
+        "triangles": 9652,
+        "min_area_mm2": 2.7462684570878082e-08,
+        "degenerate_triangles": 0,
+        "duplicate_triangles": 0,
+        "exact_edges_all_two_incident_faces": true,
+        "volume_mm3": 2560.911820838614,
+        "bounding_box_mm": [
+          38.5,
+          -9.5,
+          0.0,
+          57.5,
+          9.5,
+          26.0
+        ]
+      },
+      "03_SCREW_BASE_CAP_BOSS_UP": {
+        "triangles": 4176,
+        "min_area_mm2": 2.1441513453623884e-08,
+        "degenerate_triangles": 0,
+        "duplicate_triangles": 0,
+        "exact_edges_all_two_incident_faces": true,
+        "volume_mm3": 565.5566491580894,
+        "bounding_box_mm": [
+          18.902324676513672,
+          -6.150000095367432,
+          0.0,
+          31.097675323486328,
+          6.150000095367432,
+          7.800000190734863
+        ]
+      }
+    },
+    "print_plate_overlap_mm3": 0.0,
+    "base_cap_assembly_interference_mm3": 0.0,
+    "assembly_interference_mm3": 53.774464502774336,
+    "assembly_interference_z_min_mm": 84.47527609675474,
+    "verdict": "three watertight single-component parts; no degenerate/duplicate triangles or boundary edges; base cap clear; only the intended upper-cap clamping-cone overlap"
+  }
+}
