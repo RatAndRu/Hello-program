@@ -10,7 +10,8 @@ v52=v54.v52;m=v54.m;EX=v54.EX;load=v54.load;geom=v52.geom
 MARKER='# ------------------------- РАСКЛАДКА НА СТОЛ -------------------------'
 
 
-def supports(objects,tag):
+def supports(objects,tag,sites=None):
+    if sites is None:sites=v54.SITES
     body=objects['на_столе_body_face_on_bed'].manifold
     native=objects['корпус_клевера'].manifold.rotate([180,0,0])
     shift=np.array(body.bounding_box())[:3]-np.array(native.bounding_box())[:3]
@@ -20,7 +21,7 @@ def supports(objects,tag):
         def world(x,y):
             p=m.Manifold.cube([.02,.02,.02]).translate([x-.01,y-.01,0]).rotate([0,0,angle]).rotate([180,0,0]).translate(shift)
             return np.array(p.bounding_box()).reshape(2,3).mean(axis=0)[:2]
-        for j,(x,y) in enumerate(v54.SITES):
+        for j,(x,y) in enumerate(sites):
             selected=None
             offsets=sorted([(float(a),float(b)) for a in np.arange(-.6,.61,.2) for b in np.arange(-.6,.61,.2)],key=lambda p:p[0]*p[0]+p[1]*p[1])
             for dx,dy in offsets:

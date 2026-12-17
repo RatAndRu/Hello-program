@@ -1,0 +1,37 @@
+{
+  "note": "Actual 3MF body audit. Physical PETG fit, strength, breakaway forces and support-free printing untested.",
+  "variants": {
+    "center": {
+      "body_components": 1,
+      "mesh_status": "No error",
+      "missing_floor_area_mm2": {
+        "3.1": 0.0,
+        "3.1986": 0.0,
+        "3.2971": 0.0,
+        "3.3957": 0.0,
+        "3.4943": 0.0,
+        "3.5929": 0.0,
+        "3.6914": 0.0,
+        "3.79": 0.0
+      },
+      "groove_obstruction_mm2": 0.0,
+      "sha256": "89c046aa0cb052fbd04512f896b74daca353b9cf48b38fd8004dcdb80bca89f2"
+    },
+    "side": {
+      "body_components": 1,
+      "mesh_status": "No error",
+      "missing_floor_area_mm2": {
+        "2.9": 0.0,
+        "2.9986": 0.0,
+        "3.0971": 0.0,
+        "3.1957": 0.0,
+        "3.2943": 0.0,
+        "3.3929": 0.0,
+        "3.4914": 0.0,
+        "3.59": 0.0
+      },
+      "groove_obstruction_mm2": 0.0,
+      "sha256": "5b84e09388a55c659fb3b3185f9d8014c12c5272f40624ea52afe7c2874cc542"
+    }
+  }
+}
