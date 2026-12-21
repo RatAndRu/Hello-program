@@ -2,11 +2,12 @@
 """Generate soft TPU glasses nose pads as a ready-to-import 3MF.
 
 Default fit (all dimensions in millimetres):
-  * two compact rounded pads, approximately 8.5 x 12 mm;
-  * 2.0 mm centre thickness and a thin flexible perimeter skirt;
-  * tight blind mounting pockets for rectangular stems 2.0 x 3.0 and
-    2.0 x 4.0 mm, with zero nominal clearance;
-  * pockets are 0.80 mm deep.
+  * two compact lens-shaped pads, approximately 8.5 x 12 mm, with fully
+    rounded edges and a concave nose-contact surface;
+  * 1.9 mm centre material thickness;
+  * deep blind mounting pockets for rectangular stems 2.0 x 3.0 and
+    2.0 x 4.0 mm, with a small insertion clearance;
+  * a flexible retaining skirt inside each pocket opening.
 
 The script is intentionally parametric: change PAD_LENGTH, PAD_WIDTH,
 POCKET_CLEARANCE, or POCKET_DEPTH below and rerun.  It writes only new files in
@@ -35,20 +36,15 @@ OUT.mkdir(parents=True, exist_ok=True)
 # ---- user-editable dimensions (mm) -----------------------------------------
 PAD_WIDTH = 8.5
 PAD_LENGTH = 12.0
-CENTER_THICKNESS = 2.0
-EDGE_THICKNESS = 0.75
-DISH_DEPTH = 0.55               # nose-side concavity
-DISH_RIM = 0.75                 # flat contact rim around the concave centre
-DISH_BLEND = 1.20               # distance over which the dish rises
-POCKET_CLEARANCE = 0.0          # zero nominal clearance: TPU itself provides the grip
-POCKET_DEPTH = 0.80
+BACK_TOP = 2.40                 # back-surface height at the centre
+NOSE_DISH = 0.50                # centre height of the concave nose surface
+POCKET_CLEARANCE = 0.10         # small insertion clearance; the lip provides grip
+POCKET_DEPTH = 1.10             # deeper pocket for the protruding stems
 POCKET_Y = 2.40                 # pocket centre towards the upper end of the pad
-SKIRT_BASE = 0.55               # embedded in the body below the mounting face
-SKIRT_HEIGHT = 0.65             # height above the local edge of the pad
-SKIRT_THICKNESS = 0.45
-SKIRT_FLARE = 0.20              # outward flare helps the skirt grip the frame
+LIP_HEIGHT = 0.40               # retaining skirt inside the top of the pocket
+LIP_INSET = 0.12                # inward lip per side; opening is smaller than stem
 STEMS = ((2.0, 3.0), (2.0, 4.0))
-GRID_EDGE = 0.22             # smaller = finer mesh
+GRID_EDGE = 0.20                # smaller = finer mesh
 OBJECT_GAP = 9.0
 
 
@@ -78,34 +74,47 @@ def rounded_box_inside(x: float, y: float, hx: float, hy: float, r: float) -> fl
 def make_pad(stem_w: float, stem_l: float) -> manifold3d.Manifold:
     pocket_w = stem_w + POCKET_CLEARANCE
     pocket_l = stem_l + POCKET_CLEARANCE
-    pocket_bottom = CENTER_THICKNESS - POCKET_DEPTH
+    pocket_bottom = BACK_TOP - POCKET_DEPTH
+    lip_opening_w = pocket_w - 2.0 * LIP_INSET
+    lip_opening_l = pocket_l - 2.0 * LIP_INSET
+    lip_outer_w = pocket_w + 0.12       # slight overlap into the body wall
+    lip_outer_l = pocket_l + 0.12
+    lip_bottom = BACK_TOP - LIP_HEIGHT
 
     def sdf(x: float, y: float, z: float) -> float:
         d = footprint_distance(x, y)
-        # Concave nose-contact surface: a flat outer rim surrounds a shallow
-        # dish, so the pad follows the nose instead of pressing with one point.
-        dish_t = (d - DISH_RIM) / DISH_BLEND
-        bottom = DISH_DEPTH * smoothstep(dish_t)
-        top = EDGE_THICKNESS + (CENTER_THICKNESS - EDGE_THICKNESS) * smoothstep(d / 1.60)
+
+        # A smooth lens/meniscus: the edge is fully rounded, the nose side is
+        # concave, and the back is convex.  No flat vertical side walls.
+        t = min(max(d / 2.0, 0.0), 1.0)
+        mid = 1.0 + ((BACK_TOP + NOSE_DISH) / 2 - 1.0) * smoothstep(t)
+        half = 0.45 + ((BACK_TOP - NOSE_DISH) / 2 - 0.45) * smoothstep(t)
+        edge_t = min(max(d / 0.90, 0.0), 1.0)
+        round_edge = math.sqrt(max(0.0, 2.0 * edge_t - edge_t * edge_t))
+        bottom = mid - half * round_edge
+        top = mid + half * round_edge
         body = min(d, z - bottom, top - z)
 
-        # A thin flared skirt around the mounting-side perimeter.  It is
-        # fused into the body at its base and remains flexible at the tip.
-        skirt_top = EDGE_THICKNESS + SKIRT_HEIGHT
-        t = max(0.0, min(1.0, (z - SKIRT_BASE) / (skirt_top - SKIRT_BASE)))
-        outer = 0.15 - SKIRT_FLARE * t
-        inner = outer + SKIRT_THICKNESS
-        skirt_ring = min(d - outer, inner - d)
-        skirt = min(skirt_ring, z - SKIRT_BASE, skirt_top - z)
-        shell = max(body, skirt)
-
+        # Main blind pocket with a small insertion clearance.
         pd = rounded_box_inside(x, y - POCKET_Y, pocket_w / 2, pocket_l / 2, 0.20)
-        pocket = min(pd, z - pocket_bottom, CENTER_THICKNESS + 0.20 - z)
-        return min(shell, -pocket)
+        pocket = min(pd, z - pocket_bottom, BACK_TOP + 0.20 - z)
+        drilled = min(body, -pocket)
+
+        # Retaining skirt *inside* the pocket opening.  Its free opening is
+        # smaller than the stem, so the thin TPU lip compresses and holds it.
+        outer = rounded_box_inside(
+            x, y - POCKET_Y, lip_outer_w / 2, lip_outer_l / 2, 0.24
+        )
+        inner = rounded_box_inside(
+            x, y - POCKET_Y, lip_opening_w / 2, lip_opening_l / 2, 0.16
+        )
+        lip_ring = min(outer, -inner)
+        lip = min(lip_ring, z - lip_bottom, BACK_TOP + 0.02 - z)
+        return max(drilled, lip)
 
     bounds = [
         -PAD_WIDTH / 2 - 0.5, -PAD_LENGTH / 2 - 0.5, -0.3,
-        PAD_WIDTH / 2 + 0.5, PAD_LENGTH / 2 + 0.5, CENTER_THICKNESS + 0.3,
+        PAD_WIDTH / 2 + 0.5, PAD_LENGTH / 2 + 0.5, BACK_TOP + 0.3,
     ]
     pad = manifold3d.Manifold.level_set(sdf, bounds, GRID_EDGE, 0.0, 0.003)
     return pad
@@ -220,7 +229,7 @@ def render_preview(path: Path, meshes: list[trimesh.Trimesh], contact_side: bool
             poly = [screen(xy[v]) for v in faces[fi]]
             draw.polygon(poly, fill=col)
 
-    title = "TPU nose pads — concave nose-contact side" if contact_side else "TPU nose pads — mounting side and fixing skirt"
+    title = "TPU nose pads — concave lens side" if contact_side else "TPU nose pads — deep pockets with retaining skirts"
     draw.text((36 * S, 24 * S), title, fill=(27, 39, 51))
     draw.text((36 * S, 52 * S), "2 x 3 mm pocket  |  2 x 4 mm pocket", fill=(76, 89, 104))
     note = "Pocket/skirt side up; supports under the concave side." if contact_side else "Pocket/skirt side up. Dimensions in millimetres."

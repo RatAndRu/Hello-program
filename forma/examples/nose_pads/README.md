@@ -3,24 +3,27 @@
 Ready-to-import 3MF: **[nose_pads_tpu.3mf](nose_pads_tpu.3mf)**.
 It contains two separate printable objects, already placed side by side.
 
-## Current version
+## Lens-shaped version
 
-- Compact rounded outline: approximately **8.5 × 12 mm** per pad.
-- Maximum thickness: **2.0 mm**.
-- **Concave nose-contact surface** with a 0.55 mm deep dish and a flat outer
-  contact rim. The dish follows the nose instead of pressing with one point.
-- A thin **fixing skirt** runs around the mounting-side perimeter. It is fused
-  into the body, is 0.45 mm thick, rises about 0.65 mm above the local edge,
-  and flares outward by 0.20 mm so it can flex and grip.
-- Blind pockets have **zero nominal clearance**; the flexible TPU itself creates
-  the tight fit:
+- Compact outline: approximately **8.5 × 12 mm** per pad.
+- Smooth **concave-lens / meniscus shape**: the nose-contact surface is concave,
+  the back is convex, and the entire perimeter is rounded. There are no flat
+  vertical side walls and no outer fixing skirt.
+- Centre material thickness: approximately **1.9 mm**.
+- Deep blind mounting pockets with **0.10 mm total insertion clearance**.
+- A flexible **retaining skirt is inside the top of each pocket**. Its opening
+  is 0.14 mm smaller than the nominal stem in each dimension, so the TPU lip
+  compresses around the stem and holds it:
 
-| Object | Mounting stem | Pocket in the pad | Pocket depth |
-|---|---:|---:|---:|
-| Nose pad 1 | 2.0 × 3.0 mm | 2.0 × 3.0 mm | 0.8 mm |
-| Nose pad 2 | 2.0 × 4.0 mm | 2.0 × 4.0 mm | 0.8 mm |
+| Object | Stem | Main pocket | Pocket depth | Retaining-skirt opening |
+|---|---:|---:|---:|---:|
+| Nose pad 1 | 2.0 × 3.0 mm | 2.1 × 3.1 mm | 1.1 mm | 1.86 × 2.86 mm |
+| Nose pad 2 | 2.0 × 4.0 mm | 2.1 × 4.1 mm | 1.1 mm | 1.86 × 3.86 mm |
 
-The pockets leave roughly **0.65–0.70 mm** of TPU above the concave surface.
+The retaining skirt is 0.40 mm high and sits inside the pocket, not around the
+outside of the pad. The pocket bottoms leave about **0.8 mm** of TPU above the
+concave nose surface.
+
 The outline is a compact generic shape because the overall pad size was not
 specified. The 3MF is a model, not a sliced G-code file.
 
@@ -30,25 +33,22 @@ specified. The 3MF is a model, not a sliced G-code file.
 - Material: **TPU 85A** for a softer pad or **TPU 90A** for a slightly firmer one.
 - Nozzle: **Standard 0.4 mm**; 0.6 mm is also possible.
 - Layer height: **0.12–0.16 mm**.
-- Orientation: **pocket/skirt side up**, concave nose-contact side down.
-- Supports: use a small support/raft under the concave side if the slicer does
-  not bridge the shallow dish cleanly. The mounting pockets themselves need no
-  supports.
-- The small solid parts can be printed with 100% infill and 3–4 walls.
+- Orientation: **pocket/retaining-skirt side up**, concave lens side down.
+- Because the lens perimeter is fully rounded, use supports or a small raft
+  under the curved contact side if needed. The internal retaining skirts do not
+  need supports.
 - Dry the TPU before printing and use the temperature/flow recommendations for
   the exact spool. Do not feed ordinary 85A/90A through the AMS or the auxiliary
   hotend.
 
 ## Fit adjustment
 
-`POCKET_CLEARANCE` is **0.0**. If the fit needs to be even tighter, set it to
--0.05 or -0.10 mm: this reduces each pocket dimension by that total amount, so
--0.10 mm means 0.05 mm interference per side. If the fit is too tight, use a
-small positive value instead.
-
-Edit `POCKET_CLEARANCE`, `POCKET_DEPTH`, `DISH_DEPTH`, `PAD_WIDTH`,
-`PAD_LENGTH`, `CENTER_THICKNESS`, or the skirt parameters at the top of
-`forma/tools/make_nose_pads.py` and regenerate:
+The main pocket has 0.10 mm insertion clearance, while the retaining lip has
+0.14 mm total interference relative to the stem. To change the grip, edit
+`LIP_INSET`: a larger value makes the opening smaller and the grip tighter.
+`POCKET_CLEARANCE` changes only the deep part of the pocket. `POCKET_DEPTH`,
+`LIP_HEIGHT`, `PAD_WIDTH`, and `PAD_LENGTH` are also editable at the top of
+`forma/tools/make_nose_pads.py`.
 
 ```bash
 python -m pip install numpy trimesh manifold3d pillow
