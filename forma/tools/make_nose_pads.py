@@ -6,7 +6,7 @@ Default fit (all dimensions in millimetres):
   * 2.0 mm centre thickness and a thin flexible perimeter skirt;
   * tight blind mounting pockets for rectangular stems 2.0 x 3.0 and
     2.0 x 4.0 mm, with zero nominal clearance;
-  * pockets are 1.10 mm deep.
+  * pockets are 0.80 mm deep.
 
 The script is intentionally parametric: change PAD_LENGTH, PAD_WIDTH,
 POCKET_CLEARANCE, or POCKET_DEPTH below and rerun.  It writes only new files in
@@ -37,8 +37,11 @@ PAD_WIDTH = 8.5
 PAD_LENGTH = 12.0
 CENTER_THICKNESS = 2.0
 EDGE_THICKNESS = 0.75
+DISH_DEPTH = 0.55               # nose-side concavity
+DISH_RIM = 0.75                 # flat contact rim around the concave centre
+DISH_BLEND = 1.20               # distance over which the dish rises
 POCKET_CLEARANCE = 0.0          # zero nominal clearance: TPU itself provides the grip
-POCKET_DEPTH = 1.10
+POCKET_DEPTH = 0.80
 POCKET_Y = 2.40                 # pocket centre towards the upper end of the pad
 SKIRT_BASE = 0.55               # embedded in the body below the mounting face
 SKIRT_HEIGHT = 0.65             # height above the local edge of the pad
@@ -79,11 +82,11 @@ def make_pad(stem_w: float, stem_l: float) -> manifold3d.Manifold:
 
     def sdf(x: float, y: float, z: float) -> float:
         d = footprint_distance(x, y)
-        # Flat contact face: it lies on the build plate and needs no supports.
-        # The opposite (mounting) face is gently domed, with a thin soft rim.
-        bottom = 0.0
-        thickness = EDGE_THICKNESS + (CENTER_THICKNESS - EDGE_THICKNESS) * smoothstep(d / 1.60)
-        top = bottom + thickness
+        # Concave nose-contact surface: a flat outer rim surrounds a shallow
+        # dish, so the pad follows the nose instead of pressing with one point.
+        dish_t = (d - DISH_RIM) / DISH_BLEND
+        bottom = DISH_DEPTH * smoothstep(dish_t)
+        top = EDGE_THICKNESS + (CENTER_THICKNESS - EDGE_THICKNESS) * smoothstep(d / 1.60)
         body = min(d, z - bottom, top - z)
 
         # A thin flared skirt around the mounting-side perimeter.  It is
@@ -173,11 +176,11 @@ def write_3mf(path: Path, meshes: list[trimesh.Trimesh], names: list[str]) -> No
         zf.writestr("3D/3dmodel.model", model)
 
 
-def render_preview(path: Path, meshes: list[trimesh.Trimesh]) -> None:
+def render_preview(path: Path, meshes: list[trimesh.Trimesh], contact_side: bool = False) -> None:
     W, H, S = 1200, 820, 2
     img = Image.new("RGB", (W * S, H * S), (246, 248, 251))
     draw = ImageDraw.Draw(img)
-    view = np.array([1.0, -1.35, 1.05])
+    view = np.array([1.0, -1.35, -1.05 if contact_side else 1.05])
     view /= np.linalg.norm(view)
     right = np.cross([0.0, 0.0, 1.0], view)
     right /= np.linalg.norm(right)
@@ -217,9 +220,11 @@ def render_preview(path: Path, meshes: list[trimesh.Trimesh]) -> None:
             poly = [screen(xy[v]) for v in faces[fi]]
             draw.polygon(poly, fill=col)
 
-    draw.text((36 * S, 24 * S), "TPU nose pads — mounting side", fill=(27, 39, 51))
+    title = "TPU nose pads — concave nose-contact side" if contact_side else "TPU nose pads — mounting side and fixing skirt"
+    draw.text((36 * S, 24 * S), title, fill=(27, 39, 51))
     draw.text((36 * S, 52 * S), "2 x 3 mm pocket  |  2 x 4 mm pocket", fill=(76, 89, 104))
-    draw.text((36 * S, H * S - 42 * S), "Print pocket-side up; no supports. Dimensions in millimetres.", fill=(76, 89, 104))
+    note = "Pocket/skirt side up; supports under the concave side." if contact_side else "Pocket/skirt side up. Dimensions in millimetres."
+    draw.text((36 * S, H * S - 42 * S), note, fill=(76, 89, 104))
     img = img.resize((W, H), Image.Resampling.LANCZOS)
     img.save(path)
 
@@ -250,7 +255,8 @@ def main() -> None:
             f"watertight={mesh.is_watertight}, volume={mesh.volume:.2f} mm^3, "
             f"bounds={np.round(mesh.extents, 3).tolist()}"
         )
-    render_preview(OUT / "nose_pads_preview.png", placed)
+    render_preview(OUT / "nose_pads_preview.png", placed, contact_side=True)
+    render_preview(OUT / "nose_pads_mounting_side.png", placed, contact_side=False)
     print(f"Wrote {out_3mf}")
 
 
