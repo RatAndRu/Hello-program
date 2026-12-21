@@ -2,9 +2,9 @@
 """Generate soft TPU glasses nose pads as a ready-to-import 3MF.
 
 Default fit (all dimensions in millimetres):
-  * two compact biconcave pads, approximately 8.5 x 12 mm, shaped like red
-    blood cells: a thick rounded rim and a thinner concave centre;
-  * 1.5 mm centre material thickness, 2.3 mm at the rim;
+  * two compact smooth convex pads, approximately 8.5 x 12 mm, with a fully
+    rounded oval outline and no flat bottom or sharp side edges;
+  * 2.0 mm maximum thickness at the centre;
   * deep blind mounting pockets for rectangular stems 2.0 x 3.0 and
     2.0 x 4.0 mm, with a small insertion clearance;
   * a flexible retaining skirt inside each pocket opening.
@@ -36,32 +36,16 @@ OUT.mkdir(parents=True, exist_ok=True)
 # ---- user-editable dimensions (mm) -----------------------------------------
 PAD_WIDTH = 8.5
 PAD_LENGTH = 12.0
-MID_PLANE = 1.20
-RIM_HALF_THICKNESS = 1.15       # thick rounded outer rim
-CENTER_HALF_THICKNESS = 0.75    # thinner centre = biconcave blood-cell shape
-POCKET_SURFACE = 1.95           # back surface height at the pocket centre
+PAD_THICKNESS = 2.00             # smooth convex body, 1.00 mm per side at centre
 POCKET_CLEARANCE = 0.10         # small insertion clearance; the lip provides grip
-POCKET_DEPTH = 1.00             # deeper pocket for the protruding stems
-POCKET_Y = 2.40                 # pocket centre towards the upper end of the pad
+POCKET_DEPTH = 1.00             # blind rectangular mounting pocket
+POCKET_Y = 0.0                  # pocket centred in the pad
 LIP_HEIGHT = 0.40               # retaining skirt inside the top of the pocket
-LIP_INSET = 0.12                # inward lip per side; opening is smaller than stem
+LIP_TOP_BELOW_APEX = 0.18       # keeps the rectangular skirt below the dome
+LIP_INSET = 0.12                # opening is smaller than the stem
 STEMS = ((2.0, 3.0), (2.0, 4.0))
 GRID_EDGE = 0.30                # smaller = finer mesh
 OBJECT_GAP = 9.0
-
-
-def smoothstep(t: float) -> float:
-    t = max(0.0, min(1.0, t))
-    return t * t * (3.0 - 2.0 * t)
-
-
-def footprint_distance(x: float, y: float) -> float:
-    """Approximate signed distance to a slightly asymmetric oval outline."""
-    a = PAD_WIDTH * 0.5 * (1.0 - 0.10 * (y / (PAD_LENGTH * 0.5)))
-    b = PAD_LENGTH * 0.5
-    # An ellipse with a subtly narrower upper end, like a classic nose pad.
-    f = math.sqrt((x / a) ** 2 + (y / b) ** 2)
-    return (1.0 - f) * min(a, b)
 
 
 def rounded_box_inside(x: float, y: float, hx: float, hy: float, r: float) -> float:
@@ -80,26 +64,22 @@ def make_pad(stem_w: float, stem_l: float) -> manifold3d.Manifold:
     lip_opening_l = pocket_l - 2.0 * LIP_INSET
     lip_outer_w = pocket_w + 0.12       # slight overlap into the body wall
     lip_outer_l = pocket_l + 0.12
-    pocket_bottom = POCKET_SURFACE - POCKET_DEPTH
-    lip_bottom = POCKET_SURFACE - LIP_HEIGHT
+    pocket_bottom = PAD_THICKNESS - POCKET_DEPTH
+    lip_top = PAD_THICKNESS - LIP_TOP_BELOW_APEX
+    lip_bottom = lip_top - LIP_HEIGHT
 
     def sdf(x: float, y: float, z: float) -> float:
-        d = footprint_distance(x, y)
+        # A fully smooth, convex oval pebble/dome.  Both the outside and the
+        # underside curve; the outline has no straight segments or sharp rim.
+        a = PAD_WIDTH * 0.5
+        b = PAD_LENGTH * 0.5
+        c = PAD_THICKNESS * 0.5
+        q = math.sqrt((x / a) ** 2 + (y / b) ** 2 + ((z - c) / c) ** 2)
+        body = (1.0 - q) * min(a, b, c)
 
-        # Biconcave red-blood-cell profile.  The rounded rim is thickest;
-        # both the nose side and the back dip toward a thinner centre.
-        rim = smoothstep(d / 1.20)
-        centre = smoothstep((d - 1.20) / 2.00)
-        half = RIM_HALF_THICKNESS * rim - (
-            RIM_HALF_THICKNESS - CENTER_HALF_THICKNESS
-        ) * centre
-        bottom = MID_PLANE - half
-        top = MID_PLANE + half
-        body = min(d, z - bottom, top - z)
-
-        # Main blind pocket with a small insertion clearance.
+        # The only rectangular feature: a deep blind mounting pocket.
         pd = rounded_box_inside(x, y - POCKET_Y, pocket_w / 2, pocket_l / 2, 0.20)
-        pocket = min(pd, z - pocket_bottom, POCKET_SURFACE + 0.55 - z)
+        pocket = min(pd, z - pocket_bottom, PAD_THICKNESS + 0.20 - z)
         drilled = min(body, -pocket)
 
         # Retaining skirt *inside* the pocket opening.  Its free opening is
@@ -111,12 +91,12 @@ def make_pad(stem_w: float, stem_l: float) -> manifold3d.Manifold:
             x, y - POCKET_Y, lip_opening_w / 2, lip_opening_l / 2, 0.16
         )
         lip_ring = min(outer, -inner)
-        lip = min(lip_ring, z - lip_bottom, POCKET_SURFACE + 0.02 - z)
+        lip = min(lip_ring, z - lip_bottom, lip_top - z)
         return max(drilled, lip)
 
     bounds = [
         -PAD_WIDTH / 2 - 0.5, -PAD_LENGTH / 2 - 0.5, -0.3,
-        PAD_WIDTH / 2 + 0.5, PAD_LENGTH / 2 + 0.5, MID_PLANE + RIM_HALF_THICKNESS + 0.3,
+        PAD_WIDTH / 2 + 0.5, PAD_LENGTH / 2 + 0.5, PAD_THICKNESS + 0.3,
     ]
     pad = manifold3d.Manifold.level_set(sdf, bounds, GRID_EDGE, 0.0, 0.003)
     return pad
@@ -231,36 +211,30 @@ def render_preview(path: Path, meshes: list[trimesh.Trimesh], contact_side: bool
             poly = [screen(xy[v]) for v in faces[fi]]
             draw.polygon(poly, fill=col)
 
-    title = "TPU nose pads — biconcave blood-cell shape" if contact_side else "TPU nose pads — deep pockets with retaining skirts"
+    title = "TPU nose pads — smooth convex dome" if contact_side else "TPU nose pads — rectangular pockets with retaining skirts"
     draw.text((36 * S, 24 * S), title, fill=(27, 39, 51))
     draw.text((36 * S, 52 * S), "2 x 3 mm pocket  |  2 x 4 mm pocket", fill=(76, 89, 104))
-    note = "Pocket/skirt side up; supports under the concave side." if contact_side else "Pocket/skirt side up. Dimensions in millimetres."
+    note = "Fully rounded convex outside; no flat bottom." if contact_side else "Pocket/skirt side up. Dimensions in millimetres."
     draw.text((36 * S, H * S - 42 * S), note, fill=(76, 89, 104))
     img = img.resize((W, H), Image.Resampling.LANCZOS)
     img.save(path)
 
 
 def render_section(path: Path) -> None:
-    """Small cross-section drawing that makes the biconcave profile explicit."""
+    """Cross-section of the fully rounded convex pad."""
     W, H, S = 1000, 520, 2
     img = Image.new("RGB", (W * S, H * S), (246, 248, 251))
     draw = ImageDraw.Draw(img)
-    z_offset = MID_PLANE - RIM_HALF_THICKNESS
-    xs = np.linspace(-PAD_WIDTH / 2, PAD_WIDTH / 2, 300)
+    a = PAD_WIDTH * 0.5
+    c = PAD_THICKNESS * 0.5
+    xs = np.linspace(-a, a, 300)
     top_pts, bottom_pts = [], []
     for x in xs:
-        d = footprint_distance(float(x), 0.0)
-        if d < 0:
-            continue
-        rim = smoothstep(d / 1.20)
-        centre = smoothstep((d - 1.20) / 2.00)
-        half = RIM_HALF_THICKNESS * rim - (
-            RIM_HALF_THICKNESS - CENTER_HALF_THICKNESS
-        ) * centre
-        top_pts.append((float(x), MID_PLANE + half - z_offset))
-        bottom_pts.append((float(x), MID_PLANE - half - z_offset))
+        h = c * math.sqrt(max(0.0, 1.0 - (float(x) / a) ** 2))
+        top_pts.append((float(x), c + h))
+        bottom_pts.append((float(x), c - h))
     scale = 62 * S
-    cx, cy = W * S / 2, H * S * 0.57
+    cx, cy = W * S / 2, H * S * 0.64
 
     def screen(p):
         return (cx + p[0] * scale, cy - p[1] * scale)
@@ -269,8 +243,8 @@ def render_section(path: Path) -> None:
     draw.polygon(polygon, fill=(100, 178, 196))
     draw.line([screen(p) for p in top_pts], fill=(32, 91, 110), width=3 * S)
     draw.line([screen(p) for p in bottom_pts], fill=(32, 91, 110), width=3 * S)
-    draw.text((30 * S, 24 * S), "Biconcave cross-section — no flat bottom", fill=(27, 39, 51))
-    draw.text((30 * S, H * S - 42 * S), "Thick rounded rim, thinner centre, concave on both sides.", fill=(76, 89, 104))
+    draw.text((30 * S, 24 * S), "Smooth convex cross-section — no flat bottom", fill=(27, 39, 51))
+    draw.text((30 * S, H * S - 42 * S), "Rounded oval outline, convex outside, no sharp side edges.", fill=(76, 89, 104))
     img = img.resize((W, H), Image.Resampling.LANCZOS)
     img.save(path)
 
