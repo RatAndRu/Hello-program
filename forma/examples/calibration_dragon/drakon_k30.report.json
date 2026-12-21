@@ -1,0 +1,58 @@
+{
+  "name": "DRAKON K-30",
+  "units": "mm",
+  "watertight": true,
+  "winding_consistent": true,
+  "positive_volume": true,
+  "connected_components": 1,
+  "vertices": 13593,
+  "triangles": 27214,
+  "bounds_mm": [
+    [
+      -15.4619,
+      -12.6098,
+      0.0
+    ],
+    [
+      16.5381,
+      11.9955,
+      32.029
+    ]
+  ],
+  "extents_mm": [
+    32.0,
+    24.6053,
+    32.029
+  ],
+  "volume_mm3": 4309.908,
+  "surface_area_mm2": 3217.536,
+  "degenerate_faces": 0,
+  "features": {
+    "horizontal_holes_mm": [
+      0.6,
+      0.8,
+      1.0,
+      1.5,
+      2.0,
+      3.0
+    ],
+    "wall_gauges_mm": [
+      0.4,
+      0.6,
+      0.8,
+      1.0
+    ],
+    "wing_lower_face_angles_from_horizontal_deg": [
+      60,
+      45,
+      30
+    ],
+    "cone_half_angles_deg": [
+      10,
+      20,
+      30
+    ],
+    "hole_axis": "Y, from the front face; blind depth about 6 mm",
+    "supports": "No supports intended; the 30 degree wing is a deliberate stress test."
+  }
+}
