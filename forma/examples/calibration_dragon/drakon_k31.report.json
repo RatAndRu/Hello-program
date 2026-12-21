@@ -1,0 +1,111 @@
+{
+  "name": "DRAKON K-31",
+  "units": "mm",
+  "watertight": true,
+  "winding_consistent": true,
+  "positive_volume": true,
+  "surface_shells": 6,
+  "positive_solid_shells": 1,
+  "vertices": 26354,
+  "triangles": 52884,
+  "bounds_mm": [
+    [
+      -15.4619,
+      -12.6098,
+      0.0
+    ],
+    [
+      16.5381,
+      11.9955,
+      33.229
+    ]
+  ],
+  "extents_mm": [
+    32.0,
+    24.6053,
+    33.229
+  ],
+  "volume_mm3": 4261.327,
+  "surface_area_mm2": 3641.605,
+  "degenerate_faces": 0,
+  "crystals": [
+    {
+      "center_xy": [
+        3.8,
+        8.4
+      ],
+      "height": 10.0,
+      "half_angle_deg": 10.0,
+      "wall_mm": 0.45,
+      "lattice_spacing_mm": 1.85,
+      "lattice_rod_diameter_mm": 0.52,
+      "watertight": true,
+      "surface_shells": 4,
+      "positive_solid_shells": 1,
+      "solid_volume_mm3": 21.073,
+      "outer_envelope_mm3": 26.926,
+      "preserved_void_mm3": 5.853,
+      "cavity_and_lattice_preserved": true
+    },
+    {
+      "center_xy": [
+        8.4,
+        8.4
+      ],
+      "height": 8.0,
+      "half_angle_deg": 20.0,
+      "wall_mm": 0.5,
+      "lattice_spacing_mm": 2.1,
+      "lattice_rod_diameter_mm": 0.62,
+      "watertight": true,
+      "surface_shells": 2,
+      "positive_solid_shells": 1,
+      "solid_volume_mm3": 42.977,
+      "outer_envelope_mm3": 58.74,
+      "preserved_void_mm3": 15.763,
+      "cavity_and_lattice_preserved": true
+    },
+    {
+      "center_xy": [
+        12.8,
+        8.4
+      ],
+      "height": 6.0,
+      "half_angle_deg": 30.0,
+      "wall_mm": 0.6,
+      "lattice_spacing_mm": 2.35,
+      "lattice_rod_diameter_mm": 0.72,
+      "watertight": true,
+      "surface_shells": 2,
+      "positive_solid_shells": 1,
+      "solid_volume_mm3": 48.962,
+      "outer_envelope_mm3": 62.354,
+      "preserved_void_mm3": 13.391,
+      "cavity_and_lattice_preserved": true
+    }
+  ],
+  "features": {
+    "horizontal_holes_mm": [
+      0.6,
+      0.8,
+      1.0,
+      1.5,
+      2.0,
+      3.0
+    ],
+    "wall_gauges_mm": [
+      0.4,
+      0.6,
+      0.8,
+      1.0
+    ],
+    "wing_lower_face_angles_from_horizontal_deg": [
+      60,
+      45,
+      30
+    ],
+    "scales": "raised overlapping geometric relief; no texture image",
+    "wings": "three panels per wing joined by continuous membranes",
+    "supports": "No supports intended; outer 30 degree wing remains a stress test."
+  }
+}

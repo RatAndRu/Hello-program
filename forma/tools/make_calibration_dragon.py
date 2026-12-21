@@ -48,8 +48,13 @@ def transform_z(p0, p1):
 
 
 def cylinder_between(p0, p1, radius, sections=24):
+    p0 = np.asarray(p0, dtype=float)
+    p1 = np.asarray(p1, dtype=float)
     mat, length = transform_z(p0, p1)
     mesh = trimesh.creation.cylinder(radius=radius, height=length, sections=sections)
+    # trimesh cylinders are centred on their local origin, so place the
+    # transform at the segment midpoint rather than at its first endpoint.
+    mat[:3, 3] = (p0 + p1) / 2
     mesh.apply_transform(mat)
     return mesh
 
