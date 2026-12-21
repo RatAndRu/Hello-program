@@ -1,0 +1,84 @@
+{
+  "reference": "V63 SIDE. Main clover footprint, excluding the custom ear. Nominal geometric envelope is NOT polymer volume.",
+  "xy_scale": 0.7071067811865476,
+  "clover_width_mm": 31.660706,
+  "footprint_area_ratio": 0.4999999973678362,
+  "body_height_mm": 5.9,
+  "old_body_height_mm": 11.8,
+  "body_height_ratio": 0.5,
+  "nominal_area_times_body_height_ratio": 0.25,
+  "assembled_nominal_height_mm": 6.525,
+  "old_body_and_hearts_nominal_height_mm": 13.05,
+  "body_bounds_mm": [
+    -15.830353,
+    -18.7,
+    0.0,
+    15.830353,
+    15.830353,
+    5.9
+  ],
+  "body_volume_mm3": 4032.830829760137,
+  "assembly_polymer_geometry_volume_mm3": 4429.155949384267,
+  "old_body_plus_hearts_volume_mm3": 10163.118563737615,
+  "polymer_geometry_ratio_to_old_body_plus_hearts": 0.43580677737910684,
+  "ear_hole_diameter_mm": 3.15,
+  "ear_outer_diameter_mm": 4.8,
+  "ear_radial_wall_mm": 0.825,
+  "snap_finger_thickness_mm": 0.8,
+  "snap_gap_mm": 0.6,
+  "nominal_press_travel_mm": 0.6,
+  "body_bridge_note": "Bed-side logo: contour engraving nominal .40mm, local corners below .60mm local gap diameter. No body pocket roofs above 45deg in checked layers.",
+  "actual_3mf": {
+    "mesh_count": 5,
+    "all_connected_and_valid": true,
+    "all_on_bed": true,
+    "pairwise_volume_overlap_mm3": 0,
+    "part_bounds_mm": {
+      "V64_mini_на_столе_body": [
+        -15.830352783203125,
+        -18.700000762939453,
+        0.0,
+        15.830352783203125,
+        15.830352783203125,
+        5.900000095367432
+      ],
+      "V64_mini_на_столе_heart_0": [
+        28.0,
+        -15.0,
+        0.0,
+        40.19688415527344,
+        -4.090343952178955,
+        4.425000190734863
+      ],
+      "V64_mini_на_столе_heart_1": [
+        44.0,
+        -15.0,
+        -8.881784197001252e-16,
+        54.9096565246582,
+        -2.8031160831451416,
+        4.425000190734863
+      ],
+      "V64_mini_на_столе_heart_2": [
+        28.0,
+        5.0,
+        -1.7763568394002505e-15,
+        40.19688415527344,
+        15.909655570983887,
+        4.425000190734863
+      ],
+      "V64_mini_на_столе_heart_3": [
+        44.0,
+        5.0,
+        -8.881784197001252e-16,
+        54.9096565246582,
+        17.196884155273438,
+        4.425000190734863
+      ]
+    }
+  },
+  "limitations": [
+    "No slicer run or physical PETG print.",
+    "Idealised compressed insertion only; no stress/force/fatigue certification.",
+    "Solid case requested: material usage is not one quarter of the old hollow version."
+  ]
+}
