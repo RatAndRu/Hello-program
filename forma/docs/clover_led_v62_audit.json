@@ -1,0 +1,23 @@
+{
+  "note": "Geometry only: no real switch lever height or physical PETG strength/engagement certification.",
+  "variants": {
+    "center": {
+      "mesh_count": 9,
+      "all_meshes_connected": true,
+      "printed_slider_height_mm": 5.900000095367432,
+      "native_tip_Z_mm": -2.949999904632568,
+      "free_tooth_height_mm": 2.1500000953674316,
+      "working_slot_obstruction_mm3": 0.0,
+      "sha256": "69e00e5278bc04b74cf5e4ef2c47f882b11f72fa5c813a69a66a1874fd33a224"
+    },
+    "side": {
+      "mesh_count": 9,
+      "all_meshes_connected": true,
+      "printed_slider_height_mm": 5.900000095367432,
+      "native_tip_Z_mm": -2.949999904632568,
+      "free_tooth_height_mm": 2.1500000953674316,
+      "working_slot_obstruction_mm3": 0.0,
+      "sha256": "d59c90fc3f6efac6359bfbc434761098febe3983885b76aef14b1779b7cfb0a2"
+    }
+  }
+}
