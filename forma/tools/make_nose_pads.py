@@ -2,10 +2,11 @@
 """Generate soft TPU glasses nose pads as a ready-to-import 3MF.
 
 Default fit (all dimensions in millimetres):
-  * two rounded pads, approximately 13 x 19 mm;
-  * 2.0 mm centre thickness, rounded thin perimeter;
-  * blind mounting pockets for rectangular stems 2.0 x 3.0 and 2.0 x 4.0 mm;
-  * pockets have 0.20 mm total clearance and are 1.10 mm deep.
+  * two compact rounded pads, approximately 8.5 x 12 mm;
+  * 2.0 mm centre thickness and a thin flexible perimeter skirt;
+  * tight blind mounting pockets for rectangular stems 2.0 x 3.0 and
+    2.0 x 4.0 mm, with zero nominal clearance;
+  * pockets are 1.10 mm deep.
 
 The script is intentionally parametric: change PAD_LENGTH, PAD_WIDTH,
 POCKET_CLEARANCE, or POCKET_DEPTH below and rerun.  It writes only new files in
@@ -32,15 +33,19 @@ OUT = Path(__file__).resolve().parents[1] / "examples" / "nose_pads"
 OUT.mkdir(parents=True, exist_ok=True)
 
 # ---- user-editable dimensions (mm) -----------------------------------------
-PAD_WIDTH = 13.0
-PAD_LENGTH = 19.0
+PAD_WIDTH = 8.5
+PAD_LENGTH = 12.0
 CENTER_THICKNESS = 2.0
-EDGE_THICKNESS = 0.85
-POCKET_CLEARANCE = 0.20       # added to each stem dimension, not per side
+EDGE_THICKNESS = 0.75
+POCKET_CLEARANCE = 0.0          # zero nominal clearance: TPU itself provides the grip
 POCKET_DEPTH = 1.10
-POCKET_Y = 4.20              # pocket centre towards the upper end of the pad
+POCKET_Y = 2.40                 # pocket centre towards the upper end of the pad
+SKIRT_BASE = 0.55               # embedded in the body below the mounting face
+SKIRT_HEIGHT = 0.65             # height above the local edge of the pad
+SKIRT_THICKNESS = 0.45
+SKIRT_FLARE = 0.20              # outward flare helps the skirt grip the frame
 STEMS = ((2.0, 3.0), (2.0, 4.0))
-GRID_EDGE = 0.16             # smaller = finer mesh
+GRID_EDGE = 0.22             # smaller = finer mesh
 OBJECT_GAP = 9.0
 
 
@@ -77,13 +82,23 @@ def make_pad(stem_w: float, stem_l: float) -> manifold3d.Manifold:
         # Flat contact face: it lies on the build plate and needs no supports.
         # The opposite (mounting) face is gently domed, with a thin soft rim.
         bottom = 0.0
-        thickness = EDGE_THICKNESS + (CENTER_THICKNESS - EDGE_THICKNESS) * smoothstep(d / 3.20)
+        thickness = EDGE_THICKNESS + (CENTER_THICKNESS - EDGE_THICKNESS) * smoothstep(d / 1.60)
         top = bottom + thickness
         body = min(d, z - bottom, top - z)
 
-        pd = rounded_box_inside(x, y - POCKET_Y, pocket_w / 2, pocket_l / 2, 0.32)
+        # A thin flared skirt around the mounting-side perimeter.  It is
+        # fused into the body at its base and remains flexible at the tip.
+        skirt_top = EDGE_THICKNESS + SKIRT_HEIGHT
+        t = max(0.0, min(1.0, (z - SKIRT_BASE) / (skirt_top - SKIRT_BASE)))
+        outer = 0.15 - SKIRT_FLARE * t
+        inner = outer + SKIRT_THICKNESS
+        skirt_ring = min(d - outer, inner - d)
+        skirt = min(skirt_ring, z - SKIRT_BASE, skirt_top - z)
+        shell = max(body, skirt)
+
+        pd = rounded_box_inside(x, y - POCKET_Y, pocket_w / 2, pocket_l / 2, 0.20)
         pocket = min(pd, z - pocket_bottom, CENTER_THICKNESS + 0.20 - z)
-        return min(body, -pocket)
+        return min(shell, -pocket)
 
     bounds = [
         -PAD_WIDTH / 2 - 0.5, -PAD_LENGTH / 2 - 0.5, -0.3,
@@ -97,7 +112,7 @@ def to_trimesh(obj: manifold3d.Manifold) -> trimesh.Trimesh:
     mesh = obj.to_mesh()
     vertices = np.asarray(mesh.vert_properties)[:, :3]
     faces = np.asarray(mesh.tri_verts)
-    result = trimesh.Trimesh(vertices=vertices, faces=faces, process=False)
+    result = trimesh.Trimesh(vertices=vertices, faces=faces, process=True)
     result.remove_unreferenced_vertices()
     return result
 

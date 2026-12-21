@@ -1,26 +1,27 @@
 # TPU nose pads for glasses
 
 Ready-to-import 3MF: **[nose_pads_tpu.3mf](nose_pads_tpu.3mf)**.
-It contains two separate printable objects, already placed side by side:
+It contains two separate printable objects, already placed side by side.
+
+## Current version
+
+- Compact rounded outline: approximately **8.5 × 12 mm** per pad.
+- Maximum thickness: **2.0 mm**, with a thinner flexible perimeter.
+- Flat nose-contact side and gently domed mounting side.
+- A thin **fixing skirt** runs around the mounting-side perimeter. It is fused
+  into the body, is 0.45 mm thick, rises about 0.65 mm above the local edge,
+  and flares outward by 0.20 mm so it can flex and grip.
+- Blind pockets have **zero nominal clearance**; the flexible TPU itself creates
+  the tight fit:
 
 | Object | Mounting stem | Pocket in the pad | Pocket depth |
 |---|---:|---:|---:|
-| Nose pad 1 | 2.0 × 3.0 mm | 2.2 × 3.2 mm | 1.1 mm |
-| Nose pad 2 | 2.0 × 4.0 mm | 2.2 × 4.2 mm | 1.1 mm |
+| Nose pad 1 | 2.0 × 3.0 mm | 2.0 × 3.0 mm | 1.1 mm |
+| Nose pad 2 | 2.0 × 4.0 mm | 2.0 × 4.0 mm | 1.1 mm |
 
-## Shape
-
-- Approximate outline: **13 × 19 mm** per pad.
-- Maximum thickness: **2.0 mm**.
-- Thin rounded perimeter: approximately **0.85 mm**.
-- Flat nose-contact side, gently domed mounting side.
-- Blind pockets leave about **0.9 mm** of TPU between the pocket bottom and the nose-contact side.
-- The pocket dimensions include **0.20 mm total clearance** (0.10 mm per side).
-
-These dimensions are a practical first version based on the dimensions supplied in chat.
-The exact overall pad size was not specified, so the outline is a generic rounded
-oval rather than a scan of the original pads. The 3MF is a model, not a sliced
-G-code file.
+The pockets leave about **0.9 mm** of TPU between their bottoms and the
+nose-contact side. The outline is a compact generic shape because the overall
+pad size was not specified. The 3MF is a model, not a sliced G-code file.
 
 ## Print settings
 
@@ -28,7 +29,7 @@ G-code file.
 - Material: **TPU 85A** for a softer pad or **TPU 90A** for a slightly firmer one.
 - Nozzle: **Standard 0.4 mm**; 0.6 mm is also possible.
 - Layer height: **0.12–0.16 mm**.
-- Orientation: **pocket side up**, flat nose-contact side on the build plate.
+- Orientation: **pocket/skirt side up**, flat nose-contact side on the build plate.
 - Supports: **not required**.
 - The small solid parts can be printed with 100% infill and 3–4 walls.
 - Dry the TPU before printing and use the temperature/flow recommendations for
@@ -37,9 +38,18 @@ G-code file.
 
 ## Fit adjustment
 
-If the pockets are too tight or loose, edit `POCKET_CLEARANCE` in
-`forma/tools/make_nose_pads.py` and regenerate. Increasing it by 0.10 mm adds
-0.05 mm clearance per side. `POCKET_DEPTH`, `PAD_WIDTH`, `PAD_LENGTH`, and
-`CENTER_THICKNESS` are also editable at the top of the generator.
+`POCKET_CLEARANCE` is now **0.0**. If the fit needs to be even tighter, set it to
+-0.05 or -0.10 mm: this reduces each pocket dimension by that total amount, so
+-0.10 mm means 0.05 mm interference per side. If the fit is too tight, use a
+small positive value instead.
+
+Edit `POCKET_CLEARANCE`, `POCKET_DEPTH`, `PAD_WIDTH`, `PAD_LENGTH`,
+`CENTER_THICKNESS`, or the skirt parameters at the top of
+`forma/tools/make_nose_pads.py` and regenerate:
+
+```bash
+python -m pip install numpy trimesh manifold3d pillow
+python forma/tools/make_nose_pads.py
+```
 
 STL copies of the two objects and a preview image are included for convenience.
