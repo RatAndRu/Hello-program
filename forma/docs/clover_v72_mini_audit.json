@@ -1,0 +1,117 @@
+{
+  "source": "clover_keychain_led_v63_side.forma, completed root and V51 surface engraving",
+  "transform": {
+    "scale_xyz": [
+      1,
+      1,
+      0.3389830508474576
+    ],
+    "translation_xyz_mm": [
+      0,
+      6.64867606706537,
+      2.6440677966101696
+    ],
+    "source_center_Z_mm": -1.9,
+    "target_center_Z_mm": 2.0
+  },
+  "affine_copy_symmetric_difference_mm3": {
+    "ear_root": 0.0,
+    "ромб_маска": 0.0,
+    "ромб_канавка": 0.0,
+    "ушко_отверстие": 0.0
+  },
+  "ear_exterior_Z_symmetry_error_mm3": 0.0,
+  "source_internal_cavities_note": "The selected original skin has old internal cavities. It is unioned into the solid MINI, not used as a cutter; MINI pockets are cut afterwards.",
+  "diamond_width_mm": 17.0,
+  "diamond_height_mm": 3.6610169491525424,
+  "diamond_bounds_mm": [
+    -8.500000000000004,
+    -23.35132393293463,
+    0.1694915254237288,
+    8.499999999999998,
+    -8.351323932934628,
+    3.8305084745762716
+  ],
+  "diamond_depth_along_Y_mm": 0.2,
+  "copied_diamond_groove_volume_mm3": 1.1471186440677936,
+  "copied_ear_root_bounds_mm": [
+    -8.5,
+    -19.528924006749023,
+    0.16949146076784327,
+    8.5,
+    -8.35132393293463,
+    3.830508474576271
+  ],
+  "copied_ear_root_volume_mm3": 159.31157002587307,
+  "ear_added_outside_plain_mini_body_mm3": 32.56495360480823,
+  "original_ring_3_2mm_scaled_thickness_mm": 1.0847457627118644,
+  "ear_hole_diameter_mm": 3.15,
+  "ear_center_Y_mm": -16.05132393293463,
+  "body_height_mm": 4.0,
+  "body_bounds_mm": [
+    -15.830353,
+    -19.528924006749023,
+    0.0,
+    15.830353,
+    15.830353,
+    4.0
+  ],
+  "body_volume_mm3": 2019.143331875808,
+  "seated_heart_protrusion_mm": 2.0,
+  "nominal_travel_mm": 0.6,
+  "stem_length_mm": 2.62,
+  "actual_3mf": {
+    "mesh_count": 5,
+    "all_connected_and_valid": true,
+    "all_on_bed": true,
+    "pairwise_volume_overlap_mm3": 0,
+    "part_bounds_mm": {
+      "V72_mini_на_столе_body": [
+        -15.830352783203125,
+        -19.5289249420166,
+        0.0,
+        15.830352783203125,
+        15.830352783203125,
+        4.0
+      ],
+      "V72_mini_на_столе_heart_0": [
+        28.0,
+        -15.0,
+        0.0,
+        41.20171356201172,
+        -3.6697211265563965,
+        4.420000076293945
+      ],
+      "V72_mini_на_столе_heart_1": [
+        44.0,
+        -15.0,
+        -8.881784197001252e-16,
+        55.33028030395508,
+        -1.7982858419418335,
+        4.420000076293945
+      ],
+      "V72_mini_на_столе_heart_2": [
+        28.0,
+        5.0,
+        -1.7763568394002505e-15,
+        41.20171356201172,
+        16.330278396606445,
+        4.420000076293945
+      ],
+      "V72_mini_на_столе_heart_3": [
+        44.0,
+        5.0,
+        -8.881784197001252e-16,
+        55.33028030395508,
+        18.20171356201172,
+        4.420000076293945
+      ]
+    }
+  },
+  "limitations": [
+    "Original XY dimensions intentionally retained: ear and 17mm diamond are larger in plan than V71.",
+    "No PETG print, slicer, strength, insertion force or fatigue verification.",
+    "Underside overhangs remain; support-free printing is not certified.",
+    "The V63 local skin below the engraving is included so the copied diamond is not a floating frame."
+  ]
+}
