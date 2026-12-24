@@ -1,0 +1,110 @@
+{
+  "v69_to_v70_body_removed_mm3": 0.12772906693738234,
+  "v69_to_v70_body_added_mm3": 3.569231532512467e-06,
+  "body_external_added_material_mm3": 5.836377382665539,
+  "ear_plan_added_outside_clover_mm2": 1.7082378111428782,
+  "ear_volume_mm3": 43.669948448193495,
+  "v68_ear_volume_mm3": 33.83946287013998,
+  "ear_added_material_mm3": 17.214219066201412,
+  "ear_inside_diamond_outside_area_mm2": 0.0,
+  "diamond_outer_width_mm": 15.2,
+  "diamond_outer_height_mm": 3.8,
+  "v66_to_v70_heart_shape_error_mm3": 0.0,
+  "heart_and_pocket_shift_Z_mm": -0.95,
+  "minimum_floor_below_back_engraving_mm": 1.34,
+  "reference": "V63 SIDE. Main clover footprint, excluding the custom ear. Nominal geometric envelope is NOT polymer volume.",
+  "xy_scale": 0.7071067811865476,
+  "clover_width_mm": 31.660706,
+  "footprint_area_ratio": 0.4999999973678362,
+  "body_height_mm": 4.0,
+  "old_body_height_mm": 11.8,
+  "body_height_ratio": 0.3389830508474576,
+  "nominal_area_times_body_height_ratio": 0.1694915254237288,
+  "assembled_nominal_height_mm": 6.0,
+  "old_body_and_hearts_nominal_height_mm": 13.05,
+  "body_bounds_mm": [
+    -15.830353,
+    -18.301324,
+    0.0,
+    15.830353,
+    15.830353,
+    4.0
+  ],
+  "body_volume_mm3": 1999.823463883499,
+  "assembly_polymer_geometry_volume_mm3": 3239.6074789090444,
+  "old_body_plus_hearts_volume_mm3": 10163.118563737615,
+  "polymer_geometry_ratio_to_old_body_plus_hearts": 0.31876116160526596,
+  "ear_hole_diameter_mm": 3.15,
+  "ear_outer_diameter_mm": 4.5,
+  "ear_radial_wall_mm": 0.675,
+  "original_foot_length_mm": 2.62,
+  "foot_XY_scale": 0.7071067811865476,
+  "seated_protrusion_mm": 2.0,
+  "seated_foot_floor_Z_mm": 1.58,
+  "nominal_press_travel_mm": 0.6,
+  "stem_length_mm": 2.62,
+  "logo_rotation_degrees_from_v64": 180,
+  "central_groove_outer_diameter_mm": 4.7,
+  "face_divider_count": 4,
+  "side_divider_count": 4,
+  "ear_center_Y_mm": -16.05132393293463,
+  "ear_distal_midplane_Z_mm": 2.0,
+  "diamond_recess_depth_mm": 0.18,
+  "diamond_recess_volume_mm3": 0.9809999999999984,
+  "ear_tip_thickness_mm": 1.0,
+  "ear_Z_symmetry_error_mm3": 1.8350940125116955e-08,
+  "printing_note": "Original skirt undercuts restored; symmetric thin ear has lower overhangs. No support-free certification or slicer run.",
+  "actual_3mf": {
+    "mesh_count": 5,
+    "all_connected_and_valid": true,
+    "all_on_bed": true,
+    "pairwise_volume_overlap_mm3": 0,
+    "part_bounds_mm": {
+      "V70_mini_на_столе_body": [
+        -15.830352783203125,
+        -18.30132484436035,
+        0.0,
+        15.830352783203125,
+        15.830352783203125,
+        4.0
+      ],
+      "V70_mini_на_столе_heart_0": [
+        28.0,
+        -15.0,
+        0.0,
+        41.20171356201172,
+        -3.6697211265563965,
+        4.420000076293945
+      ],
+      "V70_mini_на_столе_heart_1": [
+        44.0,
+        -15.0,
+        -8.881784197001252e-16,
+        55.33028030395508,
+        -1.7982858419418335,
+        4.420000076293945
+      ],
+      "V70_mini_на_столе_heart_2": [
+        28.0,
+        5.0,
+        -1.7763568394002505e-15,
+        41.20171356201172,
+        16.330278396606445,
+        4.420000076293945
+      ],
+      "V70_mini_на_столе_heart_3": [
+        44.0,
+        5.0,
+        -8.881784197001252e-16,
+        55.33028030395508,
+        18.20171356201172,
+        4.420000076293945
+      ]
+    }
+  },
+  "limitations": [
+    "No slicer run or physical PETG print.",
+    "Original insertion design retained at user request. No new assembly method, no physical assembly/force/fatigue certification.",
+    "Solid case requested: material usage is not one quarter of the old hollow version."
+  ]
+}
