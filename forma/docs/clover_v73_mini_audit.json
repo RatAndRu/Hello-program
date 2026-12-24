@@ -1,0 +1,201 @@
+{
+  "source": "V72 copy of V63, smoothly narrowed in X only. V63 uncompressed engraving stroke restored.",
+  "X_profile": {
+    "root_factor": 0.7,
+    "tip_factor": 0.9,
+    "range_Y_mm": [
+      -17.55132393293463,
+      -14.55132393293463
+    ],
+    "interpolation": "clamped smoothstep; zero slope at ends",
+    "prewarp_max_edge_mm": 0.2
+  },
+  "actual_root_width_samples": [
+    {
+      "Y_mm": -18.8,
+      "V72_width_mm": 6.7518538657052165,
+      "V73_width_mm": 6.076668479134696,
+      "profile_X_factor": 0.9
+    },
+    {
+      "Y_mm": -18.0,
+      "V72_width_mm": 9.93315512632092,
+      "V73_width_mm": 8.939839613688829,
+      "profile_X_factor": 0.9
+    },
+    {
+      "Y_mm": -17.0,
+      "V72_width_mm": 12.246101158702317,
+      "V73_width_mm": 10.802729447235128,
+      "profile_X_factor": 0.8822187853030647
+    },
+    {
+      "Y_mm": -16.0,
+      "V72_width_mm": 13.605802460854777,
+      "V73_width_mm": 10.814818509141734,
+      "profile_X_factor": 0.794869609591535
+    },
+    {
+      "Y_mm": -15.0,
+      "V72_width_mm": 17.0,
+      "V73_width_mm": 12.1132240568538,
+      "profile_X_factor": 0.7120825612519723
+    },
+    {
+      "Y_mm": -14.6,
+      "V72_width_mm": 17.0,
+      "V73_width_mm": 11.912114020197585,
+      "profile_X_factor": 0.7001562486914091
+    },
+    {
+      "Y_mm": -14.0,
+      "V72_width_mm": 17.0,
+      "V73_width_mm": 11.899999999999999,
+      "profile_X_factor": 0.7
+    }
+  ],
+  "actual_V63_vs_V73_groove_stroke_samples": [
+    {
+      "side_fraction": 0.1,
+      "V63_original_mm": 0.38488574095748423,
+      "V73_mm": 0.3848855507197668
+    },
+    {
+      "side_fraction": 0.25,
+      "V63_original_mm": 0.40552671697996967,
+      "V73_mm": 0.40552649686784026
+    },
+    {
+      "side_fraction": 0.5,
+      "V63_original_mm": 0.4399283436841113,
+      "V73_mm": 0.43992807378129584
+    },
+    {
+      "side_fraction": 0.75,
+      "V63_original_mm": 0.47432997038825264,
+      "V73_mm": 0.4743296506947515
+    },
+    {
+      "side_fraction": 0.9,
+      "V63_original_mm": 0.4949709464107381,
+      "V73_mm": 0.49497059684282463
+    }
+  ],
+  "actual_groove_depth_samples": [
+    {
+      "x_mm": -2.8525,
+      "z_mm": 1.1822522499999997,
+      "actual_depth_Y_mm": 0.19999998707829647
+    },
+    {
+      "x_mm": -2.8525,
+      "z_mm": 2.8177477500000006,
+      "actual_depth_Y_mm": 0.20000009899765736
+    },
+    {
+      "x_mm": 2.8525,
+      "z_mm": 1.1822522499999997,
+      "actual_depth_Y_mm": 0.2000003191987325
+    },
+    {
+      "x_mm": 2.8525,
+      "z_mm": 2.8177477500000006,
+      "actual_depth_Y_mm": 0.20000031862471523
+    }
+  ],
+  "diamond_width_mm": 12.76339,
+  "diamond_height_mm": 3.8000000000000007,
+  "diamond_bounds_mm": [
+    -6.381695,
+    -23.35132393293463,
+    0.1,
+    6.381695,
+    -8.35132393293463,
+    3.900000000000001
+  ],
+  "diamond_projected_missing_area_mm2": 0.0,
+  "diamond_depth_along_Y_mm": 0.2,
+  "diamond_groove_volume_mm3": 1.7768056698254393,
+  "ear_root_width_before_mm": 17.0,
+  "ear_root_width_after_mm": 12.199348624078848,
+  "ear_root_bounds_mm": [
+    -6.099674312039424,
+    -19.528924006749023,
+    0.16949152542372925,
+    6.099674312039424,
+    -8.35132393293463,
+    3.830508474576271
+  ],
+  "ear_root_volume_mm3": 121.69185367023012,
+  "ear_exterior_Z_symmetry_error_mm3": 0.0,
+  "ear_added_outside_plain_mini_body_mm3": 25.157548301129708,
+  "ear_hole_diameter_mm": 3.15,
+  "ear_center_Y_mm": -16.05132393293463,
+  "body_height_mm": 4.0,
+  "body_bounds_mm": [
+    -15.830353,
+    -19.528924006749023,
+    0.0,
+    15.830353,
+    15.830353,
+    4.0
+  ],
+  "body_volume_mm3": 2010.9199425488919,
+  "seated_heart_protrusion_mm": 2.0,
+  "nominal_travel_mm": 0.6,
+  "stem_length_mm": 2.62,
+  "actual_3mf": {
+    "mesh_count": 5,
+    "all_connected_and_valid": true,
+    "all_on_bed": true,
+    "pairwise_volume_overlap_mm3": 0,
+    "part_bounds_mm": {
+      "V73_mini_на_столе_body": [
+        -15.830352783203125,
+        -19.5289249420166,
+        0.0,
+        15.830352783203125,
+        15.830352783203125,
+        4.0
+      ],
+      "V73_mini_на_столе_heart_0": [
+        28.0,
+        -15.0,
+        0.0,
+        41.20171356201172,
+        -3.6697211265563965,
+        4.420000076293945
+      ],
+      "V73_mini_на_столе_heart_1": [
+        44.0,
+        -15.0,
+        -8.881784197001252e-16,
+        55.33028030395508,
+        -1.7982858419418335,
+        4.420000076293945
+      ],
+      "V73_mini_на_столе_heart_2": [
+        28.0,
+        5.0,
+        -1.7763568394002505e-15,
+        41.20171356201172,
+        16.330278396606445,
+        4.420000076293945
+      ],
+      "V73_mini_на_столе_heart_3": [
+        44.0,
+        5.0,
+        -8.881784197001252e-16,
+        55.33028030395508,
+        18.20171356201172,
+        4.420000076293945
+      ]
+    }
+  },
+  "compatibility": "The standalone .forma files require the updated taper operation (components, range, smooth, start_factor, max_edge). 3MF is independent of the DSL.",
+  "limitations": [
+    "No PETG print, slicer, strength, insertion force or fatigue verification.",
+    "Lower overhangs remain; support-free printing is not certified.",
+    "Discrete triangle warp is not an analytic surface-continuity certificate."
+  ]
+}

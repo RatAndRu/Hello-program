@@ -1225,6 +1225,11 @@ def _warp(a, base, fn, kind: str, name=None):
             source = source.refine_to_length(float(target_len))
         except Exception:
             source = base.manifold
+        max_edge = a.num("max_edge", None, minv=0.05)
+        if max_edge is not None:
+            source = base.manifold.refine_to_length(float(max_edge))
+            if source.num_tri() > budget:
+                raise GeometryError("Деформация: max_edge создаёт больше 300000 граней; увеличьте шаг.")
     try:
         result = source.warp(fn)
     except Exception as exc:
@@ -1279,7 +1284,13 @@ def twist(a, name):
     summary="Плавно сужает объект кверху (factor<1) или расширяет (factor>1).",
     example='деталь = cylinder radius=20 height=80 segments=48\nдеталь = taper [деталь] factor=0.6 axis=z',
     params={"objects": "объект", "factor": "масштаб на дальнем конце (0.6)",
-            "axis": "x, y или z", "pivot": "центр по осям сечения"},
+            "axis": "x, y или z", "pivot": "центр по осям сечения",
+            "components": "какие поперечные оси менять: both (обе), x, y или z",
+            "start_factor": "масштаб на ближнем конце (1)",
+            "range": "границы перехода вдоль axis [начало, конец]; снаружи масштаб постоянен",
+            "smooth": "плавный smoothstep-переход с нулевым наклоном на концах (false)",
+            "refine": "разбивать сетку перед деформацией: 0 — нет, 1 — да (1)",
+            "max_edge": "явная максимальная длина ребра до деформации, мм (необязательно)"},
     positional=["objects"])
 def taper(a, name):
     solids = a.solids()
@@ -1292,12 +1303,29 @@ def taper(a, name):
     bb = base.manifold.bounding_box()
     idx = {"x": 0, "y": 1, "z": 2}[axis]
     lo, hi = bb[idx], bb[idx + 3]
+    bounds = a.vec("range", 2, default=None)
+    if bounds is not None:
+        lo, hi = map(float, bounds)
+        if hi <= lo:
+            raise GeometryError("taper: range требует начало < конец.")
     span = max(hi - lo, 1e-9)
+    start = float(a.num("start_factor", 1.0, minv=0.01, maxv=100))
+    smooth = a.boolean("smooth", False)
+    components = (a.text("components", "both", ["both", "x", "y", "z"]) or "both").lower()
     others = [i for i in range(3) if i != idx]
+    if components != "both":
+        target = {"x": 0, "y": 1, "z": 2}[components]
+        if target == idx:
+            raise GeometryError("taper: components должна быть поперечной к axis.")
+        others = [target]
 
     def fn(p):
         t = (p[idx] - lo) / span
-        s = 1.0 + (factor - 1.0) * t
+        if bounds is not None:
+            t = min(1.0, max(0.0, t))
+        if smooth:
+            t = t * t * (3.0 - 2.0 * t)
+        s = start + (factor - start) * t
         out = [float(p[0]), float(p[1]), float(p[2])]
         for i in others:
             out[i] = float(pivot[i] + (p[i] - pivot[i]) * s)
