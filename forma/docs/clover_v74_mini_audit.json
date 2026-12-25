@@ -1,0 +1,162 @@
+{
+  "source": "Compact V63-surface ear; reduced V73 hearts/pockets with anchored inner tips; full closed exterior engraving.",
+  "heart_XY_scale": 0.92,
+  "heart_XY_area_ratio": 0.8464,
+  "heart_inner_tip_Y_before_mm": 3.3839995085108985,
+  "heart_inner_tip_Y_after_mm": 3.3839995085108985,
+  "heart_radial_bbox_center_inward_mm": 0.4532111582496192,
+  "heart_post_scale_translation_Y_mm": 0.27071996068087173,
+  "ear_shape": {
+    "X_root_from_V72": 0.44,
+    "X_tip_from_V72": 0.58,
+    "Y_scale": 0.65,
+    "Z_scale_from_V73": 0.6,
+    "bore_outward_translation_mm": 0.7
+  },
+  "groove_to_cavity_min_gaps_mm": {
+    "верх": 2.0,
+    "право": 2.0,
+    "низ": 0.9275632809832945,
+    "лево": 2.0
+  },
+  "groove_to_ear_bore_min_gap_mm": 0.6445250644219914,
+  "closed_groove_component_count": 1,
+  "closed_groove_XZ_contours": 2,
+  "actual_V63_vs_V74_groove_stroke_samples": [
+    {
+      "side_fraction": 0.1,
+      "V63_original_mm": 0.38488574095748423,
+      "V74_mm": 0.3848858376445104
+    },
+    {
+      "side_fraction": 0.25,
+      "V63_original_mm": 0.40552671697996934,
+      "V74_mm": 0.4055268218278709
+    },
+    {
+      "side_fraction": 0.5,
+      "V63_original_mm": 0.43992834368411127,
+      "V74_mm": 0.43992846213347214
+    },
+    {
+      "side_fraction": 0.75,
+      "V63_original_mm": 0.4743299703882531,
+      "V74_mm": 0.4743301024390736
+    },
+    {
+      "side_fraction": 0.9,
+      "V63_original_mm": 0.49497094641073913,
+      "V74_mm": 0.49497108662243433
+    }
+  ],
+  "actual_full_band_visible_depth": {
+    "sample_count": 780,
+    "rails_across_band": [
+      0.1,
+      0.5,
+      0.9
+    ],
+    "points_per_side_per_rail": 65,
+    "all_four_sides_checked": true,
+    "minimum_mm": 0.19999972376974817,
+    "maximum_mm": 0.20000074897688513,
+    "maximum_error_from_0_20_mm": 7.489768851232093e-07
+  },
+  "diamond_width_mm": 11.065456,
+  "diamond_height_mm": 3.500000000000001,
+  "diamond_bounds_mm": [
+    -5.532728,
+    -23.35132393293463,
+    0.25,
+    5.532728,
+    -8.35132393293463,
+    3.750000000000001
+  ],
+  "diamond_projected_missing_area_mm2": 0.0,
+  "diamond_depth_along_Y_mm": 0.2,
+  "diamond_groove_volume_mm3": 1.8025480223465806,
+  "ear_root_width_before_mm": 12.199348624078848,
+  "ear_root_width_after_mm": 7.689544036855194,
+  "ear_front_Y_before_mm": -19.528924006749023,
+  "ear_root_bounds_mm": [
+    -3.844772018427597,
+    -19.011763980913983,
+    0.9016949152542373,
+    3.844772018427597,
+    -11.74632393293463,
+    3.0983050847457627
+  ],
+  "ear_root_volume_mm3": 25.220325079147976,
+  "ear_exterior_Z_symmetry_error_mm3": 3.284778464992682e-08,
+  "ear_added_outside_plain_mini_body_mm3": 11.384143924907786,
+  "ear_hole_diameter_mm": 3.15,
+  "ear_center_Y_mm": -16.75132393293463,
+  "body_height_mm": 4.0,
+  "body_bounds_mm": [
+    -15.830353,
+    -19.011763980913983,
+    0.0,
+    15.830353,
+    15.830353,
+    4.0
+  ],
+  "body_volume_mm3": 2159.629953443703,
+  "seated_heart_protrusion_mm": 2.0,
+  "nominal_travel_mm": 0.6,
+  "stem_length_mm": 2.62,
+  "actual_3mf": {
+    "mesh_count": 5,
+    "all_connected_and_valid": true,
+    "all_on_bed": true,
+    "pairwise_volume_overlap_mm3": 0,
+    "part_bounds_mm": {
+      "V74_mini_на_столе_body": [
+        -15.830352783203125,
+        -19.011764526367188,
+        0.0,
+        15.830352783203125,
+        15.830352783203125,
+        4.0
+      ],
+      "V74_mini_на_столе_heart_0": [
+        28.0,
+        -15.0,
+        0.0,
+        40.14557647705078,
+        -4.576143264770508,
+        4.420000076293945
+      ],
+      "V74_mini_на_столе_heart_1": [
+        44.0,
+        -15.0,
+        -8.881784197001252e-16,
+        54.42385482788086,
+        -2.8544230461120605,
+        4.420000076293945
+      ],
+      "V74_mini_на_столе_heart_2": [
+        28.0,
+        5.0,
+        -1.7763568394002505e-15,
+        40.14557647705078,
+        15.423856735229492,
+        4.420000076293945
+      ],
+      "V74_mini_на_столе_heart_3": [
+        44.0,
+        5.0,
+        -8.881784197001252e-16,
+        54.42385482788086,
+        17.14557647705078,
+        4.420000076293945
+      ]
+    }
+  },
+  "compatibility": "The standalone .forma files require the taper extension from V73. 3MF is independent of the DSL.",
+  "limitations": [
+    "No PETG print, slicer, insertion force, fatigue or strength validation.",
+    "Compact front contour is an approximation of the sketch, not a calibrated trace.",
+    "Bore moved 0.7mm outward to leave a solid web behind the complete diamond.",
+    "Ear flattened to make room for the complete engraving. Lower overhangs remain."
+  ]
+}
