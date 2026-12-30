@@ -1,0 +1,43 @@
+{
+  "diamond_removed": true,
+  "logo_type": "filled recessed original clover plus separate outer ring",
+  "logo_xy_scale_from_V74": 1.12,
+  "logo_outline_offset_mm": 0.08,
+  "logo_depth_mm": 0.36,
+  "logo_component_count": 2,
+  "logo_component_contour_counts": [
+    1,
+    2
+  ],
+  "logo_bounds_mm": [
+    -7.286826,
+    -7.286826,
+    -0.01,
+    7.286826,
+    7.286826,
+    0.36
+  ],
+  "minimum_nominal_floor_mm": 1.2200000000000002,
+  "logo_component_gap_mm": 0.41027925612176913,
+  "ear_width_before_mm": 7.689544036855194,
+  "ear_width_after_mm": 9.729544036855195,
+  "ear_Z_envelope_before_mm": 2.1966101694915254,
+  "ear_Z_envelope_after_mm": 3.4779661016949146,
+  "ear_material_volume_before_mm3": 25.220325079147976,
+  "ear_material_volume_after_mm3": 58.779120806376866,
+  "ear_hole_mm": 3.15,
+  "body_height_mm": 4.0,
+  "heart_protrusion_mm": 2.0,
+  "heart_travel_mm": 0.6,
+  "actual_3mf": {
+    "mesh_count": 5,
+    "all_connected_and_valid": true,
+    "all_on_bed": true,
+    "pairwise_volume_overlap_mm3": 0
+  },
+  "limitations": [
+    "No physical print, slicer, fatigue, strength or assembly-force verification.",
+    "Filled recessed clover creates wider bed-side bridges than a contour-only engraving.",
+    "Requires Forma taper extension from V73 for .forma; 3MF independent."
+  ]
+}
